@@ -1,0 +1,262 @@
+{
+  "file": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/slides.html",
+  "slides": [
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 351,
+        "visuals": 4,
+        "imgs": 2,
+        "id": "cover",
+        "layout": "cover",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 1,
+      "shot": "polish/round-2/s01.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 584,
+        "visuals": 9,
+        "imgs": 5,
+        "id": "prologue-billions",
+        "layout": "split-media",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 2,
+      "shot": "polish/round-2/s02.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 513,
+        "visuals": 7,
+        "imgs": 4,
+        "id": "prologue-reality",
+        "layout": "versus",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 3,
+      "shot": "polish/round-2/s03.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 437,
+        "visuals": 3,
+        "imgs": 1,
+        "id": "prologue-rollercoaster",
+        "layout": "stat-hero",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 4,
+      "shot": "polish/round-2/s04.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 524,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "act1-gate",
+        "layout": "statement",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 5,
+      "shot": "polish/round-2/s05.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 819,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "act1-questions",
+        "layout": "steps-reveal",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 6,
+      "shot": "polish/round-2/s06.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 751,
+        "visuals": 3,
+        "imgs": 1,
+        "id": "act1-nyt-drift",
+        "layout": "bento",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 7,
+      "shot": "polish/round-2/s07.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 881,
+        "visuals": 3,
+        "imgs": 1,
+        "id": "act1-audit",
+        "layout": "diagram",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 8,
+      "shot": "polish/round-2/s08.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 756,
+        "visuals": 3,
+        "imgs": 2,
+        "id": "act2-babe-ruth",
+        "layout": "split-media",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 9,
+      "shot": "polish/round-2/s09.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 693,
+        "visuals": 1,
+        "imgs": 1,
+        "id": "act2-attribution",
+        "layout": "versus",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 10,
+      "shot": "polish/round-2/s10.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 821,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "act2-media-matrix",
+        "layout": "bento",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 11,
+      "shot": "polish/round-2/s11.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 825,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "act3-redlines",
+        "layout": "bento",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 12,
+      "shot": "polish/round-2/s12.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 764,
+        "visuals": 3,
+        "imgs": 1,
+        "id": "act3-board-cya",
+        "layout": "diagram",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 13,
+      "shot": "polish/round-2/s13.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 657,
+        "visuals": 3,
+        "imgs": 1,
+        "id": "act3-central-bank",
+        "layout": "stat-hero",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 14,
+      "shot": "polish/round-2/s14.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 787,
+        "visuals": 1,
+        "imgs": 1,
+        "id": "act3-benchmark",
+        "layout": "steps-reveal",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 15,
+      "shot": "polish/round-2/s15.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 538,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "act4-economist",
+        "layout": "quote",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 16,
+      "shot": "polish/round-2/s16.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 885,
+        "visuals": 3,
+        "imgs": 2,
+        "id": "act4-irony",
+        "layout": "split-media",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 17,
+      "shot": "polish/round-2/s17.png"
+    },
+    {
+      "issues": [],
+      "stats": {
+        "textLen": 688,
+        "visuals": 2,
+        "imgs": 1,
+        "id": "closing",
+        "layout": "closing",
+        "tiny": 0,
+        "small": 0
+      },
+      "i": 18,
+      "shot": "polish/round-2/s18.png"
+    }
+  ],
+  "summary": {
+    "red": 0,
+    "yellow": 0,
+    "console_errors": 0
+  }
+}

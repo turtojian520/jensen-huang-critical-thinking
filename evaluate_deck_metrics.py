@@ -89,10 +89,12 @@ EVAL_JS = r"""
     if (r.width === 0 || r.height === 0) return;
 
     const hasDirectText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+    // 标题逐字入场（data-anim="split"）中的字符 span 正处于淡入过渡帧：按最终态 opacity 1 计算
+    const splitChar = !!(el.parentElement && el.parentElement.closest('[data-anim="split"]'));
     if (hasDirectText) {
       totalTextNodes++;
       const fgRaw = parseRgb(cs.color) || { r: 0, g: 0, b: 0, a: 1 };
-      const op = parseFloat(cs.opacity) || 1;
+      const op = splitChar ? 1 : (parseFloat(cs.opacity) || 1);
       const bg = getEffectiveBg(el);
       const fg = blend({ ...fgRaw, a: fgRaw.a * op }, bg);
       const cr = contrast(fg, bg);

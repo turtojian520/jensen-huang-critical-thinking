@@ -1,7 +1,7 @@
 {
   "converged": true,
-  "round": 3,
-  "score": 100.0,
+  "round": 4,
+  "score": 95.0,
   "minContrast": 8.22,
   "avgContrast": 13.69,
   "aaFailures": 0,
@@ -11,5 +11,14 @@
   "aiToneHitsA": 0,
   "aiToneHitsB": 0,
   "lintRed": 0,
-  "lintYellow": 0
+  "lintYellow": 0,
+  "stopped_by_user": "用户要求回滚到上一版版式（保留新版配色与去 AI 味），不再进行激进视觉机关重构",
+  "metrics": {
+    "min_contrast": 8.22,
+    "avg_contrast": 13.92,
+    "aa_failures": 0,
+    "aaa_low": 0,
+    "thin_fonts": 0,
+    "overflows": 0
+  }
 }

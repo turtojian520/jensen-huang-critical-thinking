@@ -1,0 +1,12 @@
+{
+  "deck-optimization-stop-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 /Users/qinhao/Documents/critical_thinking/jensen-huang-case/.agents/stop_gate.py",
+        "timeout": 25
+      }
+    ]
+  }
+}

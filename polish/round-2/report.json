@@ -4,254 +4,254 @@
     {
       "issues": [],
       "stats": {
-        "textLen": 278,
-        "visuals": 3,
-        "imgs": 1,
+        "textLen": 351,
+        "visuals": 4,
+        "imgs": 2,
         "id": "cover",
         "layout": "cover",
         "tiny": 0,
         "small": 0
       },
       "i": 1,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s01.png"
+      "shot": "polish/round-2/s01.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 603,
-        "visuals": 6,
-        "imgs": 2,
+        "textLen": 584,
+        "visuals": 9,
+        "imgs": 5,
         "id": "prologue-billions",
         "layout": "split-media",
         "tiny": 0,
         "small": 0
       },
       "i": 2,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s02.png"
+      "shot": "polish/round-2/s02.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 533,
-        "visuals": 4,
-        "imgs": 1,
+        "textLen": 513,
+        "visuals": 7,
+        "imgs": 4,
         "id": "prologue-reality",
         "layout": "versus",
         "tiny": 0,
         "small": 0
       },
       "i": 3,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s03.png"
+      "shot": "polish/round-2/s03.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 368,
-        "visuals": 2,
-        "imgs": 0,
+        "textLen": 437,
+        "visuals": 3,
+        "imgs": 1,
         "id": "prologue-rollercoaster",
         "layout": "stat-hero",
         "tiny": 0,
         "small": 0
       },
       "i": 4,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s04.png"
+      "shot": "polish/round-2/s04.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 556,
-        "visuals": 0,
-        "imgs": 0,
+        "textLen": 524,
+        "visuals": 2,
+        "imgs": 1,
         "id": "act1-gate",
         "layout": "statement",
         "tiny": 0,
         "small": 0
       },
       "i": 5,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s05.png"
+      "shot": "polish/round-2/s05.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 864,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 819,
+        "visuals": 2,
+        "imgs": 1,
         "id": "act1-questions",
         "layout": "steps-reveal",
         "tiny": 0,
         "small": 0
       },
       "i": 6,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s06.png"
+      "shot": "polish/round-2/s06.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 758,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 751,
+        "visuals": 3,
+        "imgs": 1,
         "id": "act1-nyt-drift",
         "layout": "bento",
         "tiny": 0,
         "small": 0
       },
       "i": 7,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s07.png"
+      "shot": "polish/round-2/s07.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 913,
-        "visuals": 2,
-        "imgs": 0,
+        "textLen": 881,
+        "visuals": 3,
+        "imgs": 1,
         "id": "act1-audit",
         "layout": "diagram",
         "tiny": 0,
         "small": 0
       },
       "i": 8,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s08.png"
+      "shot": "polish/round-2/s08.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 763,
-        "visuals": 2,
-        "imgs": 1,
+        "textLen": 756,
+        "visuals": 3,
+        "imgs": 2,
         "id": "act2-babe-ruth",
         "layout": "split-media",
         "tiny": 0,
         "small": 0
       },
       "i": 9,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s09.png"
+      "shot": "polish/round-2/s09.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 694,
-        "visuals": 0,
-        "imgs": 0,
+        "textLen": 693,
+        "visuals": 1,
+        "imgs": 1,
         "id": "act2-attribution",
         "layout": "versus",
         "tiny": 0,
         "small": 0
       },
       "i": 10,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s10.png"
+      "shot": "polish/round-2/s10.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 852,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 821,
+        "visuals": 2,
+        "imgs": 1,
         "id": "act2-media-matrix",
         "layout": "bento",
         "tiny": 0,
         "small": 0
       },
       "i": 11,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s11.png"
+      "shot": "polish/round-2/s11.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 837,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 825,
+        "visuals": 2,
+        "imgs": 1,
         "id": "act3-redlines",
         "layout": "bento",
         "tiny": 0,
         "small": 0
       },
       "i": 12,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s12.png"
+      "shot": "polish/round-2/s12.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 783,
-        "visuals": 2,
-        "imgs": 0,
+        "textLen": 764,
+        "visuals": 3,
+        "imgs": 1,
         "id": "act3-board-cya",
         "layout": "diagram",
         "tiny": 0,
         "small": 0
       },
       "i": 13,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s13.png"
+      "shot": "polish/round-2/s13.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 727,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 657,
+        "visuals": 3,
+        "imgs": 1,
         "id": "act3-central-bank",
         "layout": "stat-hero",
         "tiny": 0,
         "small": 0
       },
       "i": 14,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s14.png"
+      "shot": "polish/round-2/s14.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 796,
-        "visuals": 0,
-        "imgs": 0,
+        "textLen": 787,
+        "visuals": 1,
+        "imgs": 1,
         "id": "act3-benchmark",
         "layout": "steps-reveal",
         "tiny": 0,
         "small": 0
       },
       "i": 15,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s15.png"
+      "shot": "polish/round-2/s15.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 569,
-        "visuals": 0,
-        "imgs": 0,
+        "textLen": 538,
+        "visuals": 2,
+        "imgs": 1,
         "id": "act4-economist",
         "layout": "quote",
         "tiny": 0,
         "small": 0
       },
       "i": 16,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s16.png"
+      "shot": "polish/round-2/s16.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 901,
-        "visuals": 2,
-        "imgs": 1,
+        "textLen": 885,
+        "visuals": 3,
+        "imgs": 2,
         "id": "act4-irony",
         "layout": "split-media",
         "tiny": 0,
         "small": 0
       },
       "i": 17,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s17.png"
+      "shot": "polish/round-2/s17.png"
     },
     {
       "issues": [],
       "stats": {
-        "textLen": 704,
-        "visuals": 1,
-        "imgs": 0,
+        "textLen": 688,
+        "visuals": 2,
+        "imgs": 1,
         "id": "closing",
         "layout": "closing",
         "tiny": 0,
         "small": 0
       },
       "i": 18,
-      "shot": "/Users/qinhao/Documents/critical_thinking/jensen-huang-case/polish/round-2/s18.png"
+      "shot": "polish/round-2/s18.png"
     }
   ],
   "summary": {

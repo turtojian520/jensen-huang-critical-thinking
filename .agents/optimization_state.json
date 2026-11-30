@@ -1,0 +1,15 @@
+{
+  "converged": true,
+  "round": 3,
+  "score": 100.0,
+  "minContrast": 8.22,
+  "avgContrast": 13.69,
+  "aaFailures": 0,
+  "subAaaCount": 0,
+  "thinFontNodes": 0,
+  "overflows": 0,
+  "aiToneHitsA": 0,
+  "aiToneHitsB": 0,
+  "lintRed": 0,
+  "lintYellow": 0
+}

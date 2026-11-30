@@ -13,15 +13,15 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #15130f;
-    --muted: #5d584d;
-    --accent: #c4301b;
-    --accent-soft: #fae6e2;
-    --paper: #efede8;
-    --paper-2: #e2dfd7;
-    --card: #f8f6f1;
-    --line: #15130f;
-    --line-soft: #c9c4b8;
+    --ink: #110e0b;
+    --muted: #221d17;
+    --accent: #7a1306;
+    --accent-soft: #f5e4df;
+    --paper: #eee9df;
+    --paper-2: #e4dfd4;
+    --card: #f7f4ed;
+    --line: #1c1813;
+    --line-soft: #b8b0a2;
     --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
     --en-serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
   }
@@ -30,8 +30,15 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 16px/1.65 var(--serif);
+    font: 700 16px/1.65 var(--serif);
     -webkit-font-smoothing: antialiased;
+  }
+  .slide-thumb::after, .hero-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(17,14,11,0.18) 0%, transparent 35%, transparent 65%, rgba(17,14,11,0.55) 100%);
   }
   button, input, select, textarea { font: inherit; }
   a { color: inherit; }

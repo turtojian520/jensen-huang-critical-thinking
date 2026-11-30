@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中英双语逐字演讲稿与脱稿练习 · 黄仁勋 11 天辞职与复职风波中的批判性思维</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#efede8;--bg-2:#e2dfd7;--fg:#15130f;--fg-2:#5d584d;--accent:#c4301b;--line:#15130f;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 var(--serif)}
+  header{position:sticky;top:0;z-index:20;background:rgba(239,237,232,0.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+  .header-inner{max-width:1320px;margin:auto;padding:18px 36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .brand{color:var(--fg);text-decoration:none;font-weight:900;font-size:19px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{padding:7px 15px;border:1.5px solid var(--line);background:var(--bg-2);color:var(--fg);font:700 14px var(--serif);cursor:pointer;text-decoration:none}
+  .btn.active,.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  main{max-width:1320px;margin:auto;padding:42px 36px 96px}
+  h1{font-size:42px;margin:0 0 10px;font-weight:900}
+  .sub{font-size:19px;color:var(--fg-2);margin:0 0 32px}
+  .act-banner{margin:48px 0 24px;padding:18px 24px;background:var(--fg);color:var(--bg);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px}
+  .act-banner h2{margin:0;font-size:26px}
+  .act-banner span{font-size:15px;color:#ffc94a}
+  .slide-block{border:1.5px solid var(--line);background:var(--bg-2);margin-bottom:24px;overflow:hidden}
+  .slide-head{padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(21,19,15,0.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .slide-head strong{font-size:19px}
+  .slide-head a{color:var(--accent);text-decoration:none;font-weight:700;font-size:14px}
+  .cols{display:grid;grid-template-columns:1.1fr 0.9fr;gap:0}
+  .col-en,.col-zh{padding:22px 26px}
+  .col-en{border-right:1px solid var(--line);font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.78;background:#fffdf9}
+  .col-zh{font-size:16.5px;line-height:1.75;color:#2c2823}
+  .col-tag{display:inline-block;padding:2px 9px;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:0.05em;background:var(--accent);color:#fff}
+  .col-zh .col-tag{background:var(--fg);color:var(--bg)}
+  mark{background:#fde293;padding:0 4px}
+  body.mode-en . cols, body.mode-en .cols{grid-template-columns:1fr}
+  body.mode-en .col-zh{display:none}
+  body.mode-en .col-en{border-right:0;font-size:21px}
+  body.mode-zh .cols{grid-template-columns:1fr}
+  body.mode-zh .col-en{display:none}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}.col-en{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">← 返回演示门户首页 · 当“大到不能倒”变成“大到不能管”</a>
+    <div class="toolbar">
+      <button class="btn active" id="btnBi" type="button">中英对照（Bilingual）</button>
+      <button class="btn" id="btnEn" type="button">纯英文上台提词（English Only）</button>
+      <button class="btn" id="btnZh" type="button">纯中文对照（Chinese Only）</button>
+      <a class="btn primary" href="presenter.html">打开双屏演讲者控制台</a>
+      <button class="btn" type="button" onclick="window.print()">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1>英文授课完整逐字演讲稿（Chinese–English Bilingual Script）</h1>
+  <p class="sub">
+    <strong>编排说明</strong>：PPT 页面正文全部采用<strong>衬线体中文</strong>；上台发言与演讲者控制台全部采用<strong>英文</strong>。其中：<strong>序幕（Pages 1–4）</strong>采用《经济学人》（<em>The Economist</em>）社论风格以英文逻辑撰写；<strong>第一幕与第二幕（Pages 5–11）</strong>保留英语科技与财经播客嘉宾的地道英文表达（如 <em>Two Ops, Defensive Briefing, GDSII tape-out files, Useful Idiot, Section 16 Attestations, D&amp;O Insurance Covenants, Central Banker of AI</em>）；<strong>第三幕至结语（Pages 12–18）</strong>严格采用小组同学已完成的《中英对照_第三幕至结语》英文讲稿。
+  </p>
+
+  <!-- ==================== PROLOGUE ==================== -->
+  <div class="act-banner">
+    <h2>【序幕 · Prologue】当华尔街神剧《亿万》照进硅谷现实（Pages 01–04）</h2>
+    <span>Writing Style: The Economist Editorial (Leader) · Includes Dual Video Cues</span>
+  </div>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 01 · 封面：当“大到不能倒”变成“大到不能管”</strong>
+      <a href="slides.html#1">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (THE ECONOMIST STYLE)</span>
+        <p>“In the morality plays of modern capitalism, no institution is supposed to be larger than the law, and no chief executive more indispensable than the board that employs him. Yet over eleven feverish days in November 2026, Nvidia—the $4.2 trillion sovereign of artificial intelligence—staged a drama that turned both propositions on their head.</p>
+        <p>When <mark>‘too big to fail’ mutates into ‘too central to govern,’</mark> corporate governance ceases to be a system of rules and becomes a game of chicken. Good morning, everyone. Today our group will apply Critical Thinking to dissect the eleven-day resignation and reinstatement of Jensen Huang.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>在现代资本主义的制度叙事中，没有任何企业可以凌驾于法律之上，也没有任何一位首席执行官比雇佣他的董事会更不可替代。然而在 2026 年 11 月狂热的 11 天里，市值 4.2 万亿美元的人工智能霸主英伟达上演了一出将这两个命题彻底颠倒的大戏。</p>
+        <p>当“大到不能倒”演变成“核心到不能管”，公司治理就不再是一套规则体系，而变成了一场胆小鬼博弈。大家早上好，今天我们小组将运用批判性思维，剖析黄仁勋 11 天辞职与复职风波。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 02 · 序幕（上）：华尔街神剧《亿万》的超级创始人不死神话（播放视频 1）</strong>
+      <a href="slides.html#2">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (PLAY VIDEO 1: BILLIONS SUPERCUT)</span>
+        <p><em>[Stage Cue: Play Video 1 <code>billions-bobby-return-supercut.mp4</code> — Part 1: S01E06 Cabinet Speech; Part 2: S07E12 Mike Prince Takedown, Dollar Bill's Angry Confrontation &amp; Admirals Fund Desk Finale.]</em></p>
+        <p>“Consider first what you just watched from <em>Billions</em>, television's sharpest satire of Wall Street hubris. Its protagonist, Bobby Axelrod, is the archetype of the buccaneer founder: clad in a concert T-shirt and hoodie rather than a suit. In Season 1, besieged by federal prosecutors demanding his head, he climbs atop an office cabinet to rally his troops into a war machine.</p>
+        <p>By the Season 7 finale, having been exiled from his own firm by a sanctimonious successor, Mike Prince, Axelrod pulls off what television writers love and corporate compliance officers dread. Striking a quiet alliance with the US Attorney, he marches back onto his trading floor, wipes out his rival, and confronts his furious lieutenant, Dollar Bill, who complains that the employees' capital was obliterated in the crash. With a thin smile, Axelrod reveals his <mark>‘magnum opus’</mark>: three days earlier, he had siphoned every dollar of employee money into the <mark>Admirals Fund</mark> to buy the bottom, tripling their wealth overnight before climbing back onto a desk to proclaim the rebirth of Axe Global.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p><em>【舞台提示：播放视频 1 <code>billions-bobby-return-supercut.mp4</code>（S01E06 办公柜反击演讲 → S07E12 扳倒 Mike Prince、Dollar Bill 愤怒质问、旗舰基金抄底翻盘并站上办公桌宣布 Axe Global 重启）】</em></p>
+        <p>请先回味大家刚才看到的华尔街商战剧《亿万》。主角 Bobby Axelrod 是典型的海盗式创始人：永远穿着摇滚 T 恤和连帽衫。第一季里，面对联邦检察官逼宫，他跃上办公柜集结全员开动战争机器；到了第七季大结局，被伪善的继任者 Mike Prince 挤出公司的他，靠着与总检察官的政治联手杀回交易大厅将对手清零。当老部下 Dollar Bill 愤怒质问“我们所有的钱是不是都跟着普林斯灰飞烟灭了”时，Bobby 微笑着亮出他的“传世巅峰之作（Magnum Opus）”——提前把全员资金转入“旗舰基金（Admirals Fund）”在底部反手抄底，让员工财富单日翻三倍，随后再次跃上办公桌宣布 Axe Global 重启。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 03 · 序幕（下）：硅谷现实对照 —— 人回来了，但那件黑皮衣脱下了（播放视频 2）</strong>
+      <a href="slides.html#3">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (PLAY VIDEO 2: JENSEN HQ RETURN)</span>
+        <p><em>[Stage Cue: Play Video 2 <code>jensen-huang-return-hq.mp4</code> (35 seconds).]</em></p>
+        <p>“When <em>Billions</em> aired, critics dismissed it as pure Hollywood fantasy—an entertaining fable of founder impunity that could never survive the compliance apparatus of a listed mega-cap. Then came reality in Santa Clara.</p>
+        <p>Just eleven days after resigning over undisclosed personal entanglements—and six days after his chairman solemnly assured Wall Street he would never return—Jensen Huang walked back into Nvidia's three-storey atrium after President Trump personally telephoned the board. Hundreds of engineers lined the balconies chanting his name; Mr Huang hugged his staff and shouted, <em>‘Let's get to work!’</em> Life had imitated Showtime almost frame for frame—save for one telling visual clue.</p>
+        <p>Look closely at what Mr Huang is wearing. <mark>The black leather jacket he had worn for three decades as the armour of Silicon Valley's ‘Founder Mode’ was gone</mark>, replaced by a penitent navy cardigan. At the company all-hands, he confessed to undergoing daily therapy. Within forty-eight hours, S&amp;P Global placed Nvidia on CreditWatch Negative.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p><em>【舞台提示：播放视频 2 <code>jensen-huang-return-hq.mp4</code>（35秒实拍）】</em></p>
+        <p>当《亿万》播出时，人们以为那只是好莱坞爽文。然而硅谷现实几乎逐帧复刻了它：因多段未披露关系辞职仅 11 天、被董事长公开宣布“绝不复职”仅 6 天后，黄仁勋在特朗普总统亲自致电董事会后全票归来。数百名工程师围满三层中庭高呼他的名字，他拥抱员工高喊“Let's get to work!”。</p>
+        <p>但请细看一个反常细节：黄仁勋穿了 30 年、象征硅谷“创始人模式”铠甲的黑色皮衣不见了，换上了一件低调的深蓝开衫；全员大会上他承认正接受每日心理治疗；48 小时后，标普全球将英伟达列入负面信用观察名单。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 04 · 序幕数据：9,520 亿美元单日市值奇迹与 25 天权力过山车</strong>
+      <a href="slides.html#4">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“The market numbers tell a story even more volatile than the video clips. Between October 29th—when <em>The New York Times</em> broke its initial story—and November 19th, Nvidia shed $1.04 trillion in market capitalisation, plunging nearly 25% to a trough of $131.05 a share.</p>
+        <p>Then, on November 23rd, after the White House intervened to bless Mr Huang's return, the stock surged 28.7% in a single session, adding <mark>$952 billion—the largest single-day market-cap gain in human history</mark>—only to slide back 11% over the next three trading days as ratings agencies and lawmakers revolted.</p>
+        <p>Why did a Hollywood-style happy ending trigger an institutional crisis in the real world? Using the toolkit of Critical Thinking, our group will peel back four layers of disguise behind this eleven-day rollercoaster.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>市场数据比视频更加惊心动魄：从 10 月 29 日《纽约时报》首爆到 11 月 19 日，英伟达市值蒸发 1.04 万亿美元（跌去近 25%）；11 月 23 日白宫干预复职当天，股价暴涨 28.7%，单日市值激增 9,520 亿美元，创下人类金融史单日市值增长纪录；但随后三个交易日又回吐 11%。为什么好莱坞式的爽文结局在现实中却引爆了制度危机？下面我们剥开它的四层伪装。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== ACT 1 ==================== -->
+  <div class="act-banner">
+    <h2>【第一幕 · Act 1】事实与信源审计：两条行动线与框架漂移（Pages 05–08）</h2>
+    <span>Preserving Authentic English Podcast Idioms: "Two Ops", "Defensive Briefing", "GDSII Tape-out Files", "Useful Idiot"</span>
+  </div>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 05 · 第一幕：把商业合规事实与华盛顿机密放料做“认识论切割”（Two Ops）</strong>
+      <a href="slides.html#5">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (AUTHENTIC PODCAST IDIOMS)</span>
+        <p>“When a scandal fuses tabloid infidelity, Chinese espionage allegations, a $4 trillion stock, and Oval Office intervention, the first casualty is epistemic clarity. Observers fall into a binary trap: either Jensen Huang was compromised by a Beijing honeytrap, or he was the innocent victim of a Washington political hit job.</p>
+        <p>Critical thinking begins by separating <mark>two distinct ops</mark> running in parallel. <mark>Op One</mark> is whatever Alice Huang and Megaspeed were actually doing in Southeast Asia—potential export-control evasion or grey-channel compute routing—plus whether Jensen's undisclosed personal relationships violated corporate conflict-of-interest rules. That must be judged strictly on audit evidence.</p>
+        <p><mark>Op Two</mark> is a coordinated political and media operation to take Jensen down: leaking a classified counterintelligence surveillance memo briefed under Secretary of State and National Security Advisor Marco Rubio's apparatus to <em>The New York Times</em> right in the political maelstrom of the November 2026 midterms, followed by synchronized drops of internal workplace affairs. And notice the central irony: to date, the <mark>only proven federal felony</mark> in this entire saga is the illegal leaking of classified intelligence to the press.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>批判性思维的第一步是做“认识论切割”，把同时发生的两条行动线（Two Ops）严格分开：第一条线（Op 1）是 Megaspeed 在东南亚的芯片流向合规问题与黄仁勋未披露关系的公司内控事实；第二条线（Op 2）是在 2026 年中期选举权力洗牌期，将卢比奥体系掌握的机密反情报备忘录精准泄露给《纽约时报》并连环爆出内部绯闻的政治舆论操作。讽刺的是，截至目前整起事件中唯一百分之百坐实的联邦重罪，恰恰是“非法向媒体泄露国家机密情报”本身。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 06 · 第一幕：击穿“枕边话泄密叛国论”的四个认识论追问</strong>
+      <a href="slides.html#6">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (AUTHENTIC PODCAST IDIOMS)</span>
+        <p>“Once we separate the two ops, four basic epistemic questions dismantle the sensational ‘treason-by-pillow-talk’ narrative:</p>
+        <p>• <strong>First, the motive of the illegal leak</strong>: Who risked federal prison to leak a classified surveillance memo to <em>The New York Times</em> (<em>‘people briefed on the surveillance’</em>), and why drop it right after the midterms?</p>
+        <p>• <strong>Second, the glaring absence of a <mark>defensive briefing</mark></strong>: Standard FBI counterintelligence SOP when a US leader or politician is targeted by a suspected foreign agent is a private defensive briefing. Remember Congressman <mark>Eric Swalwell and Fang Fang</mark>: Swalwell was privately briefed by counterintelligence, cut off contact, and wasn't even removed from the House Intelligence Committee. Why was America's most important tech CEO publicly ambushed in the press instead of given a defensive briefing?</p>
+        <p>• <strong>Third, what ‘national-security secrets’ could Jensen even leak via <mark>pillow talk</mark>?</strong> Jensen is a private CEO, not a cabinet official holding nuclear codes. Chip IP cannot be passed via pillow talk or reverse-engineered from physical wafers—it requires <mark>GDSII tape-out design files</mark>, which intelligence agencies steal via cyberattacks or line engineers with thumb drives, not via a customer executive. Selling export-controlled hardware is a trade compliance issue, not ‘leaking state secrets.’</p>
+        <p>• <strong>Fourth, is Alice Huang even a spy?</strong> After walking out of a classified briefing, the incoming Democratic Chair of the House Intelligence Committee told <em>Politico</em> he wasn't even sure she was a Chinese spy—she might just be a <mark>‘useful idiot’</mark> or a businesswoman trying to make money in a compute shortage.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>四个认识论追问击穿“枕边话泄密论”：① 泄密动机：谁冒着坐牢风险在中期选举后泄露机密简报？② 为何没有“防御性简报（Defensive Briefing）”：当年众议员 Swalwell 卷入方芳案时获 FBI 私下简报提醒，为何对黄仁勋却跳过标准程序直接在媒体公开处刑？③ 技术常识：两千亿晶体管的核心机密在于 GDSII 光刻流片文件，绝不可能靠“枕边话（Pillow Talk）”泄露；④ 情报退缩：候任众议院情报委员会主席走出机密简报室后坦言无法确定黄乐是特工，她更可能只是“有用傻瓜（Useful Idiot）”或灰色套利商人。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 07 · 第一幕：《纽约时报》跨越 13 个月的四阶段“框架漂移”</strong>
+      <a href="slides.html#7">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“If we audit <em>The New York Times</em>'s own reporting across thirteen months, we see a textbook trajectory of <mark>framing drift</mark>:</p>
+        <p>• <strong>Phase Zero (October 2025)</strong>: Thirteen months ago, the <em>Times</em> already reported on Megaspeed buying $7.5 billion in chips, mentioning Alice Huang only in passing as a well-connected executive who could summon Jensen to a bar.</p>
+        <p>• <strong>Phase One (October 29, 2026)</strong>: Armed with the leaked surveillance memo, the story was reframed under the blockbuster headline <em>‘Nvidia Chief Seen as Target of Chinese Spy Plot’</em>—classic headline inflation where anonymous intelligence sourcing does the convicting up top while caveats are buried deep in the text.</p>
+        <p>• <strong>Phase Two (November 11)</strong>: When the espionage angle failed to yield a smoking gun, the <em>Times</em> pivoted to corporate governance, exposing Jensen's undisclosed relationship with direct report Kimberly Powell, VP of Healthcare—the actual trigger that forced his resignation.</p>
+        <p>• <strong>Phase Three (Late November)</strong>: Forced to quietly concede after closed-door congressional briefings that US intelligence found <mark>‘no evidence’</mark> Beijing directed Ms Huang or obtained chip technology, coverage pivoted again to circumstantial biographical profiling—tracing her childhood to a Hunan military-industrial compound. In logic, that is <mark>guilt by association and background</mark>.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>复盘《纽约时报》13 个月的四阶段框架漂移：阶段零（2025.10）常规贸易合规报道 → 阶段一（2026.10.29）依靠匿名情报信源将标题膨胀为“中国间谍阴谋目标” → 阶段二（11.11）间谍实锤缺失后迅速转向内部直属下属 Kimberly Powell 的职场利益冲突 → 阶段三（11月下旬）在文末承认“无证据”显示间谍指派或技术外泄的同时，在中文网大篇幅渲染女方“湖南兵工厂大院”出身，滑向“出身有罪论”。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 08 · 第一幕总结：认识论证据三级分流表</strong>
+      <a href="slides.html#8">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“To sum up Act One, critical thinking requires a three-tier epistemic audit:</p>
+        <p>• <strong>Tier 1 (Verified Facts)</strong>: The Code of Conduct breaches—undisclosed relationships with a direct report and a major customer executive—and Megaspeed's addition to the Commerce Department Entity List are 100% real.</p>
+        <p>• <strong>Tier 2 (Contested &amp; Ongoing)</strong>: Whether Jensen personally <mark>knew of and approved</mark> any illicit chip diversion, and whether his quarterly officer attestations triggered securities fraud liability under pending class-action lawsuits and California AG subpoenas.</p>
+        <p>• <strong>Tier 3 (Debunked Narrative Leaps)</strong>: Both extremes fail the test. The ‘treasonous spy plot’ collapsed in classified congressional briefings, while Silicon Valley's ‘consensual private affair’ defense is a classic straw-man fallacy that erases corporate conflict-of-interest rules.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>第一幕认识论证据分级总结：第一级（已核实事实）是违反公司《商业行为准则》与 Megaspeed 被列入实体清单；第二级（待查争议）是黄仁勋对违规流向是否“知情并批准”以及季度合规函是否触发证券欺诈；第三级（已被证伪的舆论跳跃）则是“坐实间谍窃密”与“纯属私事无关公司”这两个相反方向的稻草人谬误。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== ACT 2 ==================== -->
+  <div class="act-banner">
+    <h2>【第二幕 · Act 2】英雄叙事与归因偏差：“贝比·鲁斯”与媒介矩阵（Pages 09–11）</h2>
+    <span>Romantic Leadership Fallacy, Halo Effect, Special Pleading &amp; 4-Way Media Framing</span>
+  </div>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 09 · 第二幕：特朗普的“纽约扬基队不能没有贝比·鲁斯”与浪漫领导力谬误</strong>
+      <a href="slides.html#9">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“If Act One showed how national-security panic distorts the truth, Act Two examines what happened when the pendulum swung to the opposite extreme: using <mark>heroic narrative</mark> to silence institutional accountability.</p>
+        <p>Nothing captures this better than President Donald Trump's analogy at the White House press briefing: <em>‘He's a brilliant guy. It's like taking Babe Ruth off the Yankees. How would the Yankees have done? They won all those World Series—without Babe Ruth? We want Babe Ruth on our side... We have to protect our geniuses.’</em> And on CNBC, the President boasted of personally calling the board: <em>‘I spoke to them... And I convinced them. I made the deal. It's touch. It's feel. It's like a great golfer around the green.’</em></p>
+        <p>In organizational psychology, this is the <mark>Romantic Leadership Fallacy</mark>. Yes, Jensen Huang made four existential bets over 33 years—from CUDA in 2006 to Mellanox and Blackwell. But attributing the systemic output of 36,000 engineers and the entire Taiwanese semiconductor ecosystem solely to one ‘Babe Ruth’ creates a dangerous syllogism: that indispensable geniuses are above corporate law.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>当黄仁勋复职时，舆论荡向另一个极端：用英雄叙事抹杀制度追问。特朗普总统在白宫用“把贝比·鲁斯踢出纽约扬基队”作比，并在 CNBC 自豪宣称亲自打电话搞定了董事会。在组织心理学中，这叫“浪漫领导力谬误”——将 3.6 万名工程师与台湾供应链共同缔造的系统性成果 100% 归功于一人，进而推导出“天才应获法外豁免”。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 10 · 第二幕：光环效应下的双重标准表</strong>
+      <a href="slides.html#10">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“Look at how the <mark>Halo Effect</mark> and <mark>Fundamental Attribution Error</mark> invert our judgment of the exact same facts:</p>
+        <p>• Having <strong>60 direct reports and zero succession plan</strong> after 33 years is romanticized as ‘Founder Mode agility,’ when S&amp;P Global rightly flags it as reckless single-point-of-failure governance.</p>
+        <p>• An undisclosed relationship with a direct report (Healthcare VP Kimberly Powell) is excused as ‘private adult romance,’ ignoring workplace power asymmetry across 60 competing VPs.</p>
+        <p>• Secret ties with a scrutinized $7.5B customer executive are framed as ‘hustling for sales,’ ignoring quarterly compliance attestation fraud.</p>
+        <p>• And when Jensen told employees at his return all-hands that violating the Code of Conduct <em>‘does not mean, the moment you violate a code of conduct, we walk you out the door,’</em> that is textbook <mark>Special Pleading</mark>—rewriting the rulebook for the king while keeping it strict for everyone else.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>对比同一行为在“创始人光环”与“现代公司制度”下的两副面孔：60 人直报不设接班人被美化为“极致扁平的创始人模式”，实为关键人单点故障风险；与直属 VP 未披露关系被淡化为“荷尔蒙插曲”，实为上下级权力寻租隐患；复职大会上宣称“违反行为准则不代表立刻把你扫地出门”，更是典型的“特殊辩护谬误（Special Pleading）”。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 11 · 第二幕：跨语境四大舆论场框架矩阵</strong>
+      <a href="slides.html#11">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“Before handing over to Act Three, look at how four media ecosystems framed the same 25 days:</p>
+        <p>1. <strong>US Investigative Press (<em>The New York Times</em>)</strong>: Used a <em>National-Security &amp; Workplace Compliance</em> frame—strong on internal governance facts, flawed on anonymous spy-plot headline inflation.</p>
+        <p>2. <strong>Liberal-Market Institutionalists (<em>The Economist</em> / <em>FT</em>)</strong>: Used a <em>Rule-of-Law &amp; Anti-Impunity</em> frame—coining ‘From Founder Mode to Bounder Mode’ and warning against presidential bailouts.</p>
+        <p>3. <strong>Silicon Valley Accelerationists (Elon Musk / VCs)</strong>: Used a <em>Technological Utilitarian</em> frame—arguing annual chip tempo outweighs governance rules.</p>
+        <p>4. <strong>Chinese Media Ecosystem</strong>: Split between viral palace-intrigue storytelling and deep industrial anxiety over Southeast Asian cloud cutoffs and domestic GPU shortages.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>横向对比四大舆论场的叙事框架与盲区：《纽约时报》的“国安+职场合规框架”、《经济学人》的“法治与反特权框架”、硅谷加速主义的“技术功利主义框架”、以及中文舆论场的“宫斗爽文 vs. 算力断供焦虑框架”。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== ACT 3 ==================== -->
+  <div class="act-banner">
+    <h2>【第三幕 · Act 3】公共问责的边界：董事会这 11 天为什么改了主意（Pages 12–15）</h2>
+    <span>Verbatim English from Classmate's Bilingual Script + Section 16 &amp; Benchmark Context</span>
+  </div>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 12 · 第三幕：高管私生活何时不再是私事？四条制度红线</strong>
+      <a href="slides.html#12">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S BILINGUAL SCRIPT)</span>
+        <p>“After hearing the first two parts, you may ask a key question: <mark>When should a CEO's private life become a public concern?</mark> Two common opinions circulate online. Some only focus on gossip about personal life. Others argue that private adult relationships are nobody's business and people should not judge a tech CEO over moral issues.</p>
+        <p>Neither answer hits the real point. We should focus on <mark>four clear rules</mark> to tell whether a CEO's personal life harms company management:</p>
+        <p>• <strong>First: Are there conflicts of business interest?</strong> Jensen is Nvidia's top leader. Megaspeed, a major Southeast-Asian client, bought billions-worth of rare chips from Nvidia. If Jensen Huang had an undisclosed close personal tie with executives from this key client, fair business deals would be put at risk.</p>
+        <p>• <strong>Besides: Is there a direct boss-subordinate relationship?</strong> One party in this case was Kimberly Powell, a vice-president reporting straight to Jensen. Companies require staff to report romantic ties between supervisors and subordinates. A boss holds power over pay, promotions and evaluations. Secret relationships may create unfairness for other workers.</p>
+        <p>• <strong>Third: Could this relationship bring risks of blackmail or foreign intelligence threats?</strong> Nvidia manages strategically-important chips worth trillions of dollars. Hidden personal connections might create national-security-related risks, even if no secret data gets leaked.</p>
+        <p>• <strong>Last: Did he break legal rules for truthful disclosure?</strong> This carries the most serious consequences. Public-company executives must truthfully report potential conflicts of interest every quarter. If Jensen hid relevant connections and gave misleading public statements, Nvidia could face huge lawsuits.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>看完前两幕，大家可能会有一个最核心的问题：企业家的私生活，什么时候才和公众有关？判断高管的私生活是否影响公司治理，关键不在于它合不合私人道德，而在于有没有碰到下面四条制度红线：① 第一，是否涉及商业利益冲突（Megaspeed 采购数十亿美元紧俏芯片）；② 第二，双方之间是否存在直接的上下级关系（直接汇报的医疗业务副总裁 Kimberly Powell，影响其他 60 名直报高管的公平）；③ 第三，是否带来被外国情报机构利用或被人要挟的风险；④ 第四，是否违反了法律要求的信息披露和季度合规确认义务。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 13 · 第三幕：董事会前六天的“未审先斩” —— 季度合规函与 D&amp;O 责任险自保</strong>
+      <a href="slides.html#13">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S SCRIPT + LEGAL MECHANICS)</span>
+        <p>“With these four standards, we can understand the board's sudden shift within 11 days.</p>
+        <p>On November 12, Jensen Huang stepped down. On November 17, the board publicly accepted his resignation. <mark>Board members worried about huge legal and financial risks for the company.</mark></p>
+        <p>Specifically, public-company Section 16 officers must sign quarterly compliance attestations confirming no undisclosed conflicts of interest. If falsified attestations void Directors and Officers (D&amp;O) liability insurance under fraud exclusions while the stock drops by a trillion dollars, independent directors—who hold very little stock themselves—face massive personal liability. So they acted first to separate the company's liability from the CEO's.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>有了这四条判断标准，我们就更容易理解为什么英伟达董事会在短短几天里先坚决接受辞职：11 月 12 日辞职后，董事长 Harvey Jones 又在 11 月 17 日财报会上明确表示董事会一致接受辞职，也没有让黄仁勋回任的打算。董事会这么做，是因为担心更直接的法律和经济风险：如果季度合规确认造假导致 D&amp;O 责任险失效，公司可能面临巨额诉讼。独立董事持股不多，却要面对个人责任，所以先把公司和 CEO 的责任分开以保护自己。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 14 · 第三幕：后五天的极限反转 —— “AI 央行行长”与单点绑定帝国</strong>
+      <a href="slides.html#14">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S BILINGUAL SCRIPT)</span>
+        <p>“But by November 23, before investigations finished, the board voted to bring him back.</p>
+        <p>Wall Street and the White House feared big damage to America's AI industry if he left. For years, Jensen Huang supported many cloud-computing firms and large-scale AI projects. These businesses make up a large share of Nvidia's income. Without him, markets panicked. Stock prices of related companies dropped sharply. <mark>Nvidia's temporary CEO was very cautious, and investors feared the company would suddenly tighten its money.</mark></p>
+        <p>Nvidia also lacks a clear second-in-command. Long-term personal trust built by Jensen Huang keeps good partnerships with key chip suppliers. Experts warned Nvidia could lose one trillion dollars in market value if he departed. <mark>The US president contacted the board and said the government would not charge Jensen. Facing market pressure and government signals, the board reversed its earlier decision.</mark>”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>那为什么到了 11 月 23 日，调查还没有结束，董事会却又一致请他回来？因为在这 11 天里，华尔街和白宫意识到黄仁勋也是美国 AI 产业融资和扩张的重要支撑人物（CoreWeave、Nscale 等贡献近四分之一营收，加上千亿数据中心与 5,000 亿美元算力融资）。接任临时 CEO 的 CFO Colette Kress 非常谨慎，导致五家上市算力云公司股价下跌 20%。此外内部 60 名高管直报一人、无二号接班人，台积电和 SK 海力士 20% 的 HBM 价格优势也依赖其个人信任。在特朗普总统联合司法部长、国家情报总监表态不起诉，以及市值暴跌股东施压夹击下，董事会再次在调查结束前让他复职。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 15 · 第三幕：五案横向对标表（普罗富莫 / 英特尔 / 麦当劳 / OpenAI / 英伟达）</strong>
+      <a href="slides.html#15">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT</span>
+        <p>“Look at this five-case benchmark table. In 1963, British War Secretary John Profumo resigned permanently over an affair involving a model linked to a Soviet naval attaché—even though the official inquiry proved zero state secrets were leaked—because lying to Parliament and creating blackmail risk crossed an absolute line.</p>
+        <p>In corporate America, Intel CEO Brian Krzanich in 2018 and McDonald's CEO Steve Easterbrook in 2019 were both permanently ousted for consensual workplace relationships and misleading their boards. Why did Jensen Huang survive what ended Krzanich and Easterbrook? Not because his governance breach was smaller, but because of a $4 trillion single-point-of-failure monopoly backed by presidential intervention.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">中文对应脉络</span>
+        <p>横向对标英国陆军大臣普罗富莫（1963）、英特尔 CEO 科再奇（2018）、麦当劳 CEO Easterbrook（2019）、OpenAI 奥特曼（2023）与黄仁勋（2026）：决定命运的核心变量不是违规轻重，而是“不可替代性筹码”与“总统级直接干预”。</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== ACT 4 & EPILOGUE ==================== -->
+  <div class="act-banner">
+    <h2>【第四幕 &amp; 结语 · Act 4 &amp; Epilogue】《经济学人》三周评论、地缘反讽与明日听证（Pages 16–18）</h2>
+    <span>Verbatim English from Classmate's Bilingual Script (`中英对照_第三幕至结语 (1).docx`)</span>
+  </div>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 16 · 第四幕（上）：《经济学人》三层风险集中、“伟人救助”与反方争鸣</strong>
+      <a href="slides.html#16">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S BILINGUAL SCRIPT)</span>
+        <p>“What does government intervention in a corporate board case mean for business rules and global AI competition? We can look at three sets of ideas from <em>The Economist</em>'s recent articles.</p>
+        <p><mark>First, huge risks pile up in one place: US stock markets rely heavily on AI; AI depends mostly on Nvidia; and Nvidia depends heavily on Jensen Huang alone.</mark> Media call this ‘savior-boss’ logic. If a CEO knows the whole industry will suffer without him, he has little motivation to train future leaders or build stable systems. The firm and even the country may become too dependent on one single person.</p>
+        <p><strong>Second, we need to think critically about <em>The Economist</em>'s own views.</strong> Its articles criticized this ‘founder-gets-a-pass’ culture in Silicon Valley and blamed presidential interference in corporate decisions. Yet other investors hold different opinions. They say we should not fire a CEO before facts come out.”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>第一，《经济学人》提出，风险正在集中到三个地方：整个美国股市越来越依赖 AI，AI 产业又越来越依赖英伟达，而英伟达又越来越依赖黄仁勋一个人。11 月 28 日的专栏把这种现象称为“伟人救助”。如果 CEO 发现只要自己离开就会造成巨大损失，公司和政府就会来挽留，那他可能更没有动力培养接班人或分散管理权。第二，我们也用批判性思维审视《经济学人》本身：它痛批“创始人模式”变成“无赖模式”，但也刊登了风投家 Sarah Guo 的不同看法（不能借安排接班人之名在事实查清前仓促换帅，且黄仁勋承诺 5 年投入 260 亿美元支持开源 AI）。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 17 · 第四幕（下）：《经济学人》的逻辑矛盾与两大地缘政治反讽</strong>
+      <a href="slides.html#17">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S BILINGUAL SCRIPT)</span>
+        <p>“<mark>There is also irony: while criticizing government meddling in business, the same magazine called for government power to remotely shut down commercial chips.</mark></p>
+        <p><strong>Third, let us see who benefited from this whole incident:</strong></p>
+        <p>• <strong>In the US</strong>, even though Jensen Huang kept his job, stricter rules are coming. Nvidia must add new independent oversight committees and a top compliance officer answering directly to the board. New US laws and rules will block chip access through Southeast-Asian cloud platforms.</p>
+        <p>• <mark>For global tech competition, here is the big irony.</mark> These new restrictions make it harder for Chinese companies to get Nvidia chips via overseas cloud services. This pushes Chinese tech firms to speed up development of home-grown chips and software tools, so they no longer rely on foreign tech. <mark>More limits create stronger motivation for local innovation.</mark>”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>这里还有一个值得注意的矛盾：《经济学人》一方面批评特朗普打电话干预董事会破坏自由市场；另一方面又呼吁政府要求先进 AI 芯片安装定位设备和远程关闭功能。第三，追问“这件事最后让谁得利”，可以看到两个反讽结果：① 在华盛顿，黄仁勋虽保住位置，但董事会必须成立独立董事组成的国安与出口管制委员会及直报董事会的首席合规官，国会两党也推动《芯片安全法案》；② 从全球算力竞争看，东南亚远程算力租用和转运渠道被切断后，反而倒逼中国公司更坚定地发展本土芯片和软件生态——限制越严，发展替代方案的动力越强。</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide-block">
+    <div class="slide-head">
+      <strong>Page 18 · 结语：留给明天的国会听证会与四个批判性思维习惯</strong>
+      <a href="slides.html#18">跳转到该页幻灯片 →</a>
+    </div>
+    <div class="cols">
+      <div class="col-en">
+        <span class="col-tag">ENGLISH SCRIPT (CLASSMATE'S BILINGUAL SCRIPT)</span>
+        <p>“<mark>Jensen Huang's return after 11 days is not the end of the story. On December 1 to 3, US Congress will hold multi-day hearings. Lawmakers will ask two core questions: Did Jensen Huang know about improper chip transfers? Did he allow them to happen?</mark></p>
+        <p>From this 25-day event, we learn critical-thinking lessons. Treat anonymous online reports with caution. Do not over-glorify one single hero. Separate private life from public duties. And remember the high price when an entire huge industry leans too much on one person. Thank you!”</p>
+      </div>
+      <div class="col-zh">
+        <span class="col-tag">同学中英对照稿中文原文</span>
+        <p>黄仁勋 11 天后复职并不是故事的终点。12 月 1 日至 3 日，美国国会将举行多日连环听证会，核心追问只有两个：他对违规芯片流向知不知道？他有没有默许发生？回看这 25 天的风波，批判性思维教给我们四个习惯：看到匿名爆料时先想爆料者动机；看到英雄光环时警惕把功劳归于一人；讨论私人生活时分清是否影响公共责任；看到万亿市值繁荣时也要看到把整个行业压在一个人身上的制度代价。谢谢大家！</p>
+      </div>
+    </div>
+  </article>
+</main>
+<script>
+  const bBi = document.getElementById('btnBi');
+  const bEn = document.getElementById('btnEn');
+  const bZh = document.getElementById('btnZh');
+  function setMode(m) {
+    document.body.className = m;
+    bBi.classList.toggle('active', m === '');
+    bEn.classList.toggle('active', m === 'mode-en');
+    bZh.classList.toggle('active', m === 'mode-zh');
+  }
+  bBi.onclick = () => setMode('');
+  bEn.onclick = () => setMode('mode-en');
+  bZh.onclick = () => setMode('mode-zh');
+</script>
+</body>
+</html>

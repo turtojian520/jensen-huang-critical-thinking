@@ -1,0 +1,22 @@
+# Brand & Visual Spec (`brand-spec.md`)
+
+- **色彩规范（严格走 CSS 变量 Token）**：
+  - `--bg`: `#efede8`（社论暖冷纸色）
+  - `--bg-2`: `#e2dfd7`（次级纸张灰米色，用于 `alt` 页与卡片底）
+  - `--fg`: `#15130f`（深墨黑，用于正文与 `inv` 页底色）
+  - `--fg-2`: `#5d584d`（次要墨灰，对比度 ≥ 4.8:1）
+  - `--line`: `#15130f`（结构分隔线）
+  - `--accent`: `#c4301b`（《经济学人》社论朱红，用于关键拐点、红线警示与全场唯一 `hot` 引语页）
+  - `--accent-ink`: `#fff8f2`
+- **字体规范（响应用户硬性要求）**：
+  - **幻灯片正文与标题（全衬线体中文）**：
+    - `--font-display`: `"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif`
+    - `--font-body`: `"Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif`
+  - **元数据标签与数据编号**：
+    - `--font-mono`: `"IBM Plex Mono", "SF Mono", Menlo, "Noto Serif SC", monospace`
+  - **演讲者视图（`#presenter`）与英文讲稿**：
+    - 英文衬线/无衬线清晰提词排版，方便英文授课现场脱稿讲述。
+- **真实视觉资产清单（`ppt-images/` & 视频）**：
+  - `billions-bobby-return-supercut.mp4`（S01E06 + S07E12 内置中文字幕混剪）
+  - `jensen-huang-return-hq.mp4`（2026.11.30 黄仁勋重返英伟达总部内置中文字幕实拍）
+  - `ppt-images/01` 至 `ppt-images/12`（5 张 Wikimedia Commons 高分辨率 CC/公有领域原图 + 7 张高清带字幕视频关键帧）

@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>当“大到不能倒”变成“大到不能管” · 黄仁勋 11 天辞职与复职风波中的批判性思维</title>
+<script>
+if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('view')) {
+  location.replace(new URL('slides.html' + location.search + location.hash, location.href));
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #15130f;
+    --muted: #5d584d;
+    --accent: #c4301b;
+    --accent-soft: #fae6e2;
+    --paper: #efede8;
+    --paper-2: #e2dfd7;
+    --card: #f8f6f1;
+    --line: #15130f;
+    --line-soft: #c9c4b8;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16.5px/1.68 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; }
+  a { color: inherit; }
+
+  /* Top Site Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(239, 237, 232, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--line);
+  }
+  .site-header-inner {
+    max-width: 1420px;
+    margin: auto;
+    height: 68px;
+    padding: 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+  }
+  .brand-mark {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: var(--accent);
+    border: 1.5px solid var(--line);
+  }
+  .site-header nav {
+    display: flex;
+    gap: 24px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .site-header nav a { text-decoration: none; }
+  .site-header nav a:hover { color: var(--accent); }
+
+  /* Main Container */
+  .home-main {
+    max-width: 1420px;
+    margin: auto;
+    padding: 0 38px 84px;
+  }
+
+  /* Hero Section */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.95fr;
+    gap: 54px;
+    align-items: center;
+    padding: 40px 0 34px;
+    border-bottom: 1.5px solid var(--line-soft);
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 3px 11px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .hero h1 {
+    font-size: 56px;
+    line-height: 1.14;
+    margin: 0 0 14px;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .hero-desc {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.72;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .primary, .secondary, .quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 20px;
+    border: 1.5px solid var(--line);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .primary {
+    background: var(--accent);
+    border-color: var(--line);
+    color: #fff;
+  }
+  .primary:hover { background: #a82411; transform: translateY(-1px); }
+  .secondary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .secondary:hover { background: #2d2922; transform: translateY(-1px); }
+  .quiet {
+    background: var(--card);
+    color: var(--ink);
+  }
+  .quiet:hover { background: var(--paper-2); }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hero-meta span {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .hero-image {
+    position: relative;
+    border: 2px solid var(--line);
+    background: #000;
+    overflow: hidden;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .hero-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/11;
+    object-fit: cover;
+  }
+  .hero-image-credit {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background: rgba(21, 19, 15, 0.82);
+    color: #fff;
+    font-size: 12px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .hero-image-caption {
+    padding: 16px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 2px solid var(--line);
+  }
+  .hero-image-caption strong {
+    display: block;
+    color: #ffc94a;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .hero-image-caption p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  /* Launch Settings Bar */
+  .launch-settings {
+    margin-top: 26px;
+    padding: 16px 22px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    border: 1.5px solid var(--line);
+    background: var(--paper-2);
+  }
+  .mode-switch button {
+    border: 0;
+    background: transparent;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mode-switch button.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .launch-hint {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* Section Headings */
+  .section-heading {
+    margin: 48px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 900;
+  }
+  .section-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Dual Video Section */
+  .video-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .video-card {
+    border: 2px solid var(--line);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .video-card-head {
+    padding: 14px 20px;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .video-card-head strong { font-size: 17px; }
+  .video-card-head span {
+    padding: 2px 9px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .video-card video {
+    display: block;
+    width: 100%;
+    background: #000;
+    max-height: 410px;
+  }
+  .video-card-body {
+    padding: 16px 20px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .video-card-body p { margin: 0 0 10px; }
+
+  /* Chapter Filter Pills */
+  .chapter-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .filter-pill {
+    padding: 7px 16px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--accent);
+    border-color: var(--line);
+    color: #fff;
+  }
+
+  /* 18 Slides Thumbnail Grid */
+  .slide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .slide-card {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .slide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .slide-thumb {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #15130f;
+    border-bottom: 1.5px solid var(--line);
+    overflow: hidden;
+  }
+  .slide-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-play {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    padding: 4px 10px;
+    background: rgba(21, 19, 15, 0.85);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .slide-card-info {
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .slide-card-info b {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .slide-card-info h3 {
+    margin: 0 0 4px;
+    font-size: 16.5px;
+    line-height: 1.38;
+  }
+  .slide-card-info p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* Group & Module Division Cards */
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .member-card {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .member-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .member-number {
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 15px;
+  }
+  .member-name {
+    font-weight: 800;
+    font-size: 15px;
+    background: var(--paper-2);
+    padding: 2px 9px;
+    border: 1px solid var(--line);
+  }
+  .member-role {
+    margin: 0;
+    font-weight: 700;
+    font-size: 15.5px;
+  }
+  .member-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Modal Editor */
+  .editor-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(21, 19, 15, 0.65);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 100;
+  }
+  .editor-backdrop[hidden] { display: none; }
+  .editor {
+    width: min(680px, 95vw);
+    background: var(--paper);
+    border: 2px solid var(--line);
+    padding: 26px 30px;
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+  .editor h3 { margin: 0 0 16px; font-size: 24px; }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .editor-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .editor-grid input {
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+  }
+
+  .home-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .home-footer a { font-weight: 700; color: var(--ink); }
+
+  @media (max-width: 1050px) {
+    .hero, .video-grid { grid-template-columns: 1fr; }
+    .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .slide-grid, .member-grid, .editor-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      当“大到不能倒”变成“大到不能管”
+    </a>
+    <nav>
+      <a href="#slides">全部 18 页画面</a>
+      <a href="#videos">破冰双视频</a>
+      <a href="#group">小组分工</a>
+      <a href="script.html">中英双语讲稿</a>
+      <a href="presenter.html">英文演讲者控制台</a>
+      <a href="credits.html">图库与信源</a>
+    </nav>
+  </div>
+</header>
+
+<main class="home-main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">CRITICAL THINKING · ENGLISH COURSE PRESENTATION · 2026.11.30</p>
+      <h1>当“大到不能倒”<br>变成<span>“大到不能管”</span></h1>
+      <p class="hero-sub">黄仁勋 11 天辞职与复职风波中的批判性思维</p>
+      <p class="hero-desc">
+        页面视觉采用<strong>全衬线体中文社论排版</strong>，演讲者控制台与完整逐字稿采用<strong>英文（《经济学人》社论风开场 + 英语播客地道表达 + 同学中英对照定稿）</strong>。从华尔街神剧《亿万》Bobby 站在办公柜集结与旗舰基金抄底翻盘，到硅谷圣克拉拉总部黄仁勋脱下黑皮衣归来，层层剥离国安爆料、英雄光环、公司治理与地缘算力博弈的四层伪装。
+      </p>
+      <div class="hero-actions">
+        <button class="primary" id="startDeckBtn" type="button">▶ 开始放映（从第 1 页）</button>
+        <a class="secondary" href="presenter.html">🎙 英文演讲者控制台 (P)</a>
+        <a class="quiet" href="script.html">📄 中英双语逐字稿与练习</a>
+        <a class="quiet" href="static-backup.pdf" target="_blank">⬇ 静态 PDF 备份 (18页)</a>
+      </div>
+      <div class="hero-meta">
+        <span>18 页 16:9 固定舞台</span>
+        <span>全衬线体中文画面</span>
+        <span>全程英文提词 (Speaker Notes)</span>
+        <span>内置中文字幕双视频</span>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="ppt-images/01-jensen-huang-leather-jacket-stanford-2026.jpg" alt="2026年4月黄仁勋身穿黑皮衣在斯坦福大学">
+      <a class="hero-image-credit" href="credits.html">Wikimedia Commons · CC BY 4.0</a>
+      <div class="hero-image-caption">
+        <strong>2026.11.12 辞职 → 11.23 全票复职（单日暴涨 +$952B）</strong>
+        <p>“2008年政府救助的是以伟人名字命名的银行；2026年政府救助的是一个‘大到不能倒’的科技老板。”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="launch-settings" aria-label="播放模式设置">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <strong>点击幻灯片卡片时的启动方式：</strong>
+      <div class="mode-switch">
+        <button type="button" class="active" data-mode="single" id="modeSingle">单屏直接放映（slides.html）</button>
+        <button type="button" data-mode="presenter" id="modePresenter">双屏英文演讲者控制台（带英文提词+视频远控）</button>
+      </div>
+    </div>
+    <p class="launch-hint">放映中随时按 <b>← → / 空格</b> 翻页（含逐步揭示），按 <b>P</b> 弹出英文提词器，按 <b>O</b> 打开 18 页总览，按 <b>F</b> 全屏。</p>
+  </section>
+
+  <!-- ==================== DUAL VIDEOS ==================== -->
+  <section id="videos">
+    <div class="section-heading">
+      <h2>课堂破冰双视频（已内置高清中文字幕，支持直接播放或幻灯片内播放）</h2>
+      <p>已在第 02 页与第 03 页幻灯片内嵌，也可在此直接全屏播放或下载备份</p>
+    </div>
+    <div class="video-grid">
+      <article class="video-card">
+        <div class="video-card-head">
+          <strong>视频 1 · 美剧《亿万（Billions）》S01E06 办公柜演讲 + S07E12 旗舰基金抄底翻盘</strong>
+          <span>5分00秒 · 内置中字 · 第02页</span>
+        </div>
+        <video controls preload="metadata" poster="ppt-images/06-billions-s1e6-bobby-on-cabinet.jpg" src="billions-bobby-return-supercut.mp4"></video>
+        <div class="video-card-body">
+          <p><strong>第一部分（00:00–01:25 · S01E06）</strong>：政府施压逼迫退位，Bobby 站在办公柜上集结全员高呼反击（已剪除全部审讯室穿插杂镜头）。</p>
+          <p style="margin:0"><strong>第二部分（01:25–05:00 · S07E12 大结局）</strong>：Bobby 联手检方杀回公司当众将篡位者 Mike Prince 清零 → 老部下 <strong>Dollar Bill 愤怒质问</strong>“我们的钱全都跟着普林斯灰飞烟灭了！” → Bobby 揭秘提前三天将全员资金转入<strong>“旗舰基金（Admirals Fund）”</strong>底部抄底 → 全员狂欢翻三倍，Bobby 再次跃上办公桌宣布 <strong>Axe Global</strong> 重启！</p>
+        </div>
+      </article>
+
+      <article class="video-card">
+        <div class="video-card-head">
+          <strong>视频 2 · 现实对照：黄仁勋重返英伟达总部中庭</strong>
+          <span>35秒 · 内置中字 · 第03页</span>
+        </div>
+        <video controls preload="metadata" poster="ppt-images/12-jensen-huang-return-nvidia-lobby.jpg" src="jensen-huang-return-hq.mp4"></video>
+        <div class="video-card-body">
+          <p><strong>现实复刻与反常细节</strong>：2026 年 11 月 30 日，辞职 11 天后的黄仁勋重返圣克拉拉总部三层中庭，数百名员工齐声高呼 <em>“JENSEN!”</em>，他拥抱员工高喊 <em>“Let's get to work!”</em> 并笑称这 11 天学到了 <em>“我会成为一名更好的 CEO”</em>。</p>
+          <p style="margin:0"><strong>思辨切入点</strong>：人回来了，但穿了 30 年的标志性<strong>黑色皮衣脱下了</strong>；48 小时后标普将其列入负面信用观察名单。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 18 SLIDES THUMBNAIL GRID ==================== -->
+  <section id="slides">
+    <div class="section-heading">
+      <h2>全部 18 页幻灯片总览（点击任意一页从该页开始放映）</h2>
+      <p>缩略图为 1920×1080 舞台真实渲染截图（polish/round-2/s01.png – s18.png）</p>
+    </div>
+    <div class="chapter-filters" id="chapterFilters"></div>
+    <div class="slide-grid" id="slideGrid"></div>
+  </section>
+
+  <!-- ==================== GROUP & MODULE DIVISION ==================== -->
+  <section id="group">
+    <div class="section-heading">
+      <h2>小组展示结构与主讲人分工（5 个模块 · 总时长约 14–15 分钟）</h2>
+      <button class="quiet" id="editGroupBtn" type="button">编辑组员署名</button>
+    </div>
+    <div class="member-grid" id="memberGrid"></div>
+  </section>
+
+  <footer class="home-footer">
+    <span>Critical Thinking Course Presentation · 2026.11.30 · All Slide Body Typography in Serif Chinese / Presenter Console in English</span>
+    <div>
+      <a href="slides.html#1">全屏幻灯片</a> ·
+      <a href="presenter.html">英文演讲者控制台</a> ·
+      <a href="script.html">中英双语逐字稿</a> ·
+      <a href="credits.html">图片来源与信源索引</a> ·
+      <a href="static-backup.pdf">静态 PDF 备份</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Group Editor Modal -->
+<div class="editor-backdrop" id="groupModal" hidden>
+  <form class="editor" id="groupForm">
+    <h3>编辑各幕主讲人署名（保存在本地浏览器）</h3>
+    <div class="editor-grid" id="editorFields"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="quiet" type="button" id="resetGroupBtn">恢复默认</button>
+      <button class="quiet" type="button" id="closeGroupBtn">取消</button>
+      <button class="primary" type="submit">保存分工</button>
+    </div>
+  </form>
+</div>
+
+<script>
+(() => {
+  const PARTS = [
+    { id: 1, name: '序幕 · Prologue', pages: 'P01–P04', time: '3.0 分钟', defaultMember: 'Speaker A (Prologue)', desc: '《亿万》混剪 × 黄仁勋重返总部双视频对照 + 25天市值过山车（The Economist 社论风英文引入）' },
+    { id: 2, name: '第一幕 · Act 1', pages: 'P05–P08', time: '3.5 分钟', defaultMember: 'Speaker A / B (Act 1)', desc: '认识论切割（Two Ops）、四个认识论追问（防御性简报/GDSII）、《纽约时报》四阶段框架漂移与三级证据表' },
+    { id: 3, name: '第二幕 · Act 2', pages: 'P09–P11', time: '2.5 分钟', defaultMember: 'Speaker B (Act 2)', desc: '特朗普“扬基队不能没有贝比·鲁斯”、浪漫领导力谬误、光环效应双标表与跨语境四大舆论场框架矩阵' },
+    { id: 4, name: '第三幕 · Act 3', pages: 'P12–P15', time: '3.5 分钟', defaultMember: 'Speaker C (Act 3)', desc: '高管私生活四条制度红线、Section 16 与 D&O 责任险自保、“AI 央行行长”信贷紧缩与五案横向对标（同学英文定稿）' },
+    { id: 5, name: '第四幕 & 结语 · Act 4', pages: 'P16–P18', time: '2.5 分钟', defaultMember: 'Speaker D (Act 4 & Closing)', desc: '《经济学人》“伟人救助”悖论、远程致命开关自相矛盾、两大地缘反讽与明日国会听证两问（同学英文定稿）' }
+  ];
+
+  const PAGES = [
+    { no: 1, part: 1, id: 'cover', title: '封面：当“大到不能倒”变成“大到不能管”', cue: 'Cold Open: When "too big to fail" mutates into "too central to govern"' },
+    { no: 2, part: 1, id: 'prologue-billions', title: '华尔街神剧《亿万》：办公柜反击 × 旗舰基金抄底翻盘', cue: 'Play Video 1: Bobby Axelrod S01E06 speech & S07E12 Admirals Fund magnum opus' },
+    { no: 3, part: 1, id: 'prologue-reality', title: '硅谷现实对照：人回来了，但那件黑皮衣脱下了', cue: 'Play Video 2: Life imitates Showtime in Santa Clara, minus the leather jacket' },
+    { no: 4, part: 1, id: 'prologue-rollercoaster', title: '+$952B 单日市值奇迹与 25 天权力过山车', cue: '$1.04T wipeout → $952B single-day rebound → S&P CreditWatch Negative pullback' },
+    { no: 5, part: 2, id: 'act1-gate', title: '第一幕：两条平行行动线的“认识论切割”（Two Ops）', cue: 'Separate Op 1 (Megaspeed trade compliance) from Op 2 (the midterm classified leak)' },
+    { no: 6, part: 2, id: 'act1-questions', title: '击穿“枕边话泄密叛国论”的四个认识论追问', cue: 'Leak motive, no defensive briefing (Swalwell), GDSII tape-out files, "useful idiot"' },
+    { no: 7, part: 2, id: 'act1-nyt-drift', title: '《纽约时报》跨越 13 个月的四阶段“框架漂移”', cue: 'Oct 2025 trade story → Spy Plot headline → Workplace pivot → Hunan compound profiling' },
+    { no: 8, part: 2, id: 'act1-audit', title: '认识论证据三级分流：确凿事实 vs. 待查争议 vs. 舆论跳跃', cue: 'Three-tier epistemic audit separating verified code breaches from debunked spy claims' },
+    { no: 9, part: 3, id: 'act2-babe-ruth', title: '第二幕：特朗普“纽约扬基队不能没有贝比·鲁斯”', cue: 'Trump\'s Babe Ruth analogy & the Romantic Leadership Fallacy' },
+    { no: 10, part: 3, id: 'act2-attribution', title: '光环效应下的双重标准：创始人神话 vs. 现代公司法', cue: '60 direct reports, subordinate affair, and Special Pleading ("walk you out the door")' },
+    { no: 11, part: 3, id: 'act2-media-matrix', title: '跨语境四大舆论场框架矩阵与隐含盲区', cue: 'NYT National Security vs. Economist Rule-of-Law vs. Silicon Valley Utilitarian vs. Chinese Media' },
+    { no: 12, part: 4, id: 'act3-redlines', title: '第三幕：高管私生活何时不再是私事？四条制度红线', cue: 'Four clear rules: business conflicts, boss-subordinate power, blackmail risk, disclosure' },
+    { no: 13, part: 4, id: 'act3-board-cya', title: '前六天的“未审先斩”：季度合规确认函与 D&O 责任险自保', cue: 'Section 16 quarterly attestations, D&O insurance fraud exclusion & director self-protection' },
+    { no: 14, part: 4, id: 'act3-central-bank', title: '后五天的极限反转：“AI 央行行长”与 60 人单点绑定帝国', cue: 'Neoclouds 24% revenue, cautious interim CEO Colette Kress, 20% HBM discount & Trump call' },
+    { no: 15, part: 4, id: 'act3-benchmark', title: '五案横向对标：普罗富莫 / 英特尔 / 麦当劳 / OpenAI / 英伟达', cue: 'Why Profumo, Krzanich, and Easterbrook were permanently ousted while Huang returned' },
+    { no: 16, part: 5, id: 'act4-economist', title: '第四幕：《经济学人》三周社论交锋与“伟人救助”悖论', cue: 'Three-layer risk concentration (US market → AI → Nvidia → one man) & Sarah Guo\'s rebuttal' },
+    { no: 17, part: 5, id: 'act4-irony', title: '《经济学人》的逻辑矛盾与两大地缘政治反讽', cue: 'Irony of remote kill switches + how cutting off overseas clouds accelerates China\'s local chips' },
+    { no: 18, part: 5, id: 'closing', title: '结语：明日国会听证会两问与四个批判性思维习惯', cue: 'Dec 1–3 Hearings (Did he know? Did he allow it?) & 4 lasting Critical Thinking habits' }
+  ];
+
+  let playMode = localStorage.getItem('jh-play-mode') || 'single';
+  const modeSingle = document.getElementById('modeSingle');
+  const modePresenter = document.getElementById('modePresenter');
+  function updateModeUI() {
+    modeSingle.classList.toggle('active', playMode === 'single');
+    modePresenter.classList.toggle('active', playMode === 'presenter');
+  }
+  modeSingle.onclick = () => { playMode = 'single'; localStorage.setItem('jh-play-mode', playMode); updateModeUI(); };
+  modePresenter.onclick = () => { playMode = 'presenter'; localStorage.setItem('jh-play-mode', playMode); updateModeUI(); };
+  updateModeUI();
+
+  function launchSlide(no) {
+    if (playMode === 'presenter') {
+      location.href = `slides.html?presenter=1#${no}`;
+    } else {
+      location.href = `slides.html#${no}`;
+    }
+  }
+  document.getElementById('startDeckBtn').onclick = () => launchSlide(1);
+
+  // Render chapter filters & slide grid
+  let currentPart = 0;
+  const filterWrap = document.getElementById('chapterFilters');
+  const slideGrid = document.getElementById('slideGrid');
+
+  function renderFilters() {
+    filterWrap.innerHTML = '';
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'filter-pill' + (currentPart === 0 ? ' active' : '');
+    allBtn.textContent = `全部画面 (${PAGES.length})`;
+    allBtn.onclick = () => { currentPart = 0; renderFilters(); renderSlides(); };
+    filterWrap.appendChild(allBtn);
+
+    PARTS.forEach(pt => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter-pill' + (currentPart === pt.id ? ' active' : '');
+      b.textContent = `${pt.name} (${pt.pages})`;
+      b.onclick = () => { currentPart = pt.id; renderFilters(); renderSlides(); };
+      filterWrap.appendChild(b);
+    });
+  }
+
+  function renderSlides() {
+    slideGrid.innerHTML = '';
+    PAGES.filter(p => !currentPart || p.part === currentPart).forEach(p => {
+      const a = document.createElement('a');
+      a.className = 'slide-card';
+      a.href = `slides.html#${p.no}`;
+      const numStr = String(p.no).padStart(2, '0');
+      const pt = PARTS.find(x => x.id === p.part);
+      a.innerHTML = `
+        <div class="slide-thumb">
+          <img src="polish/round-2/s${numStr}.png" alt="第${numStr}页 · ${p.title}" loading="lazy">
+          <span class="thumb-play">▶ ${pt.name}</span>
+        </div>
+        <div class="slide-card-info">
+          <b>${numStr}</b>
+          <div>
+            <h3>${p.title}</h3>
+            <p>${p.cue}</p>
+          </div>
+        </div>
+      `;
+      a.onclick = e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        launchSlide(p.no);
+      };
+      slideGrid.appendChild(a);
+    });
+  }
+  renderFilters();
+  renderSlides();
+
+  // Render editable group division
+  const STORAGE_KEY = 'jh-group-members-v1';
+  function getMembers() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; }
+  }
+  function renderGroup() {
+    const saved = getMembers();
+    const grid = document.getElementById('memberGrid');
+    grid.innerHTML = '';
+    PARTS.forEach(pt => {
+      const who = saved[pt.id] || pt.defaultMember;
+      const card = document.createElement('article');
+      card.className = 'member-card';
+      card.innerHTML = `
+        <div>
+          <div class="member-head">
+            <span class="member-number">${pt.pages} · ${pt.time}</span>
+            <span class="member-name">${who}</span>
+          </div>
+          <p class="member-role" style="margin-top:10px">${pt.name}</p>
+        </div>
+        <p class="member-desc">${pt.desc}</p>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  renderGroup();
+
+  const modal = document.getElementById('groupModal');
+  const fields = document.getElementById('editorFields');
+  document.getElementById('editGroupBtn').onclick = () => {
+    const saved = getMembers();
+    fields.innerHTML = '';
+    PARTS.forEach(pt => {
+      const lbl = document.createElement('label');
+      lbl.textContent = `${pt.name} (${pt.pages})`;
+      const inp = document.createElement('input');
+      inp.name = 'm_' + pt.id;
+      inp.value = saved[pt.id] || pt.defaultMember;
+      lbl.appendChild(inp);
+      fields.appendChild(lbl);
+    });
+    modal.hidden = false;
+  };
+  document.getElementById('closeGroupBtn').onclick = () => { modal.hidden = true; };
+  document.getElementById('resetGroupBtn').onclick = () => {
+    localStorage.removeItem(STORAGE_KEY);
+    renderGroup();
+    modal.hidden = true;
+  };
+  document.getElementById('groupForm').onsubmit = e => {
+    e.preventDefault();
+    const out = {};
+    PARTS.forEach(pt => {
+      const val = e.target.elements['m_' + pt.id].value.trim();
+      if (val) out[pt.id] = val;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    renderGroup();
+    modal.hidden = true;
+  };
+})();
+</script>
+</body>
+</html>

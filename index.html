@@ -23,19 +23,44 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     --line: #15130f;
     --line-soft: #c9c4b8;
     --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --en-serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: 16.5px/1.68 var(--serif);
+    font: 16px/1.65 var(--serif);
     -webkit-font-smoothing: antialiased;
   }
   button, input, select, textarea { font: inherit; }
   a { color: inherit; }
+  [hidden] { display: none !important; }
 
-  /* Top Site Header */
+  /* Common Buttons */
+  .primary, .secondary, .quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 1.5px solid var(--line);
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .primary { background: var(--accent); border-color: var(--line); color: #fff; }
+  .primary:hover { background: #a82411; transform: translateY(-1px); }
+  .secondary { background: var(--ink); color: var(--paper); }
+  .secondary:hover { background: #2d2922; transform: translateY(-1px); }
+  .quiet { background: var(--card); color: var(--ink); }
+  .quiet:hover { background: var(--paper-2); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
+
+  /* ==================== HOME PORTAL (#homeApp) ==================== */
   .site-header {
     position: sticky;
     top: 0;
@@ -47,7 +72,7 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
   .site-header-inner {
     max-width: 1420px;
     margin: auto;
-    height: 68px;
+    height: 66px;
     padding: 0 38px;
     display: flex;
     align-items: center;
@@ -61,7 +86,6 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     text-decoration: none;
     font-weight: 900;
     font-size: 19px;
-    letter-spacing: 0.01em;
   }
   .brand-mark {
     display: inline-block;
@@ -72,7 +96,7 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
   }
   .site-header nav {
     display: flex;
-    gap: 24px;
+    gap: 22px;
     font-size: 15px;
     font-weight: 700;
     color: var(--muted);
@@ -81,20 +105,17 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
   .site-header nav a { text-decoration: none; }
   .site-header nav a:hover { color: var(--accent); }
 
-  /* Main Container */
   .home-main {
     max-width: 1420px;
     margin: auto;
     padding: 0 38px 84px;
   }
-
-  /* Hero Section */
   .hero {
     display: grid;
     grid-template-columns: 1.2fr 0.95fr;
-    gap: 54px;
+    gap: 52px;
     align-items: center;
-    padding: 40px 0 34px;
+    padding: 36px 0 30px;
     border-bottom: 1.5px solid var(--line-soft);
   }
   .eyebrow {
@@ -108,67 +129,17 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     letter-spacing: 0.08em;
   }
   .hero h1 {
-    font-size: 56px;
+    font-size: 54px;
     line-height: 1.14;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     font-weight: 900;
     letter-spacing: -0.015em;
   }
   .hero h1 span { color: var(--accent); }
-  .hero-sub {
-    font-size: 22px;
-    font-weight: 700;
-    margin: 0 0 14px;
-    color: var(--ink);
-  }
-  .hero-desc {
-    margin: 0 0 24px;
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.72;
-  }
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .primary, .secondary, .quiet {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 10px 20px;
-    border: 1.5px solid var(--line);
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .primary {
-    background: var(--accent);
-    border-color: var(--line);
-    color: #fff;
-  }
-  .primary:hover { background: #a82411; transform: translateY(-1px); }
-  .secondary {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .secondary:hover { background: #2d2922; transform: translateY(-1px); }
-  .quiet {
-    background: var(--card);
-    color: var(--ink);
-  }
-  .quiet:hover { background: var(--paper-2); }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+  .hero-sub { font-size: 21px; font-weight: 700; margin: 0 0 12px; }
+  .hero-desc { margin: 0 0 22px; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
   .hero-meta span {
     font-size: 13px;
     font-weight: 700;
@@ -176,7 +147,6 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     border: 1px solid var(--line);
     background: var(--card);
   }
-
   .hero-image {
     position: relative;
     border: 2px solid var(--line);
@@ -184,12 +154,7 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     overflow: hidden;
     box-shadow: 10px 10px 0 var(--ink);
   }
-  .hero-image img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16/11;
-    object-fit: cover;
-  }
+  .hero-image img { display: block; width: 100%; aspect-ratio: 16/11; object-fit: cover; }
   .hero-image-credit {
     position: absolute;
     top: 12px;
@@ -202,39 +167,30 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     border: 1px solid rgba(255,255,255,0.3);
   }
   .hero-image-caption {
-    padding: 16px 20px;
+    padding: 15px 20px;
     background: var(--ink);
     color: var(--paper);
     border-top: 2px solid var(--line);
   }
-  .hero-image-caption strong {
-    display: block;
-    color: #ffc94a;
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-  .hero-image-caption p {
-    margin: 0;
-    font-size: 14px;
-    opacity: 0.9;
-  }
+  .hero-image-caption strong { display: block; color: #ffc94a; font-size: 15px; margin-bottom: 4px; }
+  .hero-image-caption p { margin: 0; font-size: 13.5px; opacity: 0.9; }
 
-  /* Launch Settings Bar */
+  /* Dual-Screen Launch Settings Bar on Homepage */
   .launch-settings {
-    margin-top: 26px;
-    padding: 16px 22px;
-    border: 1.5px solid var(--line);
+    margin-top: 24px;
+    padding: 18px 22px;
+    border: 2px solid var(--line);
     background: var(--card);
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 24px;
     align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
   }
   .mode-switch {
     display: inline-flex;
     border: 1.5px solid var(--line);
     background: var(--paper-2);
+    margin-right: 12px;
   }
   .mode-switch button {
     border: 0;
@@ -245,19 +201,33 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     cursor: pointer;
   }
   .mode-switch button.active {
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--accent);
+    color: #fff;
   }
-  .launch-hint {
-    margin: 0;
-    font-size: 14px;
+  .screen-picker-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .screen-picker-row select {
+    flex: 1;
+    min-width: 220px;
+    height: 42px;
+    padding: 0 12px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+  }
+  .screen-hint {
+    margin: 6px 0 0;
+    font-size: 13px;
     color: var(--muted);
   }
 
-  /* Section Headings */
   .section-heading {
-    margin: 48px 0 20px;
-    padding-bottom: 12px;
+    margin: 44px 0 18px;
+    padding-bottom: 10px;
     border-bottom: 2px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -265,85 +235,24 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     flex-wrap: wrap;
     gap: 12px;
   }
-  .section-heading h2 {
-    margin: 0;
-    font-size: 30px;
-    font-weight: 900;
-  }
-  .section-heading p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 15px;
-  }
+  .section-heading h2 { margin: 0; font-size: 28px; font-weight: 900; }
+  .section-heading p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
-  /* Dual Video Section */
-  .video-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 28px;
-    align-items: start;
-  }
-  .video-card {
-    border: 2px solid var(--line);
-    background: var(--card);
-    overflow: hidden;
-  }
-  .video-card-head {
-    padding: 14px 20px;
-    background: var(--ink);
-    color: var(--paper);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .video-card-head strong { font-size: 17px; }
-  .video-card-head span {
-    padding: 2px 9px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .video-card video {
-    display: block;
-    width: 100%;
-    background: #000;
-    max-height: 410px;
-  }
-  .video-card-body {
-    padding: 16px 20px;
-    font-size: 15px;
-    color: var(--ink);
-  }
-  .video-card-body p { margin: 0 0 10px; }
-
-  /* Chapter Filter Pills */
-  .chapter-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
-  }
+  .chapter-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
   .filter-pill {
-    padding: 7px 16px;
+    padding: 7px 15px;
     border: 1.5px solid var(--line);
     background: var(--card);
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
   }
-  .filter-pill.active {
-    background: var(--accent);
-    border-color: var(--line);
-    color: #fff;
-  }
+  .filter-pill.active { background: var(--accent); color: #fff; }
 
-  /* 18 Slides Thumbnail Grid */
   .slide-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
+    gap: 22px;
   }
   .slide-card {
     border: 1.5px solid var(--line);
@@ -352,12 +261,9 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .slide-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 6px 6px 0 var(--ink);
-  }
+  .slide-card:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--ink); }
   .slide-thumb {
     position: relative;
     aspect-ratio: 16/9;
@@ -365,58 +271,38 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     border-bottom: 1.5px solid var(--line);
     overflow: hidden;
   }
-  .slide-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
+  .slide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb-play {
     position: absolute;
-    right: 12px;
-    bottom: 10px;
-    padding: 4px 10px;
-    background: rgba(21, 19, 15, 0.85);
+    right: 10px;
+    bottom: 8px;
+    padding: 3px 9px;
+    background: rgba(21, 19, 15, 0.86);
     color: #fff;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     border: 1px solid rgba(255,255,255,0.3);
   }
   .slide-card-info {
-    padding: 14px 16px;
+    padding: 13px 15px;
     display: grid;
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 34px 1fr;
     gap: 10px;
     align-items: start;
   }
-  .slide-card-info b {
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--accent);
-    line-height: 1.2;
-  }
-  .slide-card-info h3 {
-    margin: 0 0 4px;
-    font-size: 16.5px;
-    line-height: 1.38;
-  }
-  .slide-card-info p {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.45;
-  }
+  .slide-card-info b { font-size: 19px; font-weight: 900; color: var(--accent); }
+  .slide-card-info h3 { margin: 0 0 4px; font-size: 16px; line-height: 1.36; }
+  .slide-card-info p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.42; }
 
-  /* Group & Module Division Cards */
   .member-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 18px;
+    gap: 16px;
   }
   .member-card {
     border: 1.5px solid var(--line);
     background: var(--card);
-    padding: 18px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -429,70 +315,20 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     padding-bottom: 8px;
     border-bottom: 1px solid var(--line-soft);
   }
-  .member-number {
-    font-weight: 900;
-    color: var(--accent);
-    font-size: 15px;
-  }
+  .member-number { font-weight: 900; color: var(--accent); font-size: 14px; }
   .member-name {
     font-weight: 800;
-    font-size: 15px;
+    font-size: 14px;
     background: var(--paper-2);
-    padding: 2px 9px;
+    padding: 2px 8px;
     border: 1px solid var(--line);
   }
-  .member-role {
-    margin: 0;
-    font-weight: 700;
-    font-size: 15.5px;
-  }
-  .member-desc {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-
-  /* Modal Editor */
-  .editor-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(21, 19, 15, 0.65);
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    z-index: 100;
-  }
-  .editor-backdrop[hidden] { display: none; }
-  .editor {
-    width: min(680px, 95vw);
-    background: var(--paper);
-    border: 2px solid var(--line);
-    padding: 26px 30px;
-    box-shadow: 12px 12px 0 var(--ink);
-  }
-  .editor h3 { margin: 0 0 16px; font-size: 24px; }
-  .editor-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-  .editor-grid label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .editor-grid input {
-    padding: 8px 10px;
-    border: 1.5px solid var(--line);
-    background: #fff;
-  }
+  .member-role { margin: 0; font-weight: 700; font-size: 15px; }
+  .member-desc { margin: 0; font-size: 13px; color: var(--muted); }
 
   .home-footer {
-    margin-top: 56px;
-    padding-top: 24px;
+    margin-top: 52px;
+    padding-top: 22px;
     border-top: 2px solid var(--line);
     display: flex;
     justify-content: space-between;
@@ -503,325 +339,1416 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
   }
   .home-footer a { font-weight: 700; color: var(--ink); }
 
-  @media (max-width: 1050px) {
-    .hero, .video-grid { grid-template-columns: 1fr; }
+  /* ==================== PRESENTER CONSOLE (#presenterApp) ==================== */
+  .presenter-shell {
+    max-width: 1620px;
+    margin: auto;
+    padding: 0 26px 96px;
+  }
+  .presenter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 2px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .presenter-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .presenter-header h1 {
+    font-size: 22px;
+    margin: 0;
+    font-weight: 900;
+  }
+  .private-label {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .status-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+  }
+  .status-pill.connected {
+    background: #dff3e4;
+    border-color: #1b6535;
+    color: #134e27;
+  }
+  .operator-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Top Progress & Page Rail */
+  .progress-panel {
+    margin: 16px 0;
+    padding: 14px 18px;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .part-position { margin: 0; font-size: 19px; font-weight: 900; }
+  .page-rail {
+    display: grid;
+    grid-template-columns: repeat(18, 1fr);
+    gap: 5px;
+  }
+  .page-rail button {
+    height: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    cursor: pointer;
+    padding: 0;
+  }
+  .page-rail button.done { background: #8c8578; }
+  .page-rail button.current { background: var(--accent); transform: scaleY(1.35); }
+  .page-rail button.part-start { border-left: 3px solid var(--ink); }
+
+  /* Presenter Main Grid: Left Cue Teleprompter + Right Live Preview / Display / Video Controls */
+  .presenter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) 480px;
+    gap: 22px;
+    align-items: start;
+  }
+  .cue-panel {
+    border: 2px solid var(--line);
+    background: #fffdf9;
+    padding: 26px 32px;
+    min-height: 680px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .page-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid var(--line-soft);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  #cueTitle {
+    margin: 0 0 14px;
+    font-size: 28px;
+    line-height: 1.3;
+    font-weight: 900;
+  }
+  .cue-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .cue-keywords span {
+    padding: 4px 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font: 700 15px/1.3 var(--en-serif);
+  }
+  .cue-script-box {
+    font: 400 20.5px/1.78 var(--en-serif);
+    color: #15130f;
+  }
+  .cue-script-box p { margin: 0 0 16px; }
+  .cue-script-box mark {
+    background: #fde293;
+    padding: 1px 5px;
+    font-weight: 700;
+  }
+  .cue-script-box .video-cue-banner {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: #15130f;
+    color: #fff;
+    border-left: 6px solid var(--accent);
+    font: 700 15.5px/1.5 var(--serif);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  body.large-cues .cue-script-box {
+    font-size: 25px;
+    line-height: 1.82;
+  }
+  body.large-cues .cue-keywords span {
+    font-size: 18px;
+  }
+  .zh-ref-details {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1.5px dashed var(--line-soft);
+    font: 15.5px/1.7 var(--serif);
+    color: var(--muted);
+  }
+  .zh-ref-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Right Sidebar Stack */
+  .side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .side-panel {
+    border: 1.5px solid var(--line);
+    background: var(--card);
+    padding: 16px 18px;
+  }
+  .side-panel h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .live-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border: 1.5px solid var(--line);
+    overflow: hidden;
+  }
+  .live-preview iframe {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .preview-caption {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 700;
+  }
+  .next-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .next-number {
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  /* Video Control Panel in Presenter Console */
+  .preset-video-btns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .media-transport {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .media-transport button, .media-transport label {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13.5px;
+  }
+  .media-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .media-seek { flex: 1; accent-color: var(--accent); }
+
+  /* Screen Control Panel */
+  .screen-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .screen-control select {
+    width: 100%;
+    height: 38px;
+    padding: 0 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+  .screen-btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .screen-btn-row button {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    flex: 1;
+  }
+
+  /* Bottom Fixed Speaker Bar */
+  .speaker-navigation {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: rgba(239, 237, 232, 0.96);
+    backdrop-filter: blur(8px);
+    border-top: 2px solid var(--line);
+    padding: 10px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .speaker-nav-left, .speaker-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .timer {
+    font-size: 26px;
+    font-weight: 900;
+    min-width: 84px;
+    text-align: center;
+  }
+
+  /* Modal & Toast */
+  .editor-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(21, 19, 15, 0.65);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 2000;
+  }
+  .editor {
+    width: min(680px, 95vw);
+    background: var(--paper);
+    border: 2px solid var(--line);
+    padding: 26px 30px;
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+  .editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .editor-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
+  .editor-grid input { padding: 8px 10px; border: 1.5px solid var(--line); background: #fff; }
+
+  .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 78px;
+    z-index: 3000;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--accent);
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 14px;
+    max-width: min(520px, 90vw);
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.25);
+  }
+
+  @media (max-width: 1180px) {
+    .hero, .launch-settings, .presenter-grid { grid-template-columns: 1fr; }
     .slide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 680px) {
-    .slide-grid, .member-grid, .editor-grid { grid-template-columns: 1fr; }
-    .hero h1 { font-size: 38px; }
   }
 </style>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="site-header-inner">
-    <a class="site-brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true"></span>
-      当“大到不能倒”变成“大到不能管”
-    </a>
-    <nav>
-      <a href="#slides">全部 18 页画面</a>
-      <a href="#videos">破冰双视频</a>
-      <a href="#group">小组分工</a>
-      <a href="script.html">中英双语讲稿</a>
-      <a href="presenter.html">英文演讲者控制台</a>
-      <a href="credits.html">图库与信源</a>
-    </nav>
+<!-- ==================== 1. HOME PORTAL VIEW (#homeApp) ==================== -->
+<div id="homeApp">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        当“大到不能倒”变成“大到不能管”
+      </a>
+      <nav>
+        <a href="#slides">全部 18 页画面</a>
+        <a href="#group">小组分工</a>
+        <a href="index.html?view=presenter&amp;start=1">双屏演讲者控制台</a>
+        <a href="script.html">中英双语讲稿</a>
+        <a href="credits.html">图库与信源</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">CRITICAL THINKING · ENGLISH COURSE PRESENTATION · 2026.11.30</p>
+        <h1>当“大到不能倒”<br>变成<span>“大到不能管”</span></h1>
+        <p class="hero-sub">黄仁勋 11 天辞职与复职风波中的批判性思维</p>
+        <p class="hero-desc">
+          主 PPT 画面采用<strong>全衬线体中文社论排版</strong>（页面内不嵌入视频播放器，保持干净的学术报刊版面）；点击<strong>“开始双屏放映”</strong>将使用<strong>两个独立浏览器窗口</strong>：新窗口播放主 PPT（<code>slides.html</code>），主显示器窗口保留<strong>英文演讲者控制台</strong>，可在控制台一键将《亿万》混剪与黄仁勋回归视频直接投放到外接放映屏全屏播放。
+        </p>
+        <div class="hero-actions">
+          <button class="primary" id="homePlay" type="button">▶ 开始放映（双屏联动）</button>
+          <button class="secondary" id="continuePlay" type="button" hidden>继续上次位置</button>
+          <a class="quiet" href="script.html">📄 中英双语完整讲稿</a>
+          <a class="quiet" href="static-backup.pdf" target="_blank">⬇ 静态 PDF 备份 (18页)</a>
+        </div>
+        <div class="hero-meta">
+          <span>18 页全衬线中文主 PPT</span>
+          <span>双独立窗口：外接屏放 PPT + 主屏英文控制台</span>
+          <span>控制台一键远控全屏播放 2 段破冰视频</span>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="ppt-images/01-jensen-huang-leather-jacket-stanford-2026.jpg" alt="2026年4月黄仁勋身穿黑皮衣在斯坦福大学">
+        <a class="hero-image-credit" href="credits.html">Wikimedia Commons · CC BY 4.0</a>
+        <div class="hero-image-caption">
+          <strong>2026.11.12 辞职 → 11.23 全票复职（单日暴涨 +$952B）</strong>
+          <p>“2008年政府救助的是以伟人名字命名的银行；2026年政府救助的是一个‘大到不能倒’的科技老板。”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="launch-settings" aria-label="双屏播放与外接显示器设置">
+      <div>
+        <div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+          <div class="mode-switch">
+            <button type="button" class="active" data-mode="presenter">双屏演讲（主屏英文控制台 + 外接屏主PPT）</button>
+            <button type="button" data-mode="single">单屏直接放映</button>
+          </div>
+        </div>
+        <p class="screen-hint" id="modeHint">当前为双屏模式：点击“开始放映”或下方任意一页，将打开可拖到外接显示器的主 PPT 窗口，本窗口切换为英文演讲者控制台。</p>
+      </div>
+      <div>
+        <div class="screen-picker-row">
+          <select id="homeScreen" aria-label="选择外接放映显示器">
+            <option value="">浏览器默认位置 / 手动拖到外接显示器</option>
+          </select>
+          <button class="quiet" id="homeDetectScreens" type="button">识别扩展屏</button>
+        </div>
+        <p class="screen-hint" id="homeScreenHint">可直接将放映窗口拖到外接显示器。需要自动定位时，可以主动点“识别扩展屏”。</p>
+      </div>
+    </section>
+
+    <section id="slides">
+      <div class="section-heading">
+        <h2>全部 18 页主 PPT 画面（点击任意一页从该页开始双屏放映）</h2>
+        <p id="gridHint">主 PPT 页面内不含视频控件；两段视频均由演讲者控制台一键投放到放映屏播放。</p>
+      </div>
+      <div class="chapter-filters" id="chapterFilters" aria-label="按幕次筛选"></div>
+      <div class="slide-grid" id="slideGrid"></div>
+    </section>
+
+    <section id="group">
+      <div class="section-heading">
+        <h2>小组展示结构与主讲人分工（5 个模块 · 总时长约 14–15 分钟）</h2>
+        <button class="quiet" id="editGroup" type="button">编辑组员署名</button>
+      </div>
+      <div class="member-grid" id="memberGrid"></div>
+    </section>
+
+    <footer class="home-footer">
+      <span>Critical Thinking Course Presentation · 2026.11.30</span>
+      <div>
+        <a href="index.html?view=presenter&amp;start=1">双屏演讲者控制台</a> ·
+        <a href="slides.html#1">单屏主 PPT</a> ·
+        <a href="script.html">中英双语逐字稿</a> ·
+        <a href="credits.html">图片来源与信源索引</a> ·
+        <a href="static-backup.pdf">静态 PDF 备份</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- ==================== 2. PRESENTER CONSOLE VIEW (#presenterApp) ==================== -->
+<main id="presenterApp" class="presenter-shell" hidden>
+  <header class="presenter-header">
+    <div class="presenter-header-left">
+      <a class="site-brand" href="index.html" id="backHomeLink" title="返回门户首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+      </a>
+      <h1>演讲者控制台（主显示器操作端）</h1>
+      <span class="private-label">英文提词 + 视频远控</span>
+      <span class="status-pill" id="connectionStatus">未连接外接放映屏</span>
+    </div>
+    <div class="operator-actions">
+      <button class="quiet" id="largeCues" type="button">大字英文提词</button>
+      <a class="quiet" href="script.html" target="_blank">📄 完整中英讲稿</a>
+      <button class="quiet" id="focusAudience" type="button">显示放映窗口</button>
+      <button class="primary" id="openAudience" type="button">⛶ 打开主 PPT 放映屏（外接显示器）</button>
+    </div>
+  </header>
+
+  <section class="progress-panel" aria-label="当前演讲进度">
+    <div class="progress-top">
+      <h2 class="part-position" id="partPosition">序幕 · Prologue</h2>
+      <span id="partOwner" style="font-weight:700;color:var(--accent)"></span>
+      <span id="globalPosition" style="font-weight:700;color:var(--muted)">第 01 / 18 页</span>
+    </div>
+    <div class="page-rail" id="pageRail" aria-label="全部 18 页进度与快速跳页"></div>
+  </section>
+
+  <div class="presenter-grid">
+    <!-- Left: Large English Speech Script & Keywords -->
+    <section class="cue-panel">
+      <div class="page-label">
+        <span id="cuePageLabel">当前页 · English Speaker Script</span>
+        <span id="buildStatus">本页内容已完整显示</span>
+      </div>
+      <h2 id="cueTitle"></h2>
+      <div class="cue-keywords" id="cueKeywords"></div>
+      <div class="cue-script-box" id="cueScript"></div>
+      <details class="zh-ref-details">
+        <summary>展开本页中文脉络对照（供排练核对）</summary>
+        <div id="cueZhText" style="margin-top:10px"></div>
+      </details>
+    </section>
+
+    <!-- Right: Live Audience Preview + External Screen Placement + Remote Video Trigger -->
+    <aside class="side-stack">
+      <section class="side-panel">
+        <h3>
+          <span>外接放映屏实时画面</span>
+          <span id="previewNumber" style="font-size:13px;color:var(--muted)">01 / 18</span>
+        </h3>
+        <div class="live-preview">
+          <iframe id="livePreview" title="当前主PPT画面预览" tabindex="-1"></iframe>
+        </div>
+        <div class="preview-caption">
+          <span id="previewStatus">本机实时镜像</span>
+          <span id="screenStatusBadge"></span>
+        </div>
+        <div class="next-panel">
+          <span class="next-number" id="nextNumber">02</span>
+          <div>
+            <span style="font-size:12.5px;color:var(--muted);font-weight:700">下一页预告：</span>
+            <strong id="nextTitle" style="font-size:14.5px"></strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Remote Video Playback Panel -->
+      <section class="side-panel" style="border:2px solid var(--accent)">
+        <h3>
+          <span style="color:var(--accent)">🎬 远控放映屏播放视频</span>
+          <span style="font-size:12px;color:var(--muted)">主PPT内不露播放器</span>
+        </h3>
+        <div class="preset-video-btns">
+          <button class="primary" id="presetVideo1" type="button" style="width:100%;justify-content:flex-start">
+            ▶ 播放视频 1：《亿万》S01E06+S07E12 混剪 (5:00 · P02用)
+          </button>
+          <button class="secondary" id="presetVideo2" type="button" style="width:100%;justify-content:flex-start">
+            ▶ 播放视频 2：黄仁勋脱下黑皮衣重返总部 (0:35 · P03用)
+          </button>
+        </div>
+        <div class="media-transport">
+          <button class="quiet" id="mediaPlay" type="button">▶ 继续播放</button>
+          <button class="quiet" id="mediaPause" type="button">⏸ 暂停</button>
+          <button class="primary" id="mediaClose" type="button">✕ 关闭视频回到PPT</button>
+          <label class="quiet" style="cursor:pointer">
+            选择其他本地视频
+            <input id="speakerVideoFile" type="file" accept="video/*,.mp4,.webm,.mov" hidden>
+          </label>
+        </div>
+        <div class="media-progress-row">
+          <span id="mediaTime">00:00</span>
+          <input class="media-seek" id="mediaSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="视频进度">
+          <span id="mediaDuration">00:00</span>
+        </div>
+        <p id="mediaStatus" style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
+          点击上方红色/黑色按钮，视频将直接在外接显示器的主 PPT 窗口全屏弹出播放；点“关闭视频回到PPT”即切回幻灯片。
+        </p>
+      </section>
+
+      <!-- External Display Routing Panel -->
+      <section class="side-panel screen-panel">
+        <h3><span>外接显示器投放设置</span></h3>
+        <div class="screen-control">
+          <select id="presenterScreen" aria-label="选择放映显示器">
+            <option value="">浏览器默认位置 / 手动拖到外接屏</option>
+          </select>
+          <div class="screen-btn-row">
+            <button class="quiet" id="presenterDetectScreens" type="button">识别扩展屏</button>
+            <button class="quiet" id="fillScreen" type="button">铺满扩展屏</button>
+          </div>
+        </div>
+        <p id="presenterScreenHint" style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
+          将放映窗口拖到外接屏，在放映窗口按 F 或点“全屏放映”。已识别扩展屏时，也可以选择屏幕并点“铺满扩展屏”。
+        </p>
+      </section>
+
+      <!-- Quick Jump by Part -->
+      <section class="side-panel">
+        <h3><span>按幕次快速跳转</span></h3>
+        <select id="partJump" style="width:100%;height:38px;padding:0 10px;border:1.5px solid var(--line);background:#fff;font-weight:700" aria-label="跳到某幕"></select>
+      </section>
+    </aside>
   </div>
-</header>
 
-<main class="home-main">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">CRITICAL THINKING · ENGLISH COURSE PRESENTATION · 2026.11.30</p>
-      <h1>当“大到不能倒”<br>变成<span>“大到不能管”</span></h1>
-      <p class="hero-sub">黄仁勋 11 天辞职与复职风波中的批判性思维</p>
-      <p class="hero-desc">
-        页面视觉采用<strong>全衬线体中文社论排版</strong>，演讲者控制台与完整逐字稿采用<strong>英文（《经济学人》社论风开场 + 英语播客地道表达 + 同学中英对照定稿）</strong>。从华尔街神剧《亿万》Bobby 站在办公柜集结与旗舰基金抄底翻盘，到硅谷圣克拉拉总部黄仁勋脱下黑皮衣归来，层层剥离国安爆料、英雄光环、公司治理与地缘算力博弈的四层伪装。
-      </p>
-      <div class="hero-actions">
-        <button class="primary" id="startDeckBtn" type="button">▶ 开始放映（从第 1 页）</button>
-        <a class="secondary" href="presenter.html">🎙 英文演讲者控制台 (P)</a>
-        <a class="quiet" href="script.html">📄 中英双语逐字稿与练习</a>
-        <a class="quiet" href="static-backup.pdf" target="_blank">⬇ 静态 PDF 备份 (18页)</a>
-      </div>
-      <div class="hero-meta">
-        <span>18 页 16:9 固定舞台</span>
-        <span>全衬线体中文画面</span>
-        <span>全程英文提词 (Speaker Notes)</span>
-        <span>内置中文字幕双视频</span>
-      </div>
+  <footer class="speaker-navigation">
+    <div class="speaker-nav-left">
+      <button class="secondary" id="speakerPrev" type="button">← 上一步 / 上一页</button>
+      <button class="primary" id="speakerNext" type="button">下一步 / 下一页 →</button>
+      <span style="font-size:13.5px;color:var(--muted);font-weight:700">键盘 ← → / 空格 同步控制外接放映屏</span>
     </div>
-
-    <div class="hero-image">
-      <img src="ppt-images/01-jensen-huang-leather-jacket-stanford-2026.jpg" alt="2026年4月黄仁勋身穿黑皮衣在斯坦福大学">
-      <a class="hero-image-credit" href="credits.html">Wikimedia Commons · CC BY 4.0</a>
-      <div class="hero-image-caption">
-        <strong>2026.11.12 辞职 → 11.23 全票复职（单日暴涨 +$952B）</strong>
-        <p>“2008年政府救助的是以伟人名字命名的银行；2026年政府救助的是一个‘大到不能倒’的科技老板。”</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="launch-settings" aria-label="播放模式设置">
-    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-      <strong>点击幻灯片卡片时的启动方式：</strong>
-      <div class="mode-switch">
-        <button type="button" class="active" data-mode="single" id="modeSingle">单屏直接放映（slides.html）</button>
-        <button type="button" data-mode="presenter" id="modePresenter">双屏英文演讲者控制台（带英文提词+视频远控）</button>
-      </div>
-    </div>
-    <p class="launch-hint">放映中随时按 <b>← → / 空格</b> 翻页（含逐步揭示），按 <b>P</b> 弹出英文提词器，按 <b>O</b> 打开 18 页总览，按 <b>F</b> 全屏。</p>
-  </section>
-
-  <!-- ==================== DUAL VIDEOS ==================== -->
-  <section id="videos">
-    <div class="section-heading">
-      <h2>课堂破冰双视频（已内置高清中文字幕，支持直接播放或幻灯片内播放）</h2>
-      <p>已在第 02 页与第 03 页幻灯片内嵌，也可在此直接全屏播放或下载备份</p>
-    </div>
-    <div class="video-grid">
-      <article class="video-card">
-        <div class="video-card-head">
-          <strong>视频 1 · 美剧《亿万（Billions）》S01E06 办公柜演讲 + S07E12 旗舰基金抄底翻盘</strong>
-          <span>5分00秒 · 内置中字 · 第02页</span>
-        </div>
-        <video controls preload="metadata" poster="ppt-images/06-billions-s1e6-bobby-on-cabinet.jpg" src="billions-bobby-return-supercut.mp4"></video>
-        <div class="video-card-body">
-          <p><strong>第一部分（00:00–01:25 · S01E06）</strong>：政府施压逼迫退位，Bobby 站在办公柜上集结全员高呼反击（已剪除全部审讯室穿插杂镜头）。</p>
-          <p style="margin:0"><strong>第二部分（01:25–05:00 · S07E12 大结局）</strong>：Bobby 联手检方杀回公司当众将篡位者 Mike Prince 清零 → 老部下 <strong>Dollar Bill 愤怒质问</strong>“我们的钱全都跟着普林斯灰飞烟灭了！” → Bobby 揭秘提前三天将全员资金转入<strong>“旗舰基金（Admirals Fund）”</strong>底部抄底 → 全员狂欢翻三倍，Bobby 再次跃上办公桌宣布 <strong>Axe Global</strong> 重启！</p>
-        </div>
-      </article>
-
-      <article class="video-card">
-        <div class="video-card-head">
-          <strong>视频 2 · 现实对照：黄仁勋重返英伟达总部中庭</strong>
-          <span>35秒 · 内置中字 · 第03页</span>
-        </div>
-        <video controls preload="metadata" poster="ppt-images/12-jensen-huang-return-nvidia-lobby.jpg" src="jensen-huang-return-hq.mp4"></video>
-        <div class="video-card-body">
-          <p><strong>现实复刻与反常细节</strong>：2026 年 11 月 30 日，辞职 11 天后的黄仁勋重返圣克拉拉总部三层中庭，数百名员工齐声高呼 <em>“JENSEN!”</em>，他拥抱员工高喊 <em>“Let's get to work!”</em> 并笑称这 11 天学到了 <em>“我会成为一名更好的 CEO”</em>。</p>
-          <p style="margin:0"><strong>思辨切入点</strong>：人回来了，但穿了 30 年的标志性<strong>黑色皮衣脱下了</strong>；48 小时后标普将其列入负面信用观察名单。</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ==================== 18 SLIDES THUMBNAIL GRID ==================== -->
-  <section id="slides">
-    <div class="section-heading">
-      <h2>全部 18 页幻灯片总览（点击任意一页从该页开始放映）</h2>
-      <p>缩略图为 1920×1080 舞台真实渲染截图（polish/round-2/s01.png – s18.png）</p>
-    </div>
-    <div class="chapter-filters" id="chapterFilters"></div>
-    <div class="slide-grid" id="slideGrid"></div>
-  </section>
-
-  <!-- ==================== GROUP & MODULE DIVISION ==================== -->
-  <section id="group">
-    <div class="section-heading">
-      <h2>小组展示结构与主讲人分工（5 个模块 · 总时长约 14–15 分钟）</h2>
-      <button class="quiet" id="editGroupBtn" type="button">编辑组员署名</button>
-    </div>
-    <div class="member-grid" id="memberGrid"></div>
-  </section>
-
-  <footer class="home-footer">
-    <span>Critical Thinking Course Presentation · 2026.11.30 · All Slide Body Typography in Serif Chinese / Presenter Console in English</span>
-    <div>
-      <a href="slides.html#1">全屏幻灯片</a> ·
-      <a href="presenter.html">英文演讲者控制台</a> ·
-      <a href="script.html">中英双语逐字稿</a> ·
-      <a href="credits.html">图片来源与信源索引</a> ·
-      <a href="static-backup.pdf">静态 PDF 备份</a>
+    <div class="speaker-nav-right">
+      <span class="timer" id="elapsedTime">00:00</span>
+      <button class="quiet" id="timerToggle" type="button">开始计时</button>
+      <button class="quiet" id="blackoutToggle" type="button">放映屏黑屏 (B)</button>
+      <button class="quiet" id="stopAudience" type="button">结束双屏放映</button>
     </div>
   </footer>
 </main>
 
 <!-- Group Editor Modal -->
-<div class="editor-backdrop" id="groupModal" hidden>
+<div class="editor-backdrop" id="groupEditor" hidden>
   <form class="editor" id="groupForm">
-    <h3>编辑各幕主讲人署名（保存在本地浏览器）</h3>
-    <div class="editor-grid" id="editorFields"></div>
+    <h3>编辑各幕主讲人署名</h3>
+    <div class="editor-grid" id="memberFields"></div>
     <div style="display:flex;justify-content:flex-end;gap:10px">
-      <button class="quiet" type="button" id="resetGroupBtn">恢复默认</button>
-      <button class="quiet" type="button" id="closeGroupBtn">取消</button>
-      <button class="primary" type="submit">保存分工</button>
+      <button class="quiet" type="button" id="resetGroup">恢复默认</button>
+      <button class="quiet" type="button" id="closeGroupEditor">取消</button>
+      <button class="primary" type="submit">保存信息</button>
     </div>
   </form>
 </div>
 
+<div class="toast" id="portalToast" role="status" hidden></div>
+
 <script>
 (() => {
+  'use strict';
+  const app = 'jh-critical-thinking-v1';
+  const params = new URLSearchParams(location.search);
+  const isPresenter = params.get('view') === 'presenter';
+  const $ = s => document.querySelector(s);
+  const sameOrigin = val => val === location.origin || (location.protocol === 'file:' && (val === 'null' || val === 'file://'));
+  const messageOrigin = location.protocol === 'file:' ? '*' : location.origin;
+  const bcast = isPresenter && 'BroadcastChannel' in window ? new BroadcastChannel(app) : null;
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+  const read = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) || fb; } catch (_) { return fb; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
+
   const PARTS = [
-    { id: 1, name: '序幕 · Prologue', pages: 'P01–P04', time: '3.0 分钟', defaultMember: 'Speaker A (Prologue)', desc: '《亿万》混剪 × 黄仁勋重返总部双视频对照 + 25天市值过山车（The Economist 社论风英文引入）' },
-    { id: 2, name: '第一幕 · Act 1', pages: 'P05–P08', time: '3.5 分钟', defaultMember: 'Speaker A / B (Act 1)', desc: '认识论切割（Two Ops）、四个认识论追问（防御性简报/GDSII）、《纽约时报》四阶段框架漂移与三级证据表' },
-    { id: 3, name: '第二幕 · Act 2', pages: 'P09–P11', time: '2.5 分钟', defaultMember: 'Speaker B (Act 2)', desc: '特朗普“扬基队不能没有贝比·鲁斯”、浪漫领导力谬误、光环效应双标表与跨语境四大舆论场框架矩阵' },
-    { id: 4, name: '第三幕 · Act 3', pages: 'P12–P15', time: '3.5 分钟', defaultMember: 'Speaker C (Act 3)', desc: '高管私生活四条制度红线、Section 16 与 D&O 责任险自保、“AI 央行行长”信贷紧缩与五案横向对标（同学英文定稿）' },
-    { id: 5, name: '第四幕 & 结语 · Act 4', pages: 'P16–P18', time: '2.5 分钟', defaultMember: 'Speaker D (Act 4 & Closing)', desc: '《经济学人》“伟人救助”悖论、远程致命开关自相矛盾、两大地缘反讽与明日国会听证两问（同学英文定稿）' }
+    { id: 1, name: '序幕 · Prologue', pages: 'P01–P04', time: '3.0 分钟', member: 'Speaker A (Prologue)', desc: '《亿万》混剪 × 黄仁勋重返总部双视频远控对照 + 25天市值过山车（The Economist 社论风英文引入）' },
+    { id: 2, name: '第一幕 · Act 1', pages: 'P05–P08', time: '3.5 分钟', member: 'Speaker A / B (Act 1)', desc: '认识论切割（Two Ops）、四个认识论追问（防御性简报/GDSII）、《纽约时报》四阶段框架漂移与三级证据表' },
+    { id: 3, name: '第二幕 · Act 2', pages: 'P09–P11', time: '2.5 分钟', member: 'Speaker B (Act 2)', desc: '特朗普“扬基队不能没有贝比·鲁斯”、浪漫领导力谬误、光环效应双标表与跨语境四大舆论场框架矩阵' },
+    { id: 4, name: '第三幕 · Act 3', pages: 'P12–P15', time: '3.5 分钟', member: 'Speaker C (Act 3)', desc: '高管私生活四条制度红线、Section 16 与 D&O 责任险自保、“AI 央行行长”信贷紧缩与五案横向对标（同学英文定稿）' },
+    { id: 5, name: '第四幕 & 结语 · Act 4', pages: 'P16–P18', time: '2.5 分钟', member: 'Speaker D (Act 4 & Closing)', desc: '《经济学人》“伟人救助”悖论、远程致命开关自相矛盾、两大地缘反讽与明日国会听证两问（同学英文定稿）' }
   ];
 
   const PAGES = [
-    { no: 1, part: 1, id: 'cover', title: '封面：当“大到不能倒”变成“大到不能管”', cue: 'Cold Open: When "too big to fail" mutates into "too central to govern"' },
-    { no: 2, part: 1, id: 'prologue-billions', title: '华尔街神剧《亿万》：办公柜反击 × 旗舰基金抄底翻盘', cue: 'Play Video 1: Bobby Axelrod S01E06 speech & S07E12 Admirals Fund magnum opus' },
-    { no: 3, part: 1, id: 'prologue-reality', title: '硅谷现实对照：人回来了，但那件黑皮衣脱下了', cue: 'Play Video 2: Life imitates Showtime in Santa Clara, minus the leather jacket' },
-    { no: 4, part: 1, id: 'prologue-rollercoaster', title: '+$952B 单日市值奇迹与 25 天权力过山车', cue: '$1.04T wipeout → $952B single-day rebound → S&P CreditWatch Negative pullback' },
-    { no: 5, part: 2, id: 'act1-gate', title: '第一幕：两条平行行动线的“认识论切割”（Two Ops）', cue: 'Separate Op 1 (Megaspeed trade compliance) from Op 2 (the midterm classified leak)' },
-    { no: 6, part: 2, id: 'act1-questions', title: '击穿“枕边话泄密叛国论”的四个认识论追问', cue: 'Leak motive, no defensive briefing (Swalwell), GDSII tape-out files, "useful idiot"' },
-    { no: 7, part: 2, id: 'act1-nyt-drift', title: '《纽约时报》跨越 13 个月的四阶段“框架漂移”', cue: 'Oct 2025 trade story → Spy Plot headline → Workplace pivot → Hunan compound profiling' },
-    { no: 8, part: 2, id: 'act1-audit', title: '认识论证据三级分流：确凿事实 vs. 待查争议 vs. 舆论跳跃', cue: 'Three-tier epistemic audit separating verified code breaches from debunked spy claims' },
-    { no: 9, part: 3, id: 'act2-babe-ruth', title: '第二幕：特朗普“纽约扬基队不能没有贝比·鲁斯”', cue: 'Trump\'s Babe Ruth analogy & the Romantic Leadership Fallacy' },
-    { no: 10, part: 3, id: 'act2-attribution', title: '光环效应下的双重标准：创始人神话 vs. 现代公司法', cue: '60 direct reports, subordinate affair, and Special Pleading ("walk you out the door")' },
-    { no: 11, part: 3, id: 'act2-media-matrix', title: '跨语境四大舆论场框架矩阵与隐含盲区', cue: 'NYT National Security vs. Economist Rule-of-Law vs. Silicon Valley Utilitarian vs. Chinese Media' },
-    { no: 12, part: 4, id: 'act3-redlines', title: '第三幕：高管私生活何时不再是私事？四条制度红线', cue: 'Four clear rules: business conflicts, boss-subordinate power, blackmail risk, disclosure' },
-    { no: 13, part: 4, id: 'act3-board-cya', title: '前六天的“未审先斩”：季度合规确认函与 D&O 责任险自保', cue: 'Section 16 quarterly attestations, D&O insurance fraud exclusion & director self-protection' },
-    { no: 14, part: 4, id: 'act3-central-bank', title: '后五天的极限反转：“AI 央行行长”与 60 人单点绑定帝国', cue: 'Neoclouds 24% revenue, cautious interim CEO Colette Kress, 20% HBM discount & Trump call' },
-    { no: 15, part: 4, id: 'act3-benchmark', title: '五案横向对标：普罗富莫 / 英特尔 / 麦当劳 / OpenAI / 英伟达', cue: 'Why Profumo, Krzanich, and Easterbrook were permanently ousted while Huang returned' },
-    { no: 16, part: 5, id: 'act4-economist', title: '第四幕：《经济学人》三周社论交锋与“伟人救助”悖论', cue: 'Three-layer risk concentration (US market → AI → Nvidia → one man) & Sarah Guo\'s rebuttal' },
-    { no: 17, part: 5, id: 'act4-irony', title: '《经济学人》的逻辑矛盾与两大地缘政治反讽', cue: 'Irony of remote kill switches + how cutting off overseas clouds accelerates China\'s local chips' },
-    { no: 18, part: 5, id: 'closing', title: '结语：明日国会听证会两问与四个批判性思维习惯', cue: 'Dec 1–3 Hearings (Did he know? Did he allow it?) & 4 lasting Critical Thinking habits' }
+    {
+      no: 1, part: 1, title: '封面：当“大到不能倒”变成“大到不能管”',
+      keywords: ['Too Big to Fail → Too Central to Govern', '$4.2T AI Sovereign', '11-Day Game of Chicken'],
+      en: `<p>“In the morality plays of modern capitalism, no institution is supposed to be larger than the law, and no chief executive more indispensable than the board that employs him. Yet over eleven feverish days in November 2026, Nvidia—the $4.2 trillion sovereign of artificial intelligence—staged a drama that turned both propositions on their head.</p><p>When <mark>‘too big to fail’ mutates into ‘too central to govern,’</mark> corporate governance ceases to be a system of rules and becomes a game of chicken. Good morning, everyone. Today our group will apply Critical Thinking to dissect the eleven-day resignation and reinstatement of Jensen Huang.”</p>`,
+      zh: '在现代资本主义的制度叙事中，没有任何企业可以凌驾于法律之上，也没有任何一位 CEO 比雇佣他的董事会更不可替代。然而在 2026 年 11 月的 11 天里，4.2 万亿美元的英伟达将这两个命题彻底颠倒。当“大到不能倒”演变成“核心到不能管”，公司治理就变成了一场胆小鬼博弈。'
+    },
+    {
+      no: 2, part: 1, title: '华尔街神剧《亿万》：办公柜反击 × 旗舰基金抄底翻盘',
+      videoPreset: { id: 1, label: '▶ 点击在外接放映屏全屏播放视频 1：《亿万》S01E06+S07E12 混剪 (5:00)', url: 'billions-bobby-return-supercut.mp4', title: '《亿万》S01E06 办公柜演讲 × S07E12 旗舰基金绝地翻盘（中文字幕版）' },
+      keywords: ['Showtime\'s Billions', 'S01E06 Cabinet Rally', 'S07E12 Admirals Fund Magnum Opus', 'Dollar Bill Confrontation'],
+      en: `<p><em>[Stage Action: Click the red button above or on the right panel to play Video 1 full-screen on the external Audience Screen. After playback, click "关闭视频回到PPT" and deliver:]</em></p><p>“Consider first what you just watched from <em>Billions</em>, television's sharpest satire of Wall Street hubris. Its protagonist, Bobby Axelrod, is the archetype of the buccaneer founder: clad in a concert T-shirt and hoodie rather than a suit. In Season 1, besieged by federal prosecutors demanding his resignation, he climbs atop an office cabinet to rally his troops into a war machine.</p><p>By the Season 7 finale, having been exiled from his own firm by a sanctimonious successor, Mike Prince, Axelrod pulls off what television writers love and corporate compliance officers dread. Striking a quiet alliance with the US Attorney, he marches back onto his trading floor, wipes out his rival, and confronts his furious lieutenant, Dollar Bill, who complains that the employees' capital was obliterated in the crash. With a thin smile, Axelrod reveals his <mark>‘magnum opus’</mark>: three days earlier, he had siphoned every dollar of employee money into the <mark>Admirals Fund</mark> to buy the bottom, tripling their wealth overnight before climbing back onto a desk to proclaim the rebirth of Axe Global.”</p>`,
+      zh: '请先看《亿万》混剪：第一季里，面对联邦检察官逼宫，穿连帽衫的创始人 Bobby 站上办公柜集结全员反击；到了第七季大结局，被继任者 Mike Prince 挤走的他联手总检察官杀回交易大厅将 Prince 清零，并在老部下 Dollar Bill 愤怒质问“我们的钱全跟着陪葬了”时，亮出提前把全员资金转入“旗舰基金（Admirals Fund）”底部抄底翻三倍的底牌，再次跃上办公桌宣布 Axe Global 重启。'
+    },
+    {
+      no: 3, part: 1, title: '硅谷现实对照：人回来了，但那件穿了三十年的黑皮衣脱下了',
+      videoPreset: { id: 2, label: '▶ 点击在外接放映屏全屏播放视频 2：黄仁勋重返英伟达总部中庭 (0:35)', url: 'jensen-huang-return-hq.mp4', title: '2026.11.30 硅谷现实对照：黄仁勋辞职 11 天后脱下黑皮衣重返英伟达总部' },
+      keywords: ['Life Imitates Showtime', 'Presidential Phone Call', 'The Missing Black Leather Jacket', 'S&P CreditWatch Negative'],
+      en: `<p><em>[Stage Action: Click the button above or on the right panel to play Video 2 (35s) full-screen on the external Audience Screen.]</em></p><p>“When <em>Billions</em> aired, critics dismissed it as pure Hollywood fantasy—an entertaining fable of founder impunity that could never survive the compliance apparatus of a listed mega-cap. Then came reality in Santa Clara.</p><p>Just eleven days after resigning over undisclosed personal entanglements—and six days after his chairman solemnly assured Wall Street he would never return—Jensen Huang walked back into Nvidia's three-storey atrium after President Trump personally telephoned the board. Hundreds of engineers lined the balconies chanting his name; Mr Huang hugged his staff and shouted, <em>‘Let's get to work!’</em> Life had imitated Showtime almost frame for frame—save for one telling visual clue.</p><p>Look closely at what Mr Huang is wearing. <mark>The black leather jacket he had worn for three decades as the armour of Silicon Valley's ‘Founder Mode’ was gone</mark>, replaced by a penitent navy cardigan. At the company all-hands, he confessed to undergoing daily therapy. Within forty-eight hours, S&amp;P Global placed Nvidia on CreditWatch Negative.”</p>`,
+      zh: '当《亿万》播出时人们以为只是好莱坞爽文，然而硅谷现实逐帧复刻了它：辞职 11 天后，黄仁勋在特朗普致电董事会后全票归来，数百名员工围满三层中庭齐呼“JENSEN!”。但注意一个反常细节：他穿了 30 年的黑色皮衣脱下了，在全员大会承认正接受每日心理治疗；48 小时后标普将英伟达列入负面信用观察名单。'
+    },
+    {
+      no: 4, part: 1, title: '+$952B 单日市值奇迹与 25 天权力过山车',
+      keywords: ['-$1.04T Wipeout (-24.5%)', '+$952B Single-Day Rebound (+28.7%)', '-11% Post-Return Pullback', 'Four Layers of Disguise'],
+      en: `<p>“The market numbers tell a story even more volatile than the video clips. Between October 29th—when <em>The New York Times</em> broke its initial story—and November 19th, Nvidia shed $1.04 trillion in market capitalisation, plunging nearly 25% to a trough of $131.05 a share.</p><p>Then, on November 23rd, after the White House intervened to bless Mr Huang's return, the stock surged 28.7% in a single session, adding <mark>$952 billion—the largest single-day market-cap gain in human history</mark>—only to slide back 11% over the next three trading days as ratings agencies and lawmakers revolted.</p><p>Why did a Hollywood-style happy ending trigger an institutional crisis in the real world? Using the toolkit of Critical Thinking, our group will peel back four layers of disguise behind this eleven-day rollercoaster.”</p>`,
+      zh: '从 10 月 29 日至 11 月 19 日市值蒸发 1.04 万亿美元，到 11 月 23 日复职当天暴涨 9,520 亿美元（+28.7%），再到随后三天回撤 11%。为什么好莱坞式的爽文结局在现实中却引爆了制度危机？下面我们用批判性思维剥开四层伪装。'
+    },
+    {
+      no: 5, part: 2, title: '第一幕：两条平行行动线的“认识论切割”（The "Two Ops" Framework）',
+      keywords: ['Epistemic Separation', 'Op 1: Megaspeed Export Compliance', 'Op 2: Midterm Classified Leak', 'Only Proven Federal Felony'],
+      en: `<p>“When a scandal fuses tabloid infidelity, Chinese espionage allegations, a $4 trillion stock, and Oval Office intervention, the first casualty is epistemic clarity. Observers fall into a binary trap: either Jensen Huang was compromised by a Beijing honeytrap, or he was the innocent victim of a Washington political hit job.</p><p>Critical thinking begins by separating <mark>two distinct ops</mark> running in parallel. <mark>Op One</mark> is whatever Alice Huang and Megaspeed were actually doing in Southeast Asia—potential export-control evasion or grey-channel compute routing—plus whether Jensen's undisclosed personal relationships violated corporate conflict-of-interest rules. That must be judged strictly on audit evidence.</p><p><mark>Op Two</mark> is a coordinated political and media operation to take Jensen down: leaking a classified counterintelligence surveillance memo briefed under Secretary of State and National Security Advisor Marco Rubio's apparatus to <em>The New York Times</em> right in the political maelstrom of the November 2026 midterms, followed by synchronized drops of internal workplace affairs. And notice the central irony: to date, the <mark>only proven federal felony</mark> in this entire saga is the illegal leaking of classified intelligence to the press.”</p>`,
+      zh: '批判性思维第一步是把两条平行行动线（Two Ops）切开：Op 1 是 Megaspeed 芯片合规与公司内控事实；Op 2 是在中期选举洗牌期将卢比奥体系掌握的机密反情报备忘录精准泄露给媒体的政治操作。整起事件中唯一已被坐实的联邦重罪，恰恰是非法泄露国家机密本身。'
+    },
+    {
+      no: 6, part: 2, steps: 4, title: '击穿“枕边话泄密叛国论”的四个认识论追问（含 4 步逐步揭示）',
+      keywords: ['Press → 4 Times to Reveal Steps', 'No Defensive Briefing (Swalwell / Fang Fang)', 'Pillow Talk vs. GDSII Tape-out Files', 'House Intel Chair: "Useful Idiot"'],
+      en: `<p><em>[Note: Press → four times to reveal each epistemic question on the Audience Screen.]</em></p><p>“Once we separate the two ops, four basic epistemic questions dismantle the sensational ‘treason-by-pillow-talk’ narrative:</p><p>• <strong>Step 1 — Motive of the illegal leak</strong>: Who risked federal prison to leak a classified surveillance memo to <em>The New York Times</em> (<em>‘people briefed on the surveillance’</em>), and why drop it right after the midterms?</p><p>• <strong>Step 2 — The glaring absence of a <mark>defensive briefing</mark></strong>: Standard FBI counterintelligence SOP when a US leader or politician is targeted by a suspected foreign agent is a private defensive briefing. Remember Congressman <mark>Eric Swalwell and Fang Fang</mark>: Swalwell was privately briefed by counterintelligence, cut off contact, and wasn't even removed from the House Intelligence Committee. Why was America's most important tech CEO publicly ambushed in the press instead of given a defensive briefing?</p><p>• <strong>Step 3 — What ‘national-security secrets’ could Jensen even leak via <mark>pillow talk</mark>?</strong> Jensen is a private CEO, not a cabinet official holding nuclear codes. Chip IP cannot be passed via pillow talk or reverse-engineered from physical wafers—it requires <mark>GDSII tape-out design files</mark>, which intelligence agencies steal via cyberattacks or line engineers with thumb drives, not via a customer executive.</p><p>• <strong>Step 4 — Is Alice Huang even a spy?</strong> After walking out of a classified briefing, the incoming Democratic Chair of the House Intelligence Committee told <em>Politico</em> he wasn't even sure she was a Chinese spy—she might just be a <mark>‘useful idiot’</mark> or a businesswoman trying to make money in a compute shortage.”</p>`,
+      zh: '按四次 → 逐步揭示四个追问：① 谁冒坐牢风险在中期选举后泄密？② 为何跳过 FBI 标准“防御性简报（Defensive Briefing）”（对比众议员 Swalwell 案）直接公开处刑？③ 两千亿晶体管壁垒在 GDSII 流片文件，怎可能靠“枕边话”泄密？④ 候任众议院情报主席坦言女方可能只是“有用傻瓜（Useful Idiot）”或套利商人。'
+    },
+    {
+      no: 7, part: 2, title: '《纽约时报》跨越 13 个月的四阶段“框架漂移”',
+      keywords: ['Framing Drift (Oct 2025 → Nov 2026)', 'Headline Inflation', 'Workplace Governance Pivot', 'Hunan Military Compound: Guilt by Background'],
+      en: `<p>“If we audit <em>The New York Times</em>'s own reporting across thirteen months, we see a textbook trajectory of <mark>framing drift</mark>:</p><p>• <strong>Phase Zero (October 2025)</strong>: Thirteen months ago, the <em>Times</em> already reported on Megaspeed buying $7.5 billion in chips, mentioning Alice Huang only in passing as a well-connected executive who could summon Jensen to a bar.</p><p>• <strong>Phase One (October 29, 2026)</strong>: Armed with the leaked surveillance memo, the story was reframed under the blockbuster headline <em>‘Nvidia Chief Seen as Target of Chinese Spy Plot’</em>—classic headline inflation where anonymous intelligence sourcing does the convicting up top while caveats are buried deep in the text.</p><p>• <strong>Phase Two (November 11)</strong>: When the espionage angle failed to yield a smoking gun, the <em>Times</em> pivoted to corporate governance, exposing Jensen's undisclosed relationship with direct report Kimberly Powell, VP of Healthcare—the actual trigger that forced his resignation.</p><p>• <strong>Phase Three (Late November)</strong>: Forced to quietly concede after closed-door congressional briefings that US intelligence found <mark>‘no evidence’</mark> Beijing directed Ms Huang or obtained chip technology, coverage pivoted again to circumstantial biographical profiling—tracing her childhood to a Hunan military-industrial compound. In logic, that is <mark>guilt by association and background</mark>.”</p>`,
+      zh: '复盘《纽约时报》13 个月四阶段框架漂移：2025.10 常规贸易报道 → 2026.10.29 匿名信源“间谍阴谋”标题通胀 → 11.11 转向内部直属下属 Kimberly Powell 职场违规 → 11月下旬承认“无证据”显示间谍指派，却在中文网大篇幅渲染“湖南兵工厂大院”出身有罪论。'
+    },
+    {
+      no: 8, part: 2, title: '认识论证据三级分流：确凿事实 vs. 待查争议 vs. 舆论跳跃',
+      keywords: ['Tier 1: Verified Code & Entity List Facts', 'Tier 2: Knowledge & Consent / Securities Fraud', 'Tier 3: Two Opposite Straw-Man Fallacies'],
+      en: `<p>“To sum up Act One, critical thinking requires a three-tier epistemic audit:</p><p>• <strong>Tier 1 (Verified Facts)</strong>: The Code of Conduct breaches—undisclosed relationships with a direct report and a major customer executive—and Megaspeed's addition to the Commerce Department Entity List are 100% real.</p><p>• <strong>Tier 2 (Contested &amp; Ongoing)</strong>: Whether Jensen personally <mark>knew of and approved</mark> any illicit chip diversion, and whether his quarterly officer attestations triggered securities fraud liability under pending class-action lawsuits and California AG subpoenas.</p><p>• <strong>Tier 3 (Debunked Narrative Leaps)</strong>: Both extremes fail the test. The ‘treasonous spy plot’ collapsed in classified congressional briefings, while Silicon Valley's ‘consensual private affair’ defense is a classic straw-man fallacy that erases corporate conflict-of-interest rules.”</p>`,
+      zh: '三级证据分流：第一级（确凿事实）是违反《商业行为准则》与 Megaspeed 列入实体清单；第二级（待查争议）是对违规流向是否“知情并批准”及证券欺诈诉讼；第三级（已被证伪的舆论跳跃）是“坐实间谍窃密”与“纯属私事无关公司”两个极端稻草人谬误。'
+    },
+    {
+      no: 9, part: 3, title: '第二幕：特朗普“纽约扬基队不能没有贝比·鲁斯”与浪漫领导力谬误',
+      keywords: ['"Taking Babe Ruth off the Yankees"', '"I Made the Deal" (CNBC)', 'Romantic Leadership Fallacy', '36,000 Engineers vs. One Totemic Genius'],
+      en: `<p>“If Act One showed how national-security panic distorts the truth, Act Two examines what happened when the pendulum swung to the opposite extreme: using <mark>heroic narrative</mark> to silence institutional accountability.</p><p>Nothing captures this better than President Donald Trump's analogy at the White House press briefing: <em>‘He's a brilliant guy. It's like taking Babe Ruth off the Yankees. How would the Yankees have done? They won all those World Series—without Babe Ruth? We want Babe Ruth on our side... We have to protect our geniuses.’</em> And on CNBC, the President boasted of personally calling the board: <em>‘I spoke to them... And I convinced them. I made the deal. It's touch. It's feel. It's like a great golfer around the green.’</em></p><p>In organizational psychology, this is the <mark>Romantic Leadership Fallacy</mark>. Yes, Jensen Huang made four existential bets over 33 years—from CUDA in 2006 to Mellanox and Blackwell. But attributing the systemic output of 36,000 engineers and the entire Taiwanese semiconductor ecosystem solely to one ‘Babe Ruth’ creates a dangerous syllogism: that indispensable geniuses are above corporate law.”</p>`,
+      zh: '特朗普用“把贝比·鲁斯踢出纽约扬基队”为黄仁勋辩护，并自豪宣称亲自致电搞定董事会。在组织心理学中这叫“浪漫领导力谬误”——把 3.6 万名工程师与台湾供应链的系统性成就 100% 归于一人，进而推导出“天才应获法外豁免”。'
+    },
+    {
+      no: 10, part: 3, title: '光环效应下的双重标准：创始人神话 vs. 现代公司法',
+      keywords: ['Halo Effect & Fundamental Attribution Error', '60 Direct Reports / Zero Successor', 'Special Pleading ("Walk You Out the Door")'],
+      en: `<p>“Look at how the <mark>Halo Effect</mark> and <mark>Fundamental Attribution Error</mark> invert our judgment of the exact same facts:</p><p>• Having <strong>60 direct reports and zero succession plan</strong> after 33 years is romanticized as ‘Founder Mode agility,’ when S&amp;P Global rightly flags it as reckless single-point-of-failure governance.</p><p>• An undisclosed relationship with a direct report (Healthcare VP Kimberly Powell) is excused as ‘private adult romance,’ ignoring workplace power asymmetry across 60 competing VPs.</p><p>• Secret ties with a scrutinized $7.5B customer executive are framed as ‘hustling for sales,’ ignoring quarterly compliance attestation fraud.</p><p>• And when Jensen told employees at his return all-hands that violating the Code of Conduct <em>‘does not mean, the moment you violate a code of conduct, we walk you out the door,’</em> that is textbook <mark>Special Pleading</mark>—rewriting the rulebook for the king while keeping it strict for everyone else.”</p>`,
+      zh: '光环效应下的双重标准：60 人直报不设接班人被美化为“极致扁平的创始人模式”，实为关键人单点故障风险；与直属 VP 隐秘恋情被淡化为“荷尔蒙插曲”，实为权力寻租隐患；复职大会宣称“违反准则不代表立刻扫地出门”更是典型的“特殊辩护谬误”。'
+    },
+    {
+      no: 11, part: 3, title: '跨语境四大舆论场框架矩阵与隐含盲区',
+      keywords: ['Selective Salience', 'NYT: NatSec & Compliance', 'The Economist: Rule of Law / Bounder Mode', 'Silicon Valley: Tech Utilitarianism'],
+      en: `<p>“Before handing over to Act Three, look at how four media ecosystems framed the same 25 days:</p><p>1. <strong>US Investigative Press (<em>The New York Times</em>)</strong>: Used a <em>National-Security &amp; Workplace Compliance</em> frame—strong on internal governance facts, flawed on anonymous spy-plot headline inflation.</p><p>2. <strong>Liberal-Market Institutionalists (<em>The Economist</em> / <em>FT</em>)</strong>: Used a <em>Rule-of-Law &amp; Anti-Impunity</em> frame—coining ‘From Founder Mode to Bounder Mode’ and warning against presidential bailouts.</p><p>3. <strong>Silicon Valley Accelerationists (Elon Musk / VCs)</strong>: Used a <em>Technological Utilitarian</em> frame—arguing annual chip tempo outweighs governance rules.</p><p>4. <strong>Chinese Media Ecosystem</strong>: Split between viral palace-intrigue storytelling and deep industrial anxiety over Southeast Asian cloud cutoffs and domestic GPU shortages.”</p>`,
+      zh: '四大舆论场框架对比：《纽约时报》（国安+职场合规框架）、《经济学人》（法治与反特权框架）、硅谷加速主义（技术功利主义框架）、中文舆论场（宫斗爽文 vs. 算力断供焦虑框架）。'
+    },
+    {
+      no: 12, part: 4, title: '第三幕：高管私生活何时不再是私事？四条制度红线',
+      keywords: ['Classmate\'s English Script (Act 3 Part 1)', '1. Conflicts of Business Interest', '2. Boss-Subordinate Power', '3. Blackmail Risk', '4. Truthful Disclosure'],
+      en: `<p>“After hearing the first two parts, you may ask a key question: <mark>When should a CEO's private life become a public concern?</mark> Two common opinions circulate online. Some only focus on gossip about personal life. Others argue that private adult relationships are nobody's business and people should not judge a tech CEO over moral issues.</p><p>Neither answer hits the real point. We should focus on <mark>four clear rules</mark> to tell whether a CEO's personal life harms company management:</p><p>• <strong>First: Are there conflicts of business interest?</strong> Jensen is Nvidia's top leader. Megaspeed, a major Southeast-Asian client, bought billions-worth of rare chips from Nvidia. If Jensen Huang had an undisclosed close personal tie with executives from this key client, fair business deals would be put at risk.</p><p>• <strong>Besides: Is there a direct boss-subordinate relationship?</strong> One party in this case was Kimberly Powell, a vice-president reporting straight to Jensen. Companies require staff to report romantic ties between supervisors and subordinates. A boss holds power over pay, promotions and evaluations. Secret relationships may create unfairness for other workers.</p><p>• <strong>Third: Could this relationship bring risks of blackmail or foreign intelligence threats?</strong> Nvidia manages strategically-important chips worth trillions of dollars. Hidden personal connections might create national-security-related risks, even if no secret data gets leaked.</p><p>• <strong>Last: Did he break legal rules for truthful disclosure?</strong> This carries the most serious consequences. Public-company executives must truthfully report potential conflicts of interest every quarter. If Jensen hid relevant connections and gave misleading public statements, Nvidia could face huge lawsuits.”</p>`,
+      zh: '【同学中英对照稿】判断高管私生活是否影响公司治理，关键在于四条制度红线：① 是否涉及商业利益冲突（Megaspeed 数十亿美元紧俏芯片配额）；② 是否存在直接上下级关系（直属医疗业务副总裁 Kimberly Powell）；③ 是否带来被要挟或外部利用风险；④ 是否违反季度合规确认与诚实信息披露义务。'
+    },
+    {
+      no: 13, part: 4, title: '前六天的“未审先斩”：Section 16 季度合规函与 D&O 责任险自保',
+      keywords: ['Nov 12 Resignation → Nov 17 Refusal', 'Section 16 Quarterly Attestations', 'D&O Liability Insurance Fraud Exclusion', 'Fiduciary Self-Protection'],
+      en: `<p>“With these four standards, we can understand the board's sudden shift within 11 days.</p><p>On November 12, Jensen Huang stepped down. On November 17, the board publicly accepted his resignation. <mark>Board members worried about huge legal and financial risks for the company.</mark></p><p>Specifically, public-company Section 16 officers must sign quarterly compliance attestations confirming no undisclosed conflicts of interest. If falsified attestations void Directors and Officers (D&amp;O) liability insurance under fraud exclusions while the stock drops by a trillion dollars, independent directors—who hold very little stock themselves—face massive personal liability. So they acted first to separate the company's liability from the CEO's.”</p>`,
+      zh: '【同学中英对照稿】为什么董事会前 6 天坚决接受辞职并宣布不让他回任？因为担心季度合规确认造假触发高管责任险（D&O Insurance）欺诈免责条款，导致万亿市值下跌与巨额诉讼落到持股极少的独立董事个人头上，因此先做责任切割自保。'
+    },
+    {
+      no: 14, part: 4, title: '后五天的极限反转：“AI 央行行长”与 60 人单点绑定帝国',
+      keywords: ['Classmate\'s English Script (Act 3 Part 2)', 'Neoclouds (CoreWeave / Nscale) -20%', 'Cautious Interim CEO Colette Kress', '60 Direct Reports & 20% HBM Discount'],
+      en: `<p>“But by November 23, before investigations finished, the board voted to bring him back.</p><p>Wall Street and the White House feared big damage to America's AI industry if he left. For years, Jensen Huang supported many cloud-computing firms and large-scale AI projects. These businesses make up a large share of Nvidia's income. Without him, markets panicked. Stock prices of related companies dropped sharply. <mark>Nvidia's temporary CEO was very cautious, and investors feared the company would suddenly tighten its money.</mark></p><p>Nvidia also lacks a clear second-in-command. Long-term personal trust built by Jensen Huang keeps good partnerships with key chip suppliers. Experts warned Nvidia could lose one trillion dollars in market value if he departed. <mark>The US president contacted the board and said the government would not charge Jensen. Facing market pressure and government signals, the board reversed its earlier decision.</mark>”</p>`,
+      zh: '【同学中英对照稿】为什么 11 月 23 日调查未结束又一致请他回来？因为华尔街和白宫意识到黄仁勋是 AI 产业融资扩张的“央行行长”（支撑 CoreWeave/Nscale 等近四分之一营收及 5,000 亿美元算力融资），临时 CEO Colette Kress 作风谨慎引发算力云股价暴跌 20%；加上 60 人直报无接班人、台积电/SK海力士 20% HBM 信任折价，以及总统联手司法部长背书不起诉，董事会再次反转。'
+    },
+    {
+      no: 15, part: 4, title: '五案横向对标：普罗富莫 / 英特尔 / 麦当劳 / OpenAI / 英伟达',
+      keywords: ['John Profumo (1963)', 'Brian Krzanich (Intel 2018)', 'Steve Easterbrook (McDonald\'s 2019)', 'G-SIB Great-Man Bailout'],
+      en: `<p>“Look at this five-case benchmark table. In 1963, British War Secretary John Profumo resigned permanently over an affair involving a model linked to a Soviet naval attaché—even though the official inquiry proved zero state secrets were leaked—because lying to Parliament and creating blackmail risk crossed an absolute line.</p><p>In corporate America, Intel CEO Brian Krzanich in 2018 and McDonald's CEO Steve Easterbrook in 2019 were both permanently ousted for consensual workplace relationships and misleading their boards. Why did Jensen Huang survive what ended Krzanich and Easterbrook? Not because his governance breach was smaller, but because of a $4 trillion single-point-of-failure monopoly backed by presidential intervention.”</p>`,
+      zh: '横向对标普罗富莫（1963）、英特尔科再奇（2018）、麦当劳 Easterbrook（2019）、OpenAI 奥特曼与黄仁勋：决定结局的核心变量不是违规轻重，而是“不可替代性筹码”与“总统级直接干预”。'
+    },
+    {
+      no: 16, part: 5, title: '第四幕：《经济学人》三周社论交锋与“伟人救助”悖论',
+      keywords: ['Classmate\'s English Script (Act 4 Part 1)', 'Three-Layer Risk Pile-Up', '"Savior-Boss" Moral Hazard', 'Sarah Guo\'s $26B Open-Source Rebuttal'],
+      en: `<p>“What does government intervention in a corporate board case mean for business rules and global AI competition? We can look at three sets of ideas from <em>The Economist</em>'s recent articles.</p><p><mark>First, huge risks pile up in one place: US stock markets rely heavily on AI; AI depends mostly on Nvidia; and Nvidia depends heavily on Jensen Huang alone.</mark> Media call this ‘savior-boss’ logic. If a CEO knows the whole industry will suffer without him, he has little motivation to train future leaders or build stable systems. The firm and even the country may become too dependent on one single person.</p><p><strong>Second, we need to think critically about <em>The Economist</em>'s own views.</strong> Its articles criticized this ‘founder-gets-a-pass’ culture in Silicon Valley and blamed presidential interference in corporate decisions. Yet other investors hold different opinions. They say we should not fire a CEO before facts come out.”</p>`,
+      zh: '【同学中英对照稿】第一，《经济学人》指出三层风险集中：美股依赖 AI，AI 依赖英伟达，英伟达依赖黄仁勋一人（“伟人救助”导致创始人更无动力培养接班人）。第二，批判性审视《经济学人》本身：它痛批“创始人模式变无赖模式”，但也刊登了风投家 Sarah Guo 的反驳（不该在事实查清前借继任之名仓促换帅）。'
+    },
+    {
+      no: 17, part: 5, title: '《经济学人》的逻辑矛盾与两大地缘政治反讽',
+      keywords: ['Classmate\'s English Script (Act 4 Part 2)', 'Irony of Remote Chip Kill Switches', 'Chip Security Act & Board CCO', 'Accelerating China\'s Home-Grown Chips'],
+      en: `<p>“<mark>There is also irony: while criticizing government meddling in business, the same magazine called for government power to remotely shut down commercial chips.</mark></p><p><strong>Third, let us see who benefited from this whole incident:</strong></p><p>• <strong>In the US</strong>, even though Jensen Huang kept his job, stricter rules are coming. Nvidia must add new independent oversight committees and a top compliance officer answering directly to the board. New US laws and rules will block chip access through Southeast-Asian cloud platforms.</p><p>• <mark>For global tech competition, here is the big irony.</mark> These new restrictions make it harder for Chinese companies to get Nvidia chips via overseas cloud services. This pushes Chinese tech firms to speed up development of home-grown chips and software tools, so they no longer rely on foreign tech. <mark>More limits create stronger motivation for local innovation.</mark>”</p>`,
+      zh: '【同学中英对照稿】《经济学人》自身的矛盾：既批评总统干预董事会，又呼吁政府在商业芯片植入定位与远程关闭功能。两大地缘反讽：① 美国内部：黄仁勋虽保位，但必须接受独立国安委员会、首席合规官与《芯片安全法案》约束；② 全球竞争：切断东南亚云租用渠道反而倒逼中国科技企业加速本土芯片与软件生态自主研发。'
+    },
+    {
+      no: 18, part: 5, title: '结语：留给明天的国会听证会两问与四个批判性思维习惯',
+      keywords: ['Classmate\'s English Script (Epilogue)', 'Dec 1–3 Congressional Hearings', 'Did He Know? Did He Allow It?', 'Four Critical Thinking Takeaways'],
+      en: `<p>“<mark>Jensen Huang's return after 11 days is not the end of the story. On December 1 to 3, US Congress will hold multi-day hearings. Lawmakers will ask two core questions: Did Jensen Huang know about improper chip transfers? Did he allow them to happen?</mark></p><p>From this 25-day event, we learn critical-thinking lessons. Treat anonymous online reports with caution. Do not over-glorify one single hero. Separate private life from public duties. And remember the high price when an entire huge industry leans too much on one person. Thank you!”</p>`,
+      zh: '【同学中英对照稿】11 天复职不是终点：12 月 1 日至 3 日美国国会将举行多日听证会，追问两个核心问题：他对违规芯片转移知不知道？有没有默许发生？回看 25 天风波，批判性思维带给我们四个习惯：谨慎对待匿名爆料、不神化单一英雄、厘清私生活与公共职责边界、看清整个产业过度依赖一人的高昂代价。谢谢大家！'
+    }
   ];
 
-  let playMode = localStorage.getItem('jh-play-mode') || 'single';
-  const modeSingle = document.getElementById('modeSingle');
-  const modePresenter = document.getElementById('modePresenter');
-  function updateModeUI() {
-    modeSingle.classList.toggle('active', playMode === 'single');
-    modePresenter.classList.toggle('active', playMode === 'presenter');
+  let toastTimer;
+  function toast(text) {
+    const el = $('#portalToast');
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 4200);
   }
-  modeSingle.onclick = () => { playMode = 'single'; localStorage.setItem('jh-play-mode', playMode); updateModeUI(); };
-  modePresenter.onclick = () => { playMode = 'presenter'; localStorage.setItem('jh-play-mode', playMode); updateModeUI(); };
-  updateModeUI();
 
-  function launchSlide(no) {
-    if (playMode === 'presenter') {
-      location.href = `slides.html?presenter=1#${no}`;
-    } else {
-      location.href = `slides.html#${no}`;
+  /* ==================== SCREEN DETECTION & ROUTING HELPERS ==================== */
+  let screenDetails = null, screenList = [];
+  const screenGeometry = s => s ? {
+    left: Math.round(s.availLeft), top: Math.round(s.availTop),
+    width: Math.round(s.availWidth), height: Math.round(s.availHeight),
+    label: s.label || ''
+  } : null;
+
+  function urlTarget() {
+    if (params.get('screenLeft') === null) return null;
+    const left = Number(params.get('screenLeft')), top = Number(params.get('screenTop'));
+    if (!Number.isFinite(left) || !Number.isFinite(top)) return null;
+    return {
+      left: Math.round(left), top: Math.round(top),
+      width: Number(params.get('screenWidth')) || 1280,
+      height: Number(params.get('screenHeight')) || 720,
+      label: params.get('screenLabel') || ''
+    };
+  }
+  function screenSearch(screen) {
+    const search = new URLSearchParams();
+    if (!screen) return search;
+    search.set('screenLeft', String(screen.left));
+    search.set('screenTop', String(screen.top));
+    search.set('screenWidth', String(screen.width));
+    search.set('screenHeight', String(screen.height));
+    if (screen.label) search.set('screenLabel', screen.label);
+    return search;
+  }
+  function popupFeatures(screen) {
+    if (!screen) return 'popup,width=1280,height=760';
+    return `popup,left=${Math.round(screen.availLeft)},top=${Math.round(screen.availTop)},width=${Math.min(Math.round(screen.availWidth), 1920)},height=${Math.min(Math.round(screen.availHeight), 1080)}`;
+  }
+  function selectedScreen(select) {
+    return (!select || select.value === '') ? null : screenList[Number(select.value)] || null;
+  }
+  function populateScreens(select, preferredLabel) {
+    if (!select) return -1;
+    const prev = select.value, saved = read('jh-screen-label', null);
+    select.replaceChildren(new Option('浏览器默认位置 / 手动拖到外接屏', ''));
+    screenList.forEach((s, i) => {
+      select.add(new Option(`${s.isInternal ? '内置主屏' : '外接显示器'} ${i + 1} · ${s.label || s.width + '×' + s.height}`, String(i)));
+    });
+    let idx = preferredLabel ? screenList.findIndex(s => (s.label || '') === preferredLabel) : -1;
+    if (idx < 0 && saved) idx = screenList.findIndex(s => (s.label || '') === saved);
+    if (idx < 0 && screenDetails) idx = screenList.findIndex(s => !s.isInternal && s !== screenDetails.currentScreen);
+    if (idx < 0 && prev !== '' && Number(prev) < screenList.length) idx = Number(prev);
+    select.value = idx >= 0 ? String(idx) : '';
+    return idx;
+  }
+  async function detectScreens(select, hint, { silent = false, preferredLabel = '' } = {}) {
+    if (!window.getScreenDetails) {
+      if (!silent && hint) hint.textContent = '当前浏览器不支持自动枚举显示器；点击“打开主 PPT 放映屏”后，把弹出的主 PPT 窗口拖到外接显示器并全屏即可。';
+      return false;
+    }
+    try {
+      if (silent && (await navigator.permissions?.query({ name: 'window-management' }))?.state !== 'granted') return false;
+      if (!screenDetails) {
+        screenDetails = await window.getScreenDetails();
+        screenDetails.addEventListener('screenschange', () => {
+          screenList = [...screenDetails.screens];
+          populateScreens(select);
+        });
+      }
+      screenList = [...screenDetails.screens];
+      populateScreens(select, preferredLabel || (urlTarget() && urlTarget().label));
+      if (hint) {
+        hint.textContent = screenList.length > 1
+          ? '已识别到多块显示器！已自动优先选中外接扩展屏，点击开始放映即可将主 PPT 投放到外接屏。'
+          : '当前仅检测到 1 块屏幕；连接外接显示器或投影仪后再次点“识别扩展屏”即可。';
+      }
+      return true;
+    } catch (_) {
+      if (!silent && hint) hint.textContent = '请在浏览器权限弹窗中点“允许”以识别外接显示器，或直接手动把弹出的放映窗口拖到外接屏。';
+      return false;
     }
   }
-  document.getElementById('startDeckBtn').onclick = () => launchSlide(1);
-
-  // Render chapter filters & slide grid
-  let currentPart = 0;
-  const filterWrap = document.getElementById('chapterFilters');
-  const slideGrid = document.getElementById('slideGrid');
-
-  function renderFilters() {
-    filterWrap.innerHTML = '';
-    const allBtn = document.createElement('button');
-    allBtn.type = 'button';
-    allBtn.className = 'filter-pill' + (currentPart === 0 ? ' active' : '');
-    allBtn.textContent = `全部画面 (${PAGES.length})`;
-    allBtn.onclick = () => { currentPart = 0; renderFilters(); renderSlides(); };
-    filterWrap.appendChild(allBtn);
-
-    PARTS.forEach(pt => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'filter-pill' + (currentPart === pt.id ? ' active' : '');
-      b.textContent = `${pt.name} (${pt.pages})`;
-      b.onclick = () => { currentPart = pt.id; renderFilters(); renderSlides(); };
-      filterWrap.appendChild(b);
-    });
+  function deckUrl(index, view, token, beat = 0, screen = null) {
+    const url = new URL('slides.html', location.href);
+    const search = screenSearch(screen);
+    search.set('view', view);
+    search.set('session', token);
+    search.set('beat', String(beat));
+    url.search = search;
+    url.hash = String(index + 1);
+    return url;
   }
 
-  function renderSlides() {
-    slideGrid.innerHTML = '';
-    PAGES.filter(p => !currentPart || p.part === currentPart).forEach(p => {
-      const a = document.createElement('a');
-      a.className = 'slide-card';
-      a.href = `slides.html#${p.no}`;
-      const numStr = String(p.no).padStart(2, '0');
-      const pt = PARTS.find(x => x.id === p.part);
-      a.innerHTML = `
-        <div class="slide-thumb">
-          <img src="polish/round-2/s${numStr}.png" alt="第${numStr}页 · ${p.title}" loading="lazy">
-          <span class="thumb-play">▶ ${pt.name}</span>
-        </div>
-        <div class="slide-card-info">
-          <b>${numStr}</b>
-          <div>
-            <h3>${p.title}</h3>
-            <p>${p.cue}</p>
-          </div>
-        </div>
-      `;
-      a.onclick = e => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        launchSlide(p.no);
-      };
-      slideGrid.appendChild(a);
-    });
-  }
-  renderFilters();
-  renderSlides();
+  /* ==================== GROUP EDITOR ==================== */
+  const groupKey = 'jh-group-members-v2';
+  const defaultMembers = Object.fromEntries(PARTS.map(p => [p.id, p.member]));
+  let members = { ...defaultMembers, ...read(groupKey, {}) };
 
-  // Render editable group division
-  const STORAGE_KEY = 'jh-group-members-v1';
-  function getMembers() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (_) { return {}; }
-  }
   function renderGroup() {
-    const saved = getMembers();
-    const grid = document.getElementById('memberGrid');
-    grid.innerHTML = '';
-    PARTS.forEach(pt => {
-      const who = saved[pt.id] || pt.defaultMember;
+    const grid = $('#memberGrid');
+    if (!grid) return;
+    grid.replaceChildren();
+    PARTS.forEach(p => {
       const card = document.createElement('article');
       card.className = 'member-card';
       card.innerHTML = `
         <div>
           <div class="member-head">
-            <span class="member-number">${pt.pages} · ${pt.time}</span>
-            <span class="member-name">${who}</span>
+            <span class="member-number">${p.pages} · ${p.time}</span>
+            <span class="member-name">${members[p.id] || p.member}</span>
           </div>
-          <p class="member-role" style="margin-top:10px">${pt.name}</p>
+          <p class="member-role" style="margin-top:8px">${p.name}</p>
         </div>
-        <p class="member-desc">${pt.desc}</p>
+        <p class="member-desc">${p.desc}</p>
       `;
       grid.appendChild(card);
     });
   }
   renderGroup();
 
-  const modal = document.getElementById('groupModal');
-  const fields = document.getElementById('editorFields');
-  document.getElementById('editGroupBtn').onclick = () => {
-    const saved = getMembers();
-    fields.innerHTML = '';
-    PARTS.forEach(pt => {
+  $('#editGroup')?.addEventListener('click', () => {
+    const fields = $('#memberFields');
+    fields.replaceChildren();
+    PARTS.forEach(p => {
       const lbl = document.createElement('label');
-      lbl.textContent = `${pt.name} (${pt.pages})`;
+      lbl.textContent = `${p.name} (${p.pages})`;
       const inp = document.createElement('input');
-      inp.name = 'm_' + pt.id;
-      inp.value = saved[pt.id] || pt.defaultMember;
+      inp.name = 'member' + p.id;
+      inp.value = members[p.id] || p.member;
       lbl.appendChild(inp);
       fields.appendChild(lbl);
     });
-    modal.hidden = false;
-  };
-  document.getElementById('closeGroupBtn').onclick = () => { modal.hidden = true; };
-  document.getElementById('resetGroupBtn').onclick = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    $('#groupEditor').hidden = false;
+  });
+  $('#closeGroupEditor')?.addEventListener('click', () => { $('#groupEditor').hidden = true; });
+  $('#resetGroup')?.addEventListener('click', () => {
+    members = { ...defaultMembers };
+    write(groupKey, members);
     renderGroup();
-    modal.hidden = true;
-  };
-  document.getElementById('groupForm').onsubmit = e => {
+    $('#groupEditor').hidden = true;
+  });
+  $('#groupForm')?.addEventListener('submit', e => {
     e.preventDefault();
-    const out = {};
-    PARTS.forEach(pt => {
-      const val = e.target.elements['m_' + pt.id].value.trim();
-      if (val) out[pt.id] = val;
+    PARTS.forEach(p => {
+      const v = e.target.elements['member' + p.id].value.trim();
+      if (v) members[p.id] = v;
     });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    write(groupKey, members);
     renderGroup();
-    modal.hidden = true;
+    $('#groupEditor').hidden = true;
+  });
+
+  /* ==================== MODE 1: HOME PORTAL (#homeApp) ==================== */
+  let mode = read('jh-play-mode-v2', 'presenter'); // 默认双屏演讲模式！
+  if (!isPresenter) {
+    let filter = 0;
+    function renderGrid() {
+      const grid = $('#slideGrid');
+      grid.replaceChildren();
+      PAGES.filter(p => !filter || p.part === filter).forEach(p => {
+        const card = document.createElement('a');
+        card.className = 'slide-card';
+        card.href = 'slides.html#' + p.no;
+        const num = String(p.no).padStart(2, '0');
+        const pt = PARTS.find(x => x.id === p.part);
+        card.innerHTML = `
+          <div class="slide-thumb">
+            <img src="polish/round-2/s${num}.png" alt="第${num}页 · ${p.title}" loading="lazy">
+            <span class="thumb-play">▶ ${pt.name}</span>
+          </div>
+          <div class="slide-card-info">
+            <b>${num}</b>
+            <div>
+              <h3>${p.title}</h3>
+              <p>${p.keywords.slice(0, 2).join(' · ')}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', e => {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          launch(p.no - 1);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    const filters = $('#chapterFilters');
+    [{ id: 0, name: '全部 18 页' }, ...PARTS].forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter-pill' + (p.id === 0 ? ' active' : '');
+      b.textContent = p.id ? `${p.name} (${p.pages})` : p.name;
+      b.addEventListener('click', () => {
+        filter = p.id;
+        [...filters.children].forEach(c => c.classList.toggle('active', c === b));
+        renderGrid();
+      });
+      filters.appendChild(b);
+    });
+
+    function setMode(val) {
+      mode = val;
+      write('jh-play-mode-v2', mode);
+      document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      $('#modeHint').textContent = mode === 'presenter'
+        ? '当前为双屏模式：点击“开始放映”或下方任意一页，将打开可拖到外接显示器的主 PPT 窗口，本窗口切换为英文演讲者控制台。'
+        : '当前为单屏模式：在当前窗口直接进入 16:9 主 PPT 放映。';
+      $('#homePlay').textContent = mode === 'presenter' ? '▶ 开始放映（双屏联动：弹出主PPT + 进入控制台）' : '▶ 开始单屏放映（从第 1 页）';
+    }
+    document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    setMode(mode);
+    renderGrid();
+
+    $('#homeDetectScreens').addEventListener('click', async () => {
+      await detectScreens($('#homeScreen'), $('#homeScreenHint'));
+    });
+    $('#homeScreen').addEventListener('change', () => {
+      const s = selectedScreen($('#homeScreen'));
+      if (s) write('jh-screen-label', s.label || '');
+    });
+
+    function launch(index) {
+      if (mode === 'single') {
+        location.href = new URL('slides.html#' + (index + 1), location.href).href;
+        return;
+      }
+      // 双屏模式：1) 弹出独立的主 PPT 观众放映窗口 (slides.html?view=audience)；2) 本窗口进入演讲者控制台 (index.html?view=presenter)
+      const token = uuid();
+      const picked = selectedScreen($('#homeScreen'));
+      const screen = screenGeometry(picked);
+      const audUrl = deckUrl(index, 'audience', token, 0, screen);
+      const win = window.open(audUrl.href, 'jh-audience-' + token, popupFeatures(picked));
+      const controller = new URL(location.href);
+      controller.hash = '';
+      const search = new URLSearchParams({
+        view: 'presenter',
+        start: String(index + 1),
+        session: token,
+        autostart: '1'
+      });
+      screenSearch(screen).forEach((val, key) => search.set(key, val));
+      if (!win) search.set('blocked', '1');
+      controller.search = search;
+      location.href = controller.href;
+    }
+
+    $('#homePlay').addEventListener('click', () => launch(0));
+    const last = read('jh-progress', null);
+    if (last && Number.isFinite(last.index) && last.index > 0) {
+      $('#continuePlay').hidden = false;
+      $('#continuePlay').textContent = `继续第 ${last.index + 1} 页`;
+      $('#continuePlay').addEventListener('click', () => launch(last.index));
+    }
+    detectScreens($('#homeScreen'), $('#homeScreenHint'), { silent: true });
+    return;
+  }
+
+  /* ==================== MODE 2: PRESENTER CONSOLE (#presenterApp) ==================== */
+  $('#homeApp').hidden = true;
+  $('#presenterApp').hidden = false;
+  document.title = '演讲者控制台 · 当“大到不能倒”变成“大到不能管”';
+
+  const session = params.get('session') || uuid();
+  params.set('view', 'presenter');
+  params.set('session', session);
+  history.replaceState(null, '', location.pathname + '?' + params.toString());
+
+  const revealSteps = index => PAGES[index].steps || 0;
+  const startIndex = Math.max(0, Math.min(PAGES.length - 1, (parseInt(params.get('start'), 10) || 1) - 1));
+  let state = {
+    index: startIndex,
+    beat: Math.max(0, Math.min(revealSteps(startIndex), parseInt(params.get('beat'), 10) || 0)),
+    blackout: false,
+    media: { loaded: false, name: '', open: false, playing: false, time: 0, duration: 0, blocked: false },
+    screen: null
   };
+  let audience = null, audienceReady = false, lastAudienceBeat = 0, autoTarget = urlTarget();
+  let timerRunning = false, timerStarted = 0, elapsed = 0;
+  let queuedVideo = null;
+  let navigationRevision = null;
+  let revisionNumber = 0;
+  const controllerId = uuid();
+
+  const preview = $('#livePreview');
+  function scalePreview() {
+    const box = preview.parentElement;
+    if (!box) return;
+    const k = Math.min(box.clientWidth / 1920, box.clientHeight / 1080);
+    preview.style.transform = `scale(${k})`;
+  }
+  new ResizeObserver(scalePreview).observe(preview.parentElement);
+  window.addEventListener('resize', scalePreview);
+  setTimeout(scalePreview, 60);
+
+  const connected = () => audienceReady && ((audience && !audience.closed) || (Date.now() - lastAudienceBeat < 3200));
+
+  function send(action, extra = {}) {
+    const msg = { app, session, type: action === 'hello' ? 'hello' : 'command', action, ...extra };
+    if (audience && !audience.closed) audience.postMessage(msg, messageOrigin);
+    else bcast?.postMessage(msg);
+  }
+
+  function sendPosition() {
+    const { index, beat, blackout } = state;
+    send('set', { index, beat, blackout, revision: navigationRevision });
+  }
+
+  function mirrorPreview() {
+    preview.contentWindow?.postMessage({
+      app, session, type: 'command', action: 'set', index: state.index, beat: state.beat
+    }, messageOrigin);
+  }
+  preview.addEventListener('load', mirrorPreview);
+  preview.src = deckUrl(state.index, 'preview', session, state.beat).href;
+
+  function formatTime(sec) {
+    const v = Math.max(0, Math.floor(sec || 0));
+    return String(Math.floor(v / 60)).padStart(2, '0') + ':' + String(v % 60).padStart(2, '0');
+  }
+
+  function markConnection() {
+    const pill = $('#connectionStatus');
+    if (connected()) {
+      pill.textContent = '✓ 已连接外接主 PPT 放映屏';
+      pill.classList.add('connected');
+      $('#previewStatus').textContent = '与外接放映屏实时同步中';
+    } else {
+      pill.textContent = '未连接外接放映屏（请点右上角“打开主 PPT 放映屏”）';
+      pill.classList.remove('connected');
+      $('#previewStatus').textContent = '本机预览（外接屏未打开）';
+    }
+  }
+
+  function render() {
+    const p = PAGES[state.index];
+    const pt = PARTS.find(x => x.id === p.part);
+    const numStr = String(p.no).padStart(2, '0');
+
+    $('#partPosition').textContent = `${pt.name} (${pt.pages})`;
+    $('#partOwner').textContent = `主讲人：${members[pt.id] || pt.member}`;
+    $('#globalPosition').textContent = `第 ${numStr} / ${PAGES.length} 页`;
+    $('#cuePageLabel').textContent = `Page ${numStr} / ${PAGES.length} · English Presentation Script`;
+    $('#buildStatus').textContent = p.steps ? `本页含 ${p.steps} 步逐步揭示（当前步骤 ${state.beat}/${p.steps}）` : '本页内容已完整显示';
+    $('#cueTitle').textContent = p.title;
+
+    const kwBox = $('#cueKeywords');
+    kwBox.replaceChildren();
+    p.keywords.forEach(k => {
+      const sp = document.createElement('span');
+      sp.textContent = k;
+      kwBox.appendChild(sp);
+    });
+
+    const scriptBox = $('#cueScript');
+    let bannerHTML = '';
+    if (p.videoPreset) {
+      bannerHTML = `
+        <div class="video-cue-banner">
+          <span>🎬 本页配属破冰视频（主 PPT 上已隐藏播放器，点击右侧按钮即在外接放映屏全屏弹出播放）</span>
+          <button type="button" class="primary" data-play-preset="${p.videoPreset.id}" style="min-height:36px;padding:6px 14px;font-size:14px">${p.videoPreset.label}</button>
+        </div>
+      `;
+    }
+    scriptBox.innerHTML = bannerHTML + p.en;
+    const inlinePresetBtn = scriptBox.querySelector('[data-play-preset]');
+    if (inlinePresetBtn) {
+      inlinePresetBtn.onclick = () => triggerPresetVideo(Number(inlinePresetBtn.dataset.playPreset));
+    }
+
+    $('#cueZhText').textContent = p.zh;
+    $('#previewNumber').textContent = `${numStr} / ${PAGES.length}`;
+
+    const next = PAGES[state.index + 1];
+    $('#nextNumber').textContent = next ? String(next.no).padStart(2, '0') : 'END';
+    $('#nextTitle').textContent = next ? next.title : '已到最后一页（进入提问环节）';
+
+    // Update rail
+    [...$('#pageRail').children].forEach((b, i) => {
+      b.classList.toggle('done', i < state.index);
+      b.classList.toggle('current', i === state.index);
+    });
+    $('#partJump').value = String(p.part);
+
+    $('#speakerPrev').disabled = state.index === 0 && state.beat === 0;
+    $('#speakerNext').disabled = state.index === PAGES.length - 1 && state.beat >= revealSteps(state.index);
+    $('#blackoutToggle').textContent = state.blackout ? '恢复放映屏画面 (B)' : '放映屏黑屏 (B)';
+
+    write('jh-progress', { index: state.index, beat: state.beat });
+    const u = new URL(location.href);
+    u.searchParams.set('start', String(state.index + 1));
+    u.searchParams.set('beat', String(state.beat));
+    history.replaceState(null, '', u);
+
+    mirrorPreview();
+  }
+
+  function renderMedia() {
+    const m = state.media || {};
+    if (m.open) {
+      $('#mediaStatus').textContent = `正在外接放映屏全屏播放：${m.name || '破冰视频'} (${m.blocked ? '请在放映屏点「开启视频声音」' : m.playing ? '播放中' : '已暂停'})`;
+    } else if (m.loaded) {
+      $('#mediaStatus').textContent = `已就绪：${m.name}（点击“继续播放”可在外接放映屏重新弹出）`;
+    } else {
+      $('#mediaStatus').textContent = '点击上方按钮，视频将直接在外接显示器的主 PPT 窗口全屏弹出播放；点“关闭视频回到PPT”即切回幻灯片。';
+    }
+    $('#mediaTime').textContent = formatTime(m.time || 0);
+    $('#mediaDuration').textContent = formatTime(m.duration || 0);
+    if (document.activeElement !== $('#mediaSeek')) {
+      $('#mediaSeek').value = m.duration ? (m.time / m.duration) * 100 : 0;
+    }
+  }
+
+  // Build Page Rail & Part Jump
+  const rail = $('#pageRail');
+  PAGES.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.title = `第 ${p.no} 页 · ${p.title}`;
+    if (i && PAGES[i - 1].part !== p.part) b.classList.add('part-start');
+    b.onclick = () => navigate(i);
+    rail.appendChild(b);
+  });
+  const jump = $('#partJump');
+  PARTS.forEach(pt => jump.add(new Option(`${pt.name} (${pt.pages})`, String(pt.id))));
+  jump.onchange = () => {
+    const idx = PAGES.findIndex(p => p.part === Number(jump.value));
+    if (idx >= 0) navigate(idx);
+  };
+
+  function navigate(index, beat = 0) {
+    state.index = index;
+    state.beat = beat;
+    navigationRevision = controllerId + '-' + (++revisionNumber);
+    sendPosition();
+    render();
+  }
+
+  function stepNext() {
+    if (state.beat < revealSteps(state.index)) navigate(state.index, state.beat + 1);
+    else if (state.index < PAGES.length - 1) navigate(state.index + 1);
+  }
+
+  function stepPrev() {
+    if (state.beat > 0) navigate(state.index, state.beat - 1);
+    else if (state.index > 0) navigate(state.index - 1, revealSteps(state.index - 1));
+  }
+
+  function chosenTarget() {
+    const s = selectedScreen($('#presenterScreen'));
+    return s ? screenGeometry(s) : autoTarget;
+  }
+
+  function openAudience() {
+    if (audience && !audience.closed) {
+      if (!audienceReady) send('hello');
+      audience.focus();
+      return audience;
+    }
+    const target = chosenTarget();
+    const chosen = selectedScreen($('#presenterScreen'));
+    const url = deckUrl(state.index, 'audience', session, state.beat, target);
+    const win = window.open(url.href, 'jh-audience-' + session, popupFeatures(chosen));
+    if (!win) {
+      toast('浏览器拦截了弹出窗口！请在地址栏右侧允许弹窗，然后再点“打开主 PPT 放映屏”。');
+      return;
+    }
+    if (target) autoTarget = target;
+    audience = win;
+    audienceReady = false;
+    markConnection();
+    return win;
+  }
+
+  function playOnAudience(media) {
+    if (connected()) {
+      send('video-play', media);
+    } else {
+      queuedVideo = media;
+      if (!openAudience()) queuedVideo = null;
+    }
+  }
+
+  function triggerPresetVideo(presetId) {
+    const { url, title } = PAGES.find(page => page.videoPreset?.id === presetId).videoPreset;
+    playOnAudience({ url, title });
+  }
+
+  $('#presetVideo1').onclick = () => triggerPresetVideo(1);
+  $('#presetVideo2').onclick = () => triggerPresetVideo(2);
+  $('#speakerVideoFile').onchange = e => {
+    const file = e.target.files[0];
+    if (file) playOnAudience({ file });
+    e.target.value = '';
+  };
+
+  $('#mediaPlay').onclick = () => {
+    if (!connected()) { triggerPresetVideo(state.index === 2 ? 2 : 1); return; }
+    send('video-play');
+  };
+  $('#mediaPause').onclick = () => send('video-pause');
+  $('#mediaClose').onclick = () => send('video-close');
+  $('#mediaSeek').onchange = () => {
+    const dur = (state.media && state.media.duration) || 0;
+    if (dur > 0) send('video-seek', { time: (Number($('#mediaSeek').value) / 100) * dur });
+  };
+
+  $('#openAudience').onclick = openAudience;
+  $('#focusAudience').onclick = () => {
+    if (audience && !audience.closed) audience.focus();
+    else openAudience();
+  };
+  $('#presenterDetectScreens').onclick = async () => {
+    await detectScreens($('#presenterScreen'), $('#presenterScreenHint'), { preferredLabel: autoTarget && autoTarget.label });
+  };
+  $('#presenterScreen').onchange = () => {
+    const target = screenGeometry(selectedScreen($('#presenterScreen')));
+    autoTarget = target;
+    if (target) {
+      write('jh-screen-label', target.label);
+      if (connected()) send('place', { screen: target });
+    }
+  };
+  $('#fillScreen').onclick = () => {
+    const target = chosenTarget();
+    if (!target) {
+      $('#presenterScreenHint').textContent = '先识别并选择扩展屏，或直接拖动放映窗口后按 F。';
+    } else if (!connected()) {
+      openAudience();
+    } else {
+      send('fill', { screen: target });
+    }
+  };
+
+  $('#speakerPrev').onclick = stepPrev;
+  $('#speakerNext').onclick = stepNext;
+  $('#blackoutToggle').onclick = () => {
+    state.blackout = !state.blackout;
+    navigationRevision = controllerId + '-' + (++revisionNumber);
+    sendPosition();
+    render();
+  };
+  $('#stopAudience').onclick = () => {
+    if (connected()) send('close');
+  };
+
+  $('#largeCues').onclick = () => {
+    document.body.classList.toggle('large-cues');
+    $('#largeCues').textContent = document.body.classList.contains('large-cues') ? '常规提词字号' : '大字英文提词';
+  };
+
+  // Timer
+  function startTimer() {
+    if (timerRunning) return;
+    timerRunning = true;
+    timerStarted = performance.now();
+    $('#timerToggle').textContent = '暂停计时';
+  }
+  function pauseTimer() {
+    if (timerRunning) elapsed += (performance.now() - timerStarted) / 1000;
+    timerRunning = false;
+    $('#timerToggle').textContent = '继续计时';
+  }
+  $('#timerToggle').onclick = () => { timerRunning ? pauseTimer() : startTimer(); };
+  setInterval(() => {
+    const total = elapsed + (timerRunning ? (performance.now() - timerStarted) / 1000 : 0);
+    $('#elapsedTime').textContent = formatTime(total);
+    if (audienceReady && !connected()) disconnectAudience();
+  }, 500);
+
+  function disconnectAudience() {
+    audience = null;
+    audienceReady = false;
+    state.media = {};
+    markConnection();
+    renderMedia();
+  }
+
+  function handleIncoming(m, srcWin) {
+    if (!m || m.app !== app || m.session !== session || m.role !== 'audience' || !m.state) return;
+    if (srcWin && audience && srcWin !== audience && !audience.closed) return;
+    if (m.type === 'closed') {
+      disconnectAudience();
+      return;
+    }
+    const first = !audienceReady;
+    const regainedWindow = !audience && srcWin;
+    if (srcWin) audience = srcWin;
+    lastAudienceBeat = Date.now();
+    audienceReady = true;
+
+    // A heartbeat for a previous position must not undo a newer presenter action.
+    const { index, beat, blackout, media } = m.state;
+    if (navigationRevision === null || m.revision === navigationRevision) {
+      if (index !== state.index || beat !== state.beat || blackout !== state.blackout) {
+        Object.assign(state, { index, beat, blackout });
+        render();
+      }
+    }
+    if (JSON.stringify(media) !== JSON.stringify(state.media)) {
+      state.media = media;
+      renderMedia();
+    }
+
+    if (first || regainedWindow || m.type === 'ready') {
+      markConnection();
+      if (m.revision !== navigationRevision || (m.type === 'ready' && !srcWin)) sendPosition();
+      if (first) startTimer();
+      if (queuedVideo) {
+        send('video-play', queuedVideo);
+        queuedVideo = null;
+      }
+    }
+  }
+
+  window.addEventListener('message', e => {
+    if (sameOrigin(e.origin)) handleIncoming(e.data, e.source);
+  });
+  bcast?.addEventListener('message', e => handleIncoming(e.data, null));
+
+  // Keyboard navigation in Presenter Console controls the external Audience Window
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if ((k === ' ' || k === 'enter') && e.target.closest('button,a')) return;
+    if (['arrowright', 'arrowdown', 'pagedown', ' ', 'enter'].includes(k)) {
+      e.preventDefault();
+      stepNext();
+    } else if (['arrowleft', 'arrowup', 'pageup'].includes(k)) {
+      e.preventDefault();
+      stepPrev();
+    } else if (k === 'b') {
+      e.preventDefault();
+      $('#blackoutToggle').click();
+    }
+  });
+
+  if (params.get('fromDeck') && window.opener) {
+    audience = window.opener;
+    send('hello');
+  }
+  if (!audience && params.get('autostart') && !params.get('blocked')) send('hello');
+  if (params.get('blocked')) {
+    toast('点击右上角红色按钮“打开主 PPT 放映屏”，将弹出的主 PPT 窗口拖到外接显示器即可双屏联动！');
+  }
+  if (window.getScreenDetails) {
+    detectScreens($('#presenterScreen'), $('#presenterScreenHint'), { silent: true, preferredLabel: autoTarget && autoTarget.label });
+  }
+  render();
+  markConnection();
+  renderMedia();
 })();
 </script>
 </body>

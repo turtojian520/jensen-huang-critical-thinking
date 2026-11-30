@@ -413,6 +413,84 @@ svg[data-anim="draw"] :is(path,line,polyline,circle,rect,ellipse) {
 #presenter .p-btn-v2 { background: #1e5631 !important; border-color: #2d7a47 !important; }
 #presenter .p-link-script { color: #ffc94a; text-decoration: none; padding: 6px 10px; }
 
+
+/* ===== 独立放映屏全屏视频叠层（主 PPT 页面内不出现视频播放器，仅由演讲者控制台一键触发） ===== */
+body.blackout::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+}
+body.audience-view .deck-ui {
+  display: none !important;
+}
+body.audience-view :is([data-anim="split"] .ch, [data-stagger] > *, svg[data-anim="draw"] *) {
+  transition: none !important;
+}
+#videoModal {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(8, 8, 10, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 40px;
+}
+#videoModal[hidden] {
+  display: none !important;
+}
+#videoModal .vm-bar {
+  width: min(1480px, 94vw);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  color: #efede8;
+}
+#videoModal .vm-title {
+  font: 700 22px/1.3 var(--font-body);
+  letter-spacing: 0.02em;
+}
+#videoModal .vm-close {
+  background: #26262c;
+  color: #fff;
+  border: 1px solid #484852;
+  padding: 7px 18px;
+  font: 600 15px/1.2 var(--font-body);
+  cursor: pointer;
+}
+#videoModal .vm-close:hover {
+  background: var(--accent);
+}
+#videoModal video {
+  width: min(1480px, 94vw);
+  max-height: 82vh;
+  background: #000;
+  border: 2px solid #333;
+  box-shadow: 0 24px 72px rgba(0,0,0,0.75);
+}
+.audience-tools {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 6000;
+  display: flex;
+  gap: 10px;
+}
+.audience-tools button {
+  background: rgba(21, 19, 15, 0.88);
+  color: #fff;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  padding: 9px 18px;
+  font: 700 14px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.audience-tools button:hover {
+  background: var(--accent);
+}
 /* 演讲者视图增强：支持一键远控幻灯片内的两段视频 + 英文大字提词 */
 #presenter .notes-box {
   font-family: Georgia, "Times New Roman", serif;
@@ -492,14 +570,21 @@ svg[data-anim="draw"] :is(path,line,polyline,circle,rect,ellipse) {
       </div>
     </div>
     <div class="stack gap-16" data-anim="scale" data-d="200">
-      <figure class="media video-box" style="--ratio:16/9;border:2px solid var(--line)">
-        <video id="deckVideo1" controls preload="metadata" poster="ppt-images/06-billions-s1e6-bobby-on-cabinet.jpg" src="billions-bobby-return-supercut.mp4"></video>
-      </figure>
-      <div class="frame-grid-4">
-        <figure class="media" style="--ratio:16/9"><img src="ppt-images/08-billions-s7e12-dollar-bill-confronts-bobby.jpg" alt="一美元比尔愤怒质问鲍比员工资金灰飞烟灭"></figure>
-        <figure class="media" style="--ratio:16/9"><img src="ppt-images/11-billions-s7e12-bobby-on-desk-axe-global.jpg" alt="鲍比再次站上办公桌宣布阿克斯资本全球新总部重启"></figure>
+      <div class="frame-grid-4" style="gap:18px">
+        <figure class="media" style="--ratio:16/9;border:2px solid var(--line)">
+          <img src="ppt-images/06-billions-s1e6-bobby-on-cabinet.jpg" alt="亿万第一季第六集鲍比站在办公柜顶上集结全员反击">
+        </figure>
+        <figure class="media" style="--ratio:16/9;border:2px solid var(--line)">
+          <img src="ppt-images/07-billions-s7e12-takedown-mike-prince.jpg" alt="亿万第七季大结局鲍比联手检察官当众清算篡位者普林斯">
+        </figure>
+        <figure class="media" style="--ratio:16/9;border:2px solid var(--line)">
+          <img src="ppt-images/08-billions-s7e12-dollar-bill-confronts-bobby.jpg" alt="一美元比尔愤怒质问鲍比员工资金灰飞烟灭">
+        </figure>
+        <figure class="media" style="--ratio:16/9;border:2px solid var(--line)">
+          <img src="ppt-images/11-billions-s7e12-bobby-on-desk-axe-global.jpg" alt="鲍比再次站上办公桌宣布阿克斯资本全球新总部重启">
+        </figure>
       </div>
-      <p class="label">▲ 直接点击上方播放器播放 5 分钟内置中文字幕混剪视频（S01E06 办公柜演讲 → S07E12 旗舰基金抄底翻盘）</p>
+      <p class="label">▲ 华尔街商战剧《亿万》（Billions）第一季第六集与第七季大结局跨季首尾呼应四幕剧照</p>
     </div>
   </div>
   <aside class="notes">
@@ -518,10 +603,10 @@ svg[data-anim="draw"] :is(path,line,polyline,circle,rect,ellipse) {
   </div>
   <div class="split" style="grid-template-columns:3.8fr 8.2fr;gap:48px;align-items:start">
     <div class="stack gap-12" data-anim="left">
-      <figure class="media video-box" style="--ratio:9/14;height:690px;width:440px;border:2px solid var(--line)">
-        <video id="deckVideo2" controls preload="metadata" poster="ppt-images/12-jensen-huang-return-nvidia-lobby.jpg" src="jensen-huang-return-hq.mp4"></video>
+      <figure class="media" style="--ratio:9/14;height:690px;width:440px;border:2px solid var(--line)">
+        <img src="ppt-images/12-jensen-huang-return-nvidia-lobby.jpg" alt="2026年11月30日黄仁勋重返英伟达总部三层中庭与员工拥抱">
       </figure>
-      <p class="label">▲ 点击播放：黄仁勋重返总部中庭实拍（35秒，内置中字）</p>
+      <p class="label">▲ 辞职 11 天后重返英伟达总部三层中庭现场纪实</p>
     </div>
     <div class="stack gap-16" data-anim="right" data-d="150">
       <h2 class="t-lg" style="font-size:48px">人回来了，三层中庭齐呼“JENSEN!”<br>但那件穿了三十年的<mark class="hl">黑色皮衣脱下了</mark></h2>
@@ -1233,10 +1318,10 @@ const root = document.documentElement;
 const stage = $('#stage');
 const slides = $$('.slide', stage);
 const N = slides.length;
-const isPreview = qs.has('preview');
+const isPreview = qs.has('preview') || qs.get('view') === 'preview';
 const isPresenter = qs.has('presenter');
 const KEY = 'deck:' + location.pathname + ':' + document.title;
-const chan = 'BroadcastChannel' in window && !isPreview ? new BroadcastChannel(KEY) : null;
+const chan = 'BroadcastChannel' in window && !isPreview && !qs.has('view') ? new BroadcastChannel(KEY) : null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let cur = 0, step = 0, low = reduce, editing = false, idleT, startTime = 0, timerT;
@@ -1328,7 +1413,7 @@ function fxFor(slide, on) {
   $$('canvas[data-fx]', slide).forEach(c => {
     const f = FX[c.dataset.fx]; if (!f) return;
     let inst = fxInst.get(c); if (!inst) { inst = f(c); fxInst.set(c, inst); }
-    if (on && !low) inst.start(); else inst.stop();
+    if (on && !low && !isPreview) inst.start(); else inst.stop();
   });
 }
 
@@ -1338,7 +1423,7 @@ function runCounts(slide) {
     const to = parseFloat(el.dataset.count), dec = +el.dataset.decimals || 0, dur = +el.dataset.dur || 1400;
     const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
     const fmt = v => pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf;
-    if (low || isPreview) { el.textContent = fmt(to); return; }
+    if (low || isPreview || document.body.classList.contains('audience-view')) { el.textContent = fmt(to); return; }
     const t0 = performance.now();
     (function tick(now) { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
       el.textContent = fmt(to * e); if (p < 1) requestAnimationFrame(tick); })(t0);
@@ -1359,7 +1444,9 @@ function render(i, s) {
     $$('[data-step]', el).forEach(e => e.classList.toggle('on', (+e.dataset.step || 1) <= stepNow));
     clearTimeout(playTimers.get(el));
     if (k === cur) {
-      if (!wasActive) { el.classList.remove('played'); void el.offsetWidth;
+      if (document.body.classList.contains('no-trans')) {
+        el.classList.add('played'); runCounts(el);
+      } else if (!wasActive) { el.classList.remove('played'); void el.offsetWidth;
         requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('played'); runCounts(el); })); }
       else el.classList.add('played');
       fxFor(el, true);
@@ -1377,7 +1464,9 @@ function render(i, s) {
   document.body.classList.toggle('last', cur === N - 1);
   syncPresenter();
 }
-function go(i, s, remote) { render(i, s); if (!remote && chan) chan.postMessage({ t: 'go', i: cur, s: step }); }
+function go(i, s, remote) { render(i, s); if (!remote && chan && !document.body.classList.contains('audience-view')) chan.postMessage({ t: 'go', i: cur, s: step });
+  window.dispatchEvent(new Event('deckchange'));
+}
 function next() { if (step < maxStep[cur]) go(cur, step + 1); else if (cur < N - 1) go(cur + 1, 0); }
 function prev() { if (step > 0) go(cur, step - 1); else if (cur > 0) go(cur - 1, maxStep[cur - 1]); }
 
@@ -1463,7 +1552,7 @@ function openPresenter() {
   if (!presWin) alert('浏览器拦截了弹窗，请允许后再按 P');
 }
 if (isPreview) addEventListener('message', e => { const d = e.data; if (d && d.t === 'pv') { render(d.i, d.s); } });
-if (chan) chan.onmessage = e => { if (e.data && e.data.t === 'go') render(e.data.i, e.data.s); };
+if (chan) chan.onmessage = e => { if (!document.body.classList.contains('audience-view') && e.data && e.data.t === 'go') render(e.data.i, e.data.s); };
 
 /* ---------- 主题循环 / 低功耗 / 全屏 ---------- */
 const themes = (root.dataset.themes || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -1506,68 +1595,286 @@ let start = 0;
 const hn = parseInt(location.hash.slice(1), 10), pv = parseInt(qs.get('preview'), 10);
 if (hn) start = hn - 1; else if (!isPreview && !isPresenter) { try { start = +localStorage.getItem(KEY + ':pos') || 0; } catch (e) {} }
 if (isPreview) { slides.forEach(s => s.classList.add('played')); start = Math.max(0, (hn || 1) - 1); }
-render(Math.min(start, N - 1), 0);
+if (qs.get('view') === 'audience') document.body.classList.add('audience-view', 'no-trans');
+render(Math.min(start, N - 1), Number(qs.get('beat')) || 0);
 if (isPresenter) syncPresenter();
 document.fonts && document.fonts.ready.then(fit);
 
 /* 供脚本/QA 使用 */
-window.__deck = { count: N, go: (i, s) => go(i, s === 'all' ? 99 : s || 0), get cur() { return cur; }, maxStep: maxStep.slice(), fmt: 'paged' };
+window.__deck = { count: N, go: (i, s) => go(i, s === 'all' ? 99 : s || 0), get cur() { return cur; }, get step() { return step; }, maxStep: maxStep.slice(), fmt: 'paged' };
 })();
 
-/* 增强：支持演讲者控制台远控幻灯片内的视频播放/暂停/跳转，以及门户主页 postMessage 联动 */
+/* ===== 双屏窗口联动与远控视频叠层 ===== */
 (() => {
-  const chan = 'BroadcastChannel' in window ? new BroadcastChannel('deck:' + location.pathname + ':' + document.title) : null;
-  function controlVideo(vidId, action, slideIdx) {
-    if (typeof slideIdx === 'number' && window.__deck && window.__deck.cur !== slideIdx) {
-      window.__deck.go(slideIdx, 'all');
+  'use strict';
+  const bridgeApp = 'jh-critical-thinking-v1';
+  const qs = new URLSearchParams(location.search);
+  let viewerMode = qs.get('view') || (qs.has('preview') ? 'preview' : 'standalone');
+  let sessionToken = qs.get('session') || 'default-session';
+  let bridgeHost = viewerMode === 'preview' ? window.parent : window.opener;
+  const messageOrigin = location.protocol === 'file:' ? '*' : location.origin;
+  const sameOrigin = val => val === location.origin || (location.protocol === 'file:' && (val === 'null' || val === 'file://'));
+  const bcast = viewerMode !== 'preview' && 'BroadcastChannel' in window ? new BroadcastChannel(bridgeApp) : null;
+
+  // 注入隐藏的全屏视频播放叠层（不在幻灯片页面上占位，仅当演讲者控制台点击播放视频时在放映屏全屏弹出）
+  const vm = document.createElement('div');
+  vm.id = 'videoModal';
+  vm.hidden = true;
+  vm.innerHTML = `
+    <div class="vm-bar">
+      <span class="vm-title" id="vmTitle">课堂破冰视频</span>
+      <button type="button" class="vm-close" id="vmCloseBtn">✕ 关闭视频回到幻灯片 (Esc)</button>
+    </div>
+    <video id="remoteVideo" controls playsinline preload="metadata"></video>
+  `;
+  document.body.appendChild(vm);
+
+  const video = document.getElementById('remoteVideo');
+  const vmTitle = document.getElementById('vmTitle');
+  const vmCloseBtn = document.getElementById('vmCloseBtn');
+  let videoURL = null, currentVideoName = '', mediaBlocked = false, lastMediaNotice = 0;
+  let navigationRevision = null, playRequest = 0;
+
+  // 解析 URL 中携带的目标外接显示器几何坐标
+  const requestedScreen = (() => {
+    if (qs.get('screenLeft') === null) return null;
+    const left = Number(qs.get('screenLeft')), top = Number(qs.get('screenTop'));
+    if (!Number.isFinite(left) || !Number.isFinite(top)) return null;
+    return {
+      left, top,
+      width: Number(qs.get('screenWidth')) || 1280,
+      height: Number(qs.get('screenHeight')) || 720,
+      label: qs.get('screenLabel') || ''
+    };
+  })();
+  let screenTarget = requestedScreen;
+
+  function statePacket() {
+    const { cur, step } = window.__deck;
+    return {
+      index: cur,
+      beat: step,
+      blackout: document.body.classList.contains('blackout'),
+      media: {
+        loaded: !!video.getAttribute('src'),
+        name: currentVideoName,
+        open: !vm.hidden,
+        playing: !vm.hidden && !video.paused,
+        time: video.currentTime || 0,
+        duration: Number.isFinite(video.duration) ? video.duration : 0,
+        blocked: mediaBlocked
+      }
+    };
+  }
+
+  function sendPresenter(type = 'state') {
+    if (viewerMode !== 'audience') return;
+    const pkt = { app: bridgeApp, session: sessionToken, type, role: viewerMode, revision: navigationRevision, state: statePacket() };
+    if (bridgeHost && !bridgeHost.closed) bridgeHost.postMessage(pkt, messageOrigin);
+    else bcast?.postMessage(pkt);
+  }
+
+  window.addEventListener('deckchange', () => sendPresenter());
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !vm.hidden) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      closeVideoModal();
     }
-    setTimeout(() => {
-      const v = document.getElementById(vidId);
-      if (!v) return;
-      if (action === 'play') { v.play().catch(() => {}); }
-      else if (action === 'pause') { v.pause(); }
-      else if (action === 'restart') { v.currentTime = 0; v.play().catch(() => {}); }
-    }, 120);
-  }
-  if (chan) {
-    chan.addEventListener('message', e => {
-      const d = e.data;
-      if (d && d.t === 'video-cmd') controlVideo(d.vidId, d.action, d.slideIdx);
+  }, true);
+
+  // 当在主 PPT 页面按 P 键时：打开独立的演讲者控制台窗口，并把当前窗口转为放映屏（两个独立浏览器窗口！）
+  window.addEventListener('keydown', e => {
+    if (viewerMode === 'standalone' && e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      launchSeparatePresenter();
+    }
+  }, true);
+
+  function launchSeparatePresenter() {
+    const d = window.__deck || { cur: 0 };
+    const token = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    const url = new URL('index.html', location.href);
+    url.search = new URLSearchParams({
+      view: 'presenter',
+      start: String((d.cur || 0) + 1),
+      beat: String(d.step || 0),
+      session: token,
+      fromDeck: '1'
     });
+    const controller = window.open(url.href, 'jh-presenter-' + token, 'popup,width=1380,height=900');
+    if (!controller) {
+      location.href = url.href;
+      return;
+    }
+    sessionToken = token;
+    bridgeHost = controller;
+    viewerMode = 'audience';
+    document.body.classList.add('audience-view', 'no-trans');
+    const audienceUrl = new URL(location.href);
+    audienceUrl.searchParams.set('view', 'audience');
+    audienceUrl.searchParams.set('session', token);
+    history.replaceState(null, '', audienceUrl);
+    updateAudienceTools();
+    startAudienceSync();
   }
+
+  // 视频载入与播放控制
+  function loadVideoSource(srcUrl, titleText, posterUrl) {
+    video.pause();
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    videoURL = null;
+    video.removeAttribute('poster');
+    if (posterUrl) video.poster = posterUrl;
+    else if (srcUrl.includes('billions')) video.poster = 'ppt-images/06-billions-s1e6-bobby-on-cabinet.jpg';
+    else if (srcUrl.includes('jensen')) video.poster = 'ppt-images/12-jensen-huang-return-nvidia-lobby.jpg';
+    video.src = srcUrl;
+    video.load();
+    currentVideoName = titleText || srcUrl.split('/').pop();
+    vmTitle.textContent = currentVideoName;
+  }
+
+  function assignVideoBlob(file) {
+    if (!file) return;
+    video.pause();
+    if (videoURL) URL.revokeObjectURL(videoURL);
+    videoURL = URL.createObjectURL(file);
+    video.removeAttribute('poster');
+    video.src = videoURL;
+    video.load();
+    currentVideoName = file.name;
+    vmTitle.textContent = currentVideoName;
+  }
+
+  async function playRemoteVideo(srcUrl, titleText) {
+    const request = ++playRequest;
+    if (srcUrl) loadVideoSource(srcUrl, titleText);
+    if (!video.getAttribute('src')) return;
+    vm.hidden = false;
+    mediaBlocked = false;
+    video.muted = false;
+    try {
+      await video.play();
+    } catch (error) {
+      if (request !== playRequest) return;
+      mediaBlocked = error.name === 'NotAllowedError';
+      if (mediaBlocked) {
+        video.muted = true;
+        await video.play().catch(() => {});
+      }
+    }
+    if (request !== playRequest) return;
+    updateAudienceTools();
+    sendPresenter();
+  }
+
+  function closeVideoModal(announce = true) {
+    ++playRequest;
+    video.pause();
+    vm.hidden = true;
+    mediaBlocked = false;
+    updateAudienceTools();
+    if (announce) sendPresenter();
+  }
+  vmCloseBtn.onclick = () => closeVideoModal();
+
+  function placeAudience(screen) {
+    if (!screen) return;
+    screenTarget = screen;
+    try {
+      window.moveTo(Math.round(screen.left), Math.round(screen.top));
+      window.resizeTo(Math.round(screen.width), Math.round(screen.height));
+    } catch (_) {}
+  }
+
+  function enterFullscreen() {
+    if (document.fullscreenElement) return;
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+
+  function updateAudienceTools() {
+    let tools = document.getElementById('audienceTools');
+    if (viewerMode !== 'audience') { if (tools) tools.remove(); return; }
+    if (!tools) {
+      tools = document.createElement('div');
+      tools.id = 'audienceTools';
+      tools.className = 'audience-tools';
+      tools.innerHTML = '<button type="button" id="audFsBtn">⛶ 全屏放映</button><button type="button" id="audPlayBtn" hidden>🔊 点击开启视频声音</button>';
+      document.body.appendChild(tools);
+      document.getElementById('audFsBtn').onclick = () => enterFullscreen();
+      document.getElementById('audPlayBtn').onclick = () => playRemoteVideo();
+    }
+    document.getElementById('audFsBtn').hidden = !!document.fullscreenElement;
+    document.getElementById('audPlayBtn').hidden = !mediaBlocked;
+  }
+
+  function handleCommand(m, srcWin) {
+    if (!m || m.app !== bridgeApp || m.session !== sessionToken || viewerMode === 'standalone') return;
+    if (srcWin && bridgeHost && srcWin !== bridgeHost) return;
+    if (viewerMode === 'preview') {
+      if (srcWin === window.parent && m.action === 'set' && Number.isInteger(m.index)) {
+        window.__deck.go(m.index, m.beat);
+      }
+      return;
+    }
+    if (srcWin) bridgeHost = srcWin;
+    if (m.type === 'hello') { sendPresenter('ready'); return; }
+    if (m.type !== 'command') return;
+
+    const d = window.__deck;
+    if (m.action === 'set' && Number.isInteger(m.index)) {
+      navigationRevision = m.revision;
+      if (!vm.hidden && m.index !== d.cur) closeVideoModal(false);
+      document.body.classList.toggle('blackout', !!m.blackout);
+      if (m.index !== d.cur || m.beat !== d.step) {
+        d.go(m.index, m.beat);
+        return; // deckchange reports the new position immediately.
+      }
+    } else if (m.action === 'blackout') {
+      navigationRevision = m.revision;
+      document.body.classList.toggle('blackout', !!m.value);
+    } else if (m.action === 'place' || m.action === 'fill') {
+      placeAudience(m.screen || screenTarget);
+    } else if (m.action === 'video-play') {
+      if (m.file instanceof Blob) assignVideoBlob(m.file);
+      playRemoteVideo(m.url, m.title);
+    } else if (m.action === 'video-pause') {
+      ++playRequest;
+      video.pause();
+    } else if (m.action === 'video-close') {
+      closeVideoModal(false);
+    } else if (m.action === 'video-seek' && Number.isFinite(m.time)) {
+      video.currentTime = Math.max(0, Math.min(m.time, video.duration || 0));
+    } else if (m.action === 'close') {
+      closeVideoModal(false);
+      sendPresenter('closed');
+      window.close();
+      return;
+    }
+    sendPresenter();
+  }
+
   window.addEventListener('message', e => {
-    const d = e.data;
-    if (d && d.t === 'video-cmd') controlVideo(d.vidId, d.action, d.slideIdx);
+    if (sameOrigin(e.origin)) handleCommand(e.data, e.source);
   });
-  // 若处在 ?presenter=1 模式，在顶部工具栏注入双视频一键远控按钮与返回主页按钮
-  if (new URLSearchParams(location.search).has('presenter')) {
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        const bar = document.querySelector('#presenter .bar');
-        if (!bar) return;
-        const wrap = document.createElement('div');
-        wrap.style.cssText = 'display:flex;gap:8px;align-items:center;margin-left:16px';
-        wrap.innerHTML = `
-          <a href="index.html" class="p-btn-home">⌂ 门户首页</a>
-          <button type="button" id="pPlayV1" class="p-btn-v1">▶ 播视频1：《亿万》(P2)</button>
-          <button type="button" id="pPlayV2" class="p-btn-v2">▶ 播视频2：黄仁勋回归(P3)</button>
-          <button type="button" id="pPauseV">⏸ 暂停视频</button>
-          <a href="script.html" target="_blank" class="p-link-script">📄 中英全文讲稿</a>
-        `;
-        bar.insertBefore(wrap, bar.querySelector('.time'));
-        const sendCmd = (vidId, action, slideIdx) => {
-          if (window.__deck && typeof slideIdx === 'number') window.__deck.go(slideIdx, 'all');
-          if (chan) chan.postMessage({ t: 'video-cmd', vidId, action, slideIdx });
-          controlVideo(vidId, action, slideIdx);
-        };
-        document.getElementById('pPlayV1').onclick = () => sendCmd('deckVideo1', 'play', 1);
-        document.getElementById('pPlayV2').onclick = () => sendCmd('deckVideo2', 'play', 2);
-        document.getElementById('pPauseV').onclick = () => {
-          sendCmd('deckVideo1', 'pause');
-          sendCmd('deckVideo2', 'pause');
-        };
-      }, 200);
-    });
+  bcast?.addEventListener('message', e => handleCommand(e.data, null));
+
+  ['loadedmetadata', 'play', 'pause', 'ended', 'error'].forEach(ev => video.addEventListener(ev, () => sendPresenter()));
+  video.addEventListener('timeupdate', () => {
+    if (Date.now() - lastMediaNotice > 500) { lastMediaNotice = Date.now(); sendPresenter(); }
+  });
+  document.addEventListener('fullscreenchange', updateAudienceTools);
+
+  function startAudienceSync() {
+    sendPresenter('ready');
+    setInterval(() => sendPresenter(), 1000);
+  }
+
+  if (viewerMode === 'audience') {
+    placeAudience(requestedScreen);
+    updateAudienceTools();
+    startAudienceSync();
   }
 })();
 </script>

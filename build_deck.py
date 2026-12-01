@@ -563,7 +563,7 @@ slides_html = """<!DOCTYPE html>
 <body>
 <div class="deck-viewport"><main class="deck-stage" id="stage">
 
-<!-- ==================== 01 · 封面 COVER (inv) ==================== -->
+<!-- ==================== 01 · 01封面 COVER (inv) ==================== -->
 <section class="slide inv grain" data-id="cover" data-layout="cover" data-role="hook">
   <canvas class="fx" data-fx="flow" data-count="280"></canvas>
   <div class="masthead">
@@ -589,14 +589,14 @@ slides_html = """<!DOCTYPE html>
     <span class="label" data-anim="fade-up" data-d="650">小组成员　冯文婷　马晨曦　庞岚心　俞林君　袁宇涵　秦翰</span>
   </div>
   <aside class="notes">
-    <span class="cue-tag">PROLOGUE · COLD OPEN (THE ECONOMIST EDITORIAL STYLE)</span><br>
-    <b>Key Thesis</b>: When "too big to fail" mutates into "too central to govern."<br><br>
-    "In the morality plays of modern capitalism, no institution is supposed to be larger than the law, and no chief executive more indispensable than the board that employs him. Yet over eleven feverish days in November 2026, Nvidia—the $4.2 trillion sovereign of artificial intelligence—staged a drama that turned both propositions on their head.<br><br>
-    When 'too big to fail' mutates into 'too central to govern,' corporate governance ceases to be a system of rules and becomes a game of chicken. Good morning, everyone. Today our group will apply Critical Thinking to dissect the eleven-day resignation and reinstatement of Jensen Huang."
+    <span class="cue-tag">导语 · 开场：一句话交代今天要做什么</span><br>
+    <span style="opacity:.72">导语 · 开场，约 20 秒。不铺陈，直接说今天要回答什么。</span><br><br>
+    <p>Good morning, everyone. Today our group will use critical thinking to look at the resignation and return of Jensen Huang, the CEO of Nvidia. We will look at it from four angles.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">大家早上好。今天，我们小组就用批判性思维，从四个角度拆开这件事：黄仁勋 11 天辞职与复职的风波。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 02 · 序幕一：美剧《亿万》混剪 (base) ==================== -->
+<!-- ==================== 02 · 02序幕一：美剧《亿万》混剪 (base) ==================== -->
 <section class="slide" data-id="prologue-billions" data-layout="split-media" data-role="hook">
   <div class="masthead">
     <span class="kicker">序幕 · 戏剧与现实的镜像（上）</span>
@@ -632,14 +632,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">PROLOGUE · VIDEO 1 INTRO &amp; COMMENTARY (ECONOMIST STYLE)</span><br>
-    <b>Action</b>: Play Video 1 (<code>billions-bobby-return-supercut.mp4</code>). After playback, deliver:<br><br>
-    "Consider first what you just watched from <i>Billions</i>, television's sharpest satire of Wall Street hubris. Its protagonist, Bobby Axelrod, is the archetype of the buccaneer founder: clad in a concert T-shirt and hoodie rather than a suit. In Season 1, besieged by federal prosecutors demanding his resignation, he climbs atop an office cabinet to rally his troops into a war machine.<br><br>
-    By the Season 7 finale, having been exiled from his own firm by a sanctimonious successor, Mike Prince, Axelrod pulls off what television writers love and corporate compliance officers dread. Striking a quiet alliance with the US Attorney, he marches back onto his trading floor, wipes out his rival, and confronts his furious lieutenant, Dollar Bill, who complains that the employees' capital was obliterated in the crash. With a thin smile, Axelrod reveals his 'magnum opus': three days earlier, he had siphoned every dollar of employee money into the Admirals Fund to buy the bottom, tripling their wealth overnight before climbing back onto a desk to proclaim the rebirth of Axe Global."
+    <span class="cue-tag">导语 · 视频 1：美剧《亿万》Bobby 重返公司（约 95 秒）</span><br>
+    <span style="opacity:.72">先在外接放映屏播放视频 1，播完再讲这一段。</span><br><br>
+    <p>What you just watched is a scene from <i>Billions</i>. The main character, Bobby Axelrod, founded a financial firm, and he always wears a hoodie. Prosecutors and public pressure first force him out. Later, thanks to his money-making power and his political connections, he fights his way back. He removes the man who replaced him, and then he stands on a desk and shouts at his cheering employees: anyone who tries to bring us down will fall first.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">大家刚才看到的，是美剧《亿万》（Billions）里的片段。主角 Bobby Axelrod 是一家金融公司的创始人，平时只穿连帽衫。他先被检察官和舆论逼得离开公司，后来靠着强大的赚钱能力和高层政治关系杀了回来，把接替他的人赶走，还站在桌子上对欢呼的员工喊：谁想搞垮我们，我们就让他自己先倒下。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 03 · 序幕二：硅谷现实对照 (alt) ==================== -->
+<!-- ==================== 03 · 03序幕二：硅谷现实对照 (alt) ==================== -->
 <section class="slide alt" data-id="prologue-reality" data-layout="versus" data-role="shift">
   <div class="masthead">
     <span class="kicker">序幕 · 戏剧与现实的镜像（下）</span>
@@ -674,15 +674,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">PROLOGUE · VIDEO 2 REALITY CHECK (ECONOMIST STYLE)</span><br>
-    <b>Action</b>: Play Video 2 (<code>jensen-huang-return-hq.mp4</code>, 35s). Then deliver:<br><br>
-    "When <i>Billions</i> aired, critics dismissed it as pure Hollywood fantasy—an entertaining fable of founder impunity that could never survive the compliance apparatus of a public mega-cap. Then came reality in Santa Clara.<br><br>
-    Just eleven days after resigning over undisclosed personal entanglements—and six days after his chairman solemnly assured Wall Street he would never return—Jensen Huang walked back into Nvidia's three-storey atrium after President Trump personally telephoned the board. Hundreds of engineers lined the balconies chanting his name; Mr Huang hugged his staff and shouted, 'Let's get to work!' Life had imitated Showtime almost frame for frame—save for one telling visual clue.<br><br>
-    Look closely at what Mr Huang is wearing. The black leather jacket he had worn for three decades as the armour of Silicon Valley's 'Founder Mode' was gone, replaced by a penitent navy cardigan. At the company all-hands, he confessed to undergoing daily therapy. Within forty-eight hours, S&P Global placed Nvidia on CreditWatch Negative, and the stock gave back 11%."
+    <span class="cue-tag">导语 · 视频 2：黄仁勋重返英伟达总部（约 45 秒）</span><br>
+    <span style="opacity:.72">播放视频 2。讲的时候点出皮衣不见了这个细节，这是全场最直观的一个伏笔。</span><br><br>
+    <p>When we watch a story like this, we often think the writers are exaggerating. In a modern, strictly regulated business world, how could someone rise above company rules just because he makes money and knows powerful people? But please watch this next clip, which lasts less than a minute. It is not a movie. It happened six days ago, on November 24, 2026, at Nvidia's headquarters in Santa Clara.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">以前看这样的剧情，我们常常觉得编剧太夸张：在受严格监管的现代商业社会，怎么可能有人只因为能赚钱、有政治关系，就凌驾于公司规则之上？但请再看下面这一段，不到一分钟。它不是电影，就发生在 6 天前，2026 年 11 月 24 日，美国圣克拉拉的英伟达总部。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 04 · 序幕三：25天万亿过山车数据页 (inv) ==================== -->
+<!-- ==================== 04 · 04序幕三：25天万亿过山车数据页 (inv) ==================== -->
 <section class="slide inv" data-id="prologue-rollercoaster" data-layout="stat-hero" data-role="evidence">
   <div class="masthead">
     <span class="kicker">序幕 · 资本市场的极端震荡</span>
@@ -734,14 +733,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">PROLOGUE · THE $1 TRILLION ROLLERCOASTER</span><br>
-    "The market numbers tell a story even more volatile than the video clips. Between October 29th—when <i>The New York Times</i> broke its initial story—and November 19th, Nvidia shed $1.04 trillion in market capitalisation, plunging nearly 25% to a trough of $131.05 a share.<br><br>
-    Then, on November 23rd, after the White House intervened to bless Mr Huang's return, the stock surged 28.7% in a single session, adding $952 billion—the largest single-day market-cap gain in human history—only to slide back 11% over the next three trading days as ratings agencies and lawmakers revolted.<br><br>
-    Why did a Hollywood-style happy ending trigger an institutional crisis in the real world? Using the toolkit of Critical Thinking, our group will peel back four layers of disguise behind this eleven-day rollercoaster."
+    <span class="cue-tag">导语 · 回顾 11 天与 25 天市值过山车</span><br>
+    <span style="opacity:.72">这一页把时间线和数字一次讲完，讲完直接抛问题，交给第一幕。</span><br><br>
+    <p>Let us quickly review these 11 days. On October 29, the New York Times reported that Jensen Huang had an affair with Huang Le, an executive at the Singapore computing company Megaspeed, and that she was under US counterintelligence watch. On November 11, new reports said he also had a long-undisclosed relationship with Kimberly Powell, a vice-president who reports directly to him. On November 12, Huang, who had led Nvidia for 33 years, resigned. On November 17, the new board chair said at the earnings call that the board would not bring him back.</p><p>But during those days Nvidia lost more than one trillion dollars in market value, people in Silicon Valley launched a petition, and President Trump and Vice President Vance phoned the board over the weekend. On November 23, before the independent investigation had finished, the board voted unanimously to bring Huang back. That day Nvidia's stock rose 31.48 percent, adding about 952 billion dollars in a single day, a record one-day gain for any stock market.</p><p>If the story ended here, it would be a Silicon Valley version of Billions. But real life is less neat. In the four days after his return, the stock fell back by almost 9 percent, and S&P Global put Nvidia on a negative credit watch. Tomorrow, December 1, the US Congress begins several days of hearings. Why does an ending that looks like a victory look, in terms of rules and institutions, more like the start of another storm? Today our group will use critical thinking to look at this case from four angles.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">我们先快速回顾这 11 天。10 月 29 日，《纽约时报》报道，黄仁勋与新加坡算力公司 Megaspeed 的高管黄乐有婚外情，而黄乐正被美国反情报部门监控。11 月 11 日，又有报道称，他与直接向他汇报的医疗业务副总裁 Kimberly Powell 有长期未披露的关系。11 月 12 日，执掌英伟达 33 年的黄仁勋辞职。11 月 17 日，新任董事长在财报会上表示，董事会不会让他回来。</p><p>可是在这期间，英伟达市值蒸发了超过 1 万亿美元，硅谷人士发起联署，特朗普总统和万斯副总统也在周末打电话给董事会。11 月 23 日，独立调查还没有结束，董事会就一致通过，让黄仁勋复职。复职当天，英伟达股价上涨 31.48%，一天增加约 9,520 亿美元市值，创下全球股市单日涨幅纪录。</p><p>如果故事到这里结束，这就是一出硅谷版《亿万》。但现实没有这么顺利：复职后的四天里，股价回落了将近 9%，标普全球还把英伟达列入“负面信用观察名单”。而明天，也就是 12 月 1 日，美国国会将开始连续几天的听证。为什么大家眼中的“大结局”，在制度层面却更像另一场风暴的开始？今天，我们小组就用批判性思维，从四个角度拆开这件事。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 05 · 第一幕幕封：认识论切割 Two Ops (base) ==================== -->
+<!-- ==================== 05 · 05第一幕幕封：认识论切割 Two Ops (base) ==================== -->
 <section class="slide" data-id="act1-gate" data-layout="statement" data-role="context">
   <div class="masthead">
     <span class="kicker">第一幕 · 事实与信源审计（Epistemic Audit）</span>
@@ -765,15 +764,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 1 · EPISTEMIC SEPARATION ("TWO OPS")</span><br>
-    <b>Idiomatic Podcast Argument</b>: Separate the "Two Ops" running in parallel.<br><br>
-    "When a scandal fuses tabloid infidelity, Chinese espionage allegations, a $4 trillion stock, and Oval Office intervention, the first casualty is epistemic clarity. Observers fall into a binary trap: either Jensen Huang was compromised by a Beijing honeytrap, or he was the innocent victim of a Washington political hit job.<br><br>
-    Critical thinking begins by separating <b>two distinct ops</b> running in parallel. <b>Op One</b> is whatever Alice Huang and Megaspeed were actually doing in Southeast Asia—potential export-control evasion or grey-channel compute routing—plus whether Jensen's undisclosed personal relationships violated corporate conflict-of-interest rules. That must be judged strictly on audit evidence.<br><br>
-    <b>Op Two</b> is a coordinated political and media operation to take Jensen down: leaking a classified counterintelligence surveillance memo briefed under Secretary of State and National Security Advisor Marco Rubio's apparatus to <i>The New York Times</i> right in the political maelstrom of the November 2026 midterms, followed by synchronized drops of internal workplace affairs. And notice the central irony: to date, the <b>only proven federal felony</b> in this entire saga is the illegal leaking of classified intelligence to the press."
+    <span class="cue-tag">第一幕 · 两条行动线（这里起，采用小组新稿）</span><br>
+    <span style="opacity:.72">第一幕从这里开始采用小组新稿。先讲最容易被混在一起的两条线。</span><br><br>
+    <p>This story mixes an affair, spies, a trillion-dollar market value and the White House, so the information is very tangled. The first mistake ordinary readers make is to throw everything together: either they believe that Huang fell into a honey trap and leaked state secrets, or, after his return, they believe it was all a political plot against a tech hero. The first step of critical thinking is to separate two things that happened at the same time. We call them two tracks.</p><p><b>Track one</b> is business compliance and internal control. Did Megaspeed illegally move restricted chips or provide improper remote computing power? Did Huang's undisclosed relationships with Huang Le and with his subordinate Kimberly Powell break conflict-of-interest rules? These questions need evidence from shipment audits and independent investigations.</p><p><b>Track two</b> is political and media maneuvering in Washington. Why was a classified counterintelligence document leaked to the New York Times just around the US midterm elections? As of today, the only federal crime in this whole affair that has been firmly established is the illegal leaking of classified intelligence to the press.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">这件事里有婚外情、间谍、万亿市值和白宫，信息非常混杂。普通人最容易犯的第一个错误，就是把所有消息混在一起：要么全信“黄仁勋中了美人计，泄露了国家机密”，要么在他复职之后，又全信“这只是政治势力在陷害科技英雄”。批判性思维的第一步，是把同时发生的两件事分开来看，也就是“两条行动线”：</p><p>第一条是商业合规和公司内控。Megaspeed 有没有违规转运受限芯片，或者提供违规的远程算力？黄仁勋与黄乐、与下属 Kimberly Powell 的未披露关系，有没有违反利益冲突规定？这些问题需要物流审计和独立调查的证据来回答。</p><p>第二条是华盛顿的政治和舆论操作。为什么一份机密的反情报材料，恰好在美国中期选举前后被泄露给《纽约时报》？截至今天，整件事里唯一已经确认的联邦重罪，恰恰是向媒体非法泄露国家机密情报。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 06 · 第一幕：四个认识论追问 (alt) ==================== -->
+<!-- ==================== 06 · 06第一幕：四个认识论追问 (alt) ==================== -->
 <section class="slide alt" data-id="act1-questions" data-layout="steps-reveal" data-role="core">
   <div class="masthead">
     <span class="kicker">第一幕 · 事实与信源审计</span>
@@ -807,17 +805,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 1 · FOUR EPISTEMIC QUESTIONS (IDIOMATIC PODCAST EXPRESSIONS)</span><br>
-    <b>Click → 4 times</b> to reveal each epistemic question:<br><br>
-    "Once we separate the two ops, four basic epistemic questions dismantle the sensational 'treason-by-pillow-talk' narrative:<br>
-    <b>Step 1 — Motive of the illegal leak</b>: Who risked federal prison to leak a classified surveillance memo to <i>The New York Times</i> ('people briefed on the surveillance'), and why drop it right after the midterms?<br>
-    <b>Step 2 — The glaring absence of a defensive briefing</b>: Standard FBI counterintelligence SOP when a US leader or politician is targeted by a suspected foreign agent is a private <b>defensive briefing</b>. Remember Congressman Eric Swalwell and Fang Fang: Swalwell was privately briefed by counterintelligence, cut off contact, and wasn't even removed from the House Intelligence Committee. Why was America's most important tech CEO publicly ambushed in the press instead of given a defensive briefing?<br>
-    <b>Step 3 — What 'national-security secrets' could Jensen even leak via pillow talk?</b> Jensen is a private CEO, not a government official. Chip IP cannot be passed via <b>pillow talk</b> or reverse-engineered from physical wafers—it requires <b>GDSII tape-out design files</b>, which intelligence agencies steal via cyberattacks or line engineers with thumb drives, not via a customer executive. Selling export-controlled hardware is a trade compliance issue, not 'leaking state secrets.'<br>
-    <b>Step 4 — Is Alice Huang even a spy?</b> After walking out of a classified briefing, the incoming Democratic Chair of the House Intelligence Committee told <i>Politico</i> he wasn't even sure she was a Chinese spy—she might just be a <b>'useful idiot'</b> or a businesswoman trying to make money in a compute shortage."
+    <span class="cue-tag">第一幕 · 四个追问：防御性简报 / 枕边话 / 特工还是商人</span><br>
+    <span style="opacity:.72">点击逐步揭示四问，每问一句就停一下，让听众跟上。</span><br><br>
+    <p>Once the two tracks are separated, we can check the original "spy and treason" story with four questions. It turns out to have four weak points.</p><p><b>First, why was there no defensive briefing?</b> In normal US counterintelligence practice, when a public figure may be targeted by foreign agents, the FBI usually warns that person in private and tells him to cut contact. This is how California congressman Eric Swalwell was handled, and he was not even removed from the intelligence committee. Why, this time, was the information given to the press instead of being passed on quietly?</p><p><b>Second, can chip secrets really leak through pillow talk?</b> Huang is the CEO of a chip company, not a defense minister who holds nuclear codes. The core secrets of an advanced GPU are huge design and manufacturing files, and nobody can pass them on in conversation. Stealing them would take hackers or bribed engineers. Turning "a customer may have illegally resold hardware" into "the CEO sold technology secrets" is a switch of concepts.</p><p><b>Third, is the woman a spy, or a businesswoman in a gray market?</b> In late November, the Democratic lawmaker about to chair the House intelligence committee said after a classified briefing that the intelligence could not show whether Huang Le was an agent. She might simply be a gray-market dealer chasing quick profits while computing power is scarce. Later, in a closed briefing to Congress, intelligence officials confirmed there was no solid evidence that Beijing had assigned her to target Huang, and no evidence that sensitive technology had leaked.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">把两条线分开之后，我们再用四个问题检查最早传开的“间谍叛国”说法，就会发现它有四个漏洞：</p><p>第一，为什么没有“防御性简报”？按照美国反情报的常规做法，如果政商要人可能被外国情报人员盯上，FBI 通常会私下提醒本人，让他断绝联系。加州众议员 Eric Swalwell 以前就是这样处理的，他甚至没有被移出情报委员会。为什么这一次不是私下提醒，而是把消息交给媒体公开报道？</p><p>第二，芯片机密真的会通过“枕边话”泄露吗？黄仁勋是芯片公司的 CEO，不是掌握核密码的国防部长。先进 GPU 的核心机密是庞大的设计版图和流片文件，不可能靠聊天说出来。要偷这类文件，只能靠黑客入侵或收买一线工程师。把“下游客户可能违规转卖硬件”说成“CEO 出卖技术机密”，是在偷换概念。</p><p>第三，女方到底是特工，还是做灰色生意的商人？11 月下旬，即将出任众议院情报委员会主席的民主党议员在听完机密简报后说，现有情报无法确定黄乐是不是特工，她也可能只是在算力紧缺时赚快钱的灰色渠道商人。情报官员随后在国会闭门简报中也确认，没有实质证据显示她受北京指派，也没有证据显示敏感技术外泄。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 07 · 第一幕：《纽约时报》四阶段框架漂移 (base) ==================== -->
+<!-- ==================== 07 · 07第一幕：《纽约时报》四阶段框架漂移 (base) ==================== -->
 <section class="slide" data-id="act1-nyt-drift" data-layout="bento" data-role="core">
   <div class="masthead">
     <span class="kicker">第一幕 · 媒介素养与框架分析</span>
@@ -859,16 +854,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 1 · NEW YORK TIMES 4-STAGE FRAMING DRIFT</span><br>
-    "If we audit <i>The New York Times</i>'s own reporting across thirteen months, we see a textbook trajectory of <b>framing drift</b>:<br>
-    • <b>Phase Zero (October 2025)</b>: Thirteen months ago, the <i>Times</i> already reported on Megaspeed buying $7.5 billion in chips, mentioning Alice Huang only in passing as a well-connected executive who could summon Jensen to a bar.<br>
-    • <b>Phase One (October 29, 2026)</b>: Armed with the leaked surveillance memo, the story was reframed under the blockbuster headline <i>'Nvidia Chief Seen as Target of Chinese Spy Plot'</i>—classic headline inflation where anonymous intelligence sourcing does the convicting up top while caveats are buried deep in the text.<br>
-    • <b>Phase Two (November 11)</b>: When the espionage angle failed to yield a smoking gun, the <i>Times</i> pivoted to corporate governance, exposing Jensen's undisclosed relationship with direct report Kimberly Powell, VP of Healthcare—the actual trigger that forced his resignation.<br>
-    • <b>Phase Three (Late November)</b>: Forced to quietly concede after closed-door congressional briefings that US intelligence found <b>'no evidence'</b> Beijing directed Ms Huang or obtained chip technology, coverage pivoted again to circumstantial biographical profiling—tracing her childhood to a Hunan military-industrial compound. In logic, that is <b>guilt by association and background</b>."
+    <span class="cue-tag">第一幕 · 第四问：《纽约时报》的框架漂移</span><br>
+    <span style="opacity:.72">四个阶段一边点一边讲，强调“标题走在证据前面”这一句。</span><br><br>
+    <p><b>Fourth, the way the New York Times framed the story kept changing.</b> Looking at its reports over the past thirteen months, we see the focus shifting again and again. This is called "framing drift".</p><p><b>October 2025:</b> This was an ordinary export-control investigation about Megaspeed buying billions of dollars of chips and possibly avoiding the rules. Huang Le was only a side character, with no "spy" label at all.</p><p><b>October 29, 2026:</b> The headline became "Nvidia chief seen as target of Chinese spy plot." Relying on anonymous intelligence sources, it tied an affair to national security. The article itself admitted it did not know whether anything had leaked, but the headline had already decided what the story was.</p><p><b>November 11, 2026:</b> When no proof of spying appeared, the reporting turned to Huang's relationship with a direct subordinate and to the general counsel's contacts with the Commerce Department. The focus moved from outside national security to an inside conflict of interest at work, and he resigned the next day.</p><p><b>Mid to late November 2026:</b> One long feature described how Huang Le grew up in a weapons-factory compound in Xiangtan, Hunan, and once worked at state television CCTV. Meanwhile, the report on Huang's return quietly admitted that intelligence officials had no evidence she was sent by anyone. When direct proof is missing, using background and résumé to keep readers suspicious is called "guilt by upbringing".</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">第四，是《纽约时报》报道框架的变化。把过去十三个月的几轮报道放在一起看，会发现报道的重点一直在变，这叫“框架漂移”：</p><p>2025 年 10 月：这只是一篇常规的出口管制调查，写 Megaspeed 涉嫌规避管制、采购数十亿美元芯片。黄乐只是顺带提到的背景人物，没有任何“间谍”标签。</p><p>2026 年 10 月 29 日：标题变成“英伟达掌门被视为中国间谍阴谋目标”，依靠匿名情报信源，把婚外情和国家安全绑在一起。正文承认并不知道是否有泄密，标题却已经先给事件定了性。</p><p>2026 年 11 月 11 日：当“间谍窃密”拿不出证据时，报道转向黄仁勋与直属下属的关系，以及总法律顾问介入商务部调查。重点从外部的国家安全，换成了内部的职场利益冲突，第二天他就辞职了。</p><p>2026 年 11 月中下旬：一边发长篇报道，写黄乐在湖南湘潭兵工厂大院长大、曾在央视工作；一边在报道复职时低调承认，情报界没有证据显示她受人指派。直接证据不足时，靠“出身”和“履历”继续让读者怀疑，这就是“出身有罪论”。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 08 · 第一幕：认识论证据分级表 (inv) ==================== -->
+<!-- ==================== 08 · 08第一幕：认识论证据分级表 (inv) ==================== -->
 <section class="slide inv" data-id="act1-audit" data-layout="diagram" data-role="core">
   <div class="masthead">
     <span class="kicker">第一幕 · 认识论审计总结</span>
@@ -918,15 +911,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 1 · THREE-TIER EPISTEMIC AUDIT</span><br>
-    "To sum up Act One, critical thinking requires a three-tier epistemic audit:<br>
-    • <b>Tier 1 (Verified Facts)</b>: The Code of Conduct breaches—undisclosed relationships with a direct report and a major customer executive—and Megaspeed's addition to the Commerce Department Entity List are 100% real.<br>
-    • <b>Tier 2 (Contested &amp; Ongoing)</b>: Whether Jensen personally <b>knew of and approved</b> any illicit chip diversion, and whether his quarterly officer attestations triggered securities fraud liability under pending class-action lawsuits and California AG subpoenas.<br>
-    • <b>Tier 3 (Debunked Narrative Leaps)</b>: Both extremes fail the test. The 'treasonous spy plot' collapsed in classified congressional briefings, while Silicon Valley's 'consensual private affair' defense is a classic straw-man fallacy that erases corporate conflict-of-interest rules."
+    <span class="cue-tag">第一幕 · 小结，转入第二幕</span><br>
+    <span style="opacity:.72">一句话收束第一幕，然后转到第二幕的极端：英雄叙事。</span><br><br>
+    <p>So the lesson of Act 1 is this: separate the factual track from the political track, ask what motives a source may have, and check whether a headline has run ahead of the evidence. But once Huang returned, public opinion swung to the opposite extreme.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">所以第一幕的结论是：先分清事实线和政治线，再看信源有什么动机，最后留意标题有没有走在证据前面。可是，当黄仁勋复职之后，舆论又走向了另一个极端。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 09 · 第二幕：特朗普“贝比·鲁斯”与英雄归因偏差 (base) ==================== -->
+<!-- ==================== 09 · 09第二幕：特朗普“贝比·鲁斯”与英雄归因偏差 (base) ==================== -->
 <section class="slide" data-id="act2-babe-ruth" data-layout="split-media" data-role="shift">
   <div class="masthead">
     <span class="kicker">第二幕 · 英雄叙事与归因偏差（Heroic Attribution Bias）</span>
@@ -950,14 +942,14 @@ slides_html = """<!DOCTYPE html>
     </figure>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 2 · TRUMP'S "BABE RUTH" ANALOGY &amp; ATTRIBUTION BIAS</span><br>
-    "If Act One showed how national-security panic distorts the truth, Act Two examines what happened when the pendulum swung to the opposite extreme: using <b>heroic narrative</b> to silence institutional accountability.<br><br>
-    Nothing captures this better than President Donald Trump's analogy at the White House press briefing: <i>'He's a brilliant guy. It's like taking Babe Ruth off the Yankees. How would the Yankees have done? They won all those World Series<b> </b>without Babe Ruth? We want Babe Ruth on our side... We have to protect our geniuses.'</i> And on CNBC, the President boasted of personally calling the board: <i>'I spoke to them... And I convinced them. I made the deal. It's touch. It's feel. It's like a great golfer around the green.'</i><br><br>
-    In organizational psychology, this is the <b>Romantic Leadership Fallacy</b>. Yes, Jensen Huang made four existential bets over 33 years—from CUDA in 2006 to Mellanox and Blackwell. But attributing the systemic output of 36,000 engineers and the entire Taiwanese semiconductor ecosystem solely to one 'Babe Ruth' creates a dangerous syllogism: that indispensable geniuses are above corporate law."
+    <span class="cue-tag">第二幕 · “棒球之神”贝比·鲁斯与英雄叙事</span><br>
+    <span style="opacity:.72">背景是照片，自己讲特朗普的比方，不要逐字念英文引语。</span><br><br>
+    <p>If, in Act 1, the "national-security panic" story exaggerated the facts, then after the return on November 23, public opinion jumped to the other extreme: a "hero story" that drowned out every question about rules and institutions.</p><p>The clearest example is the comparison President Trump made at a White House press event. He called Huang a brilliant man and said it was like taking Babe Ruth off the Yankees: how would the Yankees have won all those World Series without him? We want Babe Ruth on our side, he said, and we have to protect our geniuses. He then posted an AI-made picture on social media that replaced himself in his famous raised-fist photo with Huang, who holds up a red bra in a victory pose. On Chinese social media, the phrases were "the king returns" and "the leather-jacket swordsman survives his trial".</p><p>Why Babe Ruth in particular? He was not only the home-run king who led the Yankees to titles. He is also one of the best-known symbols of privilege in American sports: he played so well that nobody dared to punish him for breaking team rules.</p><p><b>More on Act 2.</b> In organizational psychology this hero story is called the Romantic Leadership Fallacy. Over 33 years Jensen Huang made four existential bets, from CUDA in 2006 to Mellanox and Blackwell. The problem starts when 36,000 engineers, TSMC and the whole supply chain are written off and the output is credited to one "Babe Ruth". Trump went further on CNBC: "I spoke to them... And I convinced them. I made the deal. It's touch. It's feel. It's like a great golfer around the green."</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">如果说第一幕里，“国安恐慌”的说法夸大了事实，那么 11 月 23 日复职之后，舆论一下子走到另一个极端：用“英雄叙事”盖过所有对制度的追问。</p><p>最典型的，是特朗普总统在白宫记者会上打的比方。他说，黄仁勋是个绝顶聪明的人，这就像把贝比·鲁斯从扬基队赶走，没有他，扬基队怎么赢得那些世界大赛？我们要让贝比·鲁斯站在我们这一边，我们必须保护我们的天才。随后，他还在社交媒体上发了一张 AI 合成图，把自己那张著名的挥拳照换成了黄仁勋，图里黄仁勋举着一件红色胸罩，做出胜利的手势。在中文网络上，则到处是“王者归来”“皮衣刀客渡劫成功”。</p><p>为什么偏偏是贝比·鲁斯？他不只是带领扬基队夺冠的本垒打之王，也是美国体育史上最有名的特权象征：因为球打得太好，所以违反队规，也没有人敢管。</p><p>补充：从组织心理学看，这叫“浪漫领导力谬误”。黄仁勋过去 33 年确实四次押注公司生死（2006 年 CUDA、2012 年深度学习、2019 年收购 Mellanox、2022 年后构建全栈生态）。但把英伟达 3.6 万名工程师、台积电与 SK 海力士供应链以及全球 AI 算力爆发的系统性成果记在一位“贝比·鲁斯”头上，推出的就是“不可或缺的天才可以凌驾于公司法之上”。特朗普在 CNBC 专访里说得很直白：I spoke to them... And I convinced them. I made the deal.</span></details>
   </aside>
 </section>
 
-<!-- ==================== 10 · 第二幕：光环效应下的归因双标表 (alt) ==================== -->
+<!-- ==================== 10 · 10第二幕：光环效应下的归因双标表 (alt) ==================== -->
 <section class="slide alt" data-id="act2-attribution" data-layout="versus" data-role="core">
   <div class="masthead">
     <span class="kicker">第二幕 · 认知偏差剖析</span>
@@ -997,16 +989,14 @@ slides_html = """<!DOCTYPE html>
   </table>
   <p class="label" style="margin-top:18px">心理学机制：成功者违规，被归因为天才的独特个性；普通人做同样的事，被归因为失职与腐败。</p>
   <aside class="notes">
-    <span class="cue-tag">ACT 2 · HALO EFFECT &amp; FUNDAMENTAL ATTRIBUTION ERROR</span><br>
-    "Look at how the <b>Halo Effect</b> and <b>Fundamental Attribution Error</b> invert our judgment of the exact same facts:<br>
-    • Having <b>60 direct reports and zero succession plan</b> after 33 years is romanticized as 'Founder Mode agility,' when S&P Global rightly flags it as reckless single-point-of-failure governance.<br>
-    • An undisclosed relationship with a direct report (Healthcare VP Kimberly Powell) is excused as 'private adult romance,' ignoring workplace power asymmetry across 60 competing VPs.<br>
-    • Secret ties with a scrutinized $7.5B customer executive are framed as 'hustling for sales,' ignoring quarterly compliance attestation fraud.<br>
-    • And when Jensen told employees at his return all-hands that violating the Code of Conduct <i>'does not mean, the moment you violate a code of conduct, we walk you out the door,'</i> that is textbook <b>Special Pleading</b>—rewriting the rulebook for the king while keeping it strict for everyone else."
+    <span class="cue-tag">第二幕 · 光环效应与归因偏差（四个例子）</span><br>
+    <span style="opacity:.72">四个例子都按“光环下是什么 / 制度上看是什么”两步说，不要一口气念完。</span><br><br>
+    <p>Psychology has a concept called the "halo effect": when someone is very successful, people tend to explain his other behavior in a favorable way. This leads to "attribution bias". The same act is described as personality and boldness when a successful person does it, and as a violation or failure of duty when an ordinary person does it. Let us look at some examples.</p><p><b>Sixty executives report directly to one person, and for 33 years there has been no successor.</b> Under the halo, this is "flat management" and "founder mode". Seen through the rules of good governance, it is key-person risk with no balance of power.</p><p><b>An undisclosed relationship with a direct subordinate.</b> Under the halo, it is a "romantic episode" by a man who "does not sweat the small stuff". Seen through the rules, it is an imbalance of power between boss and subordinate, it can affect other employees' reviews and promotions, and it breaks the code of conduct.</p><p><b>Contact with an executive of a major client under investigation, left out of the compliance statements.</b> Under the halo, he is "loyal to friends" and an "innocent genius who was set up". Seen through the rules, it is a business conflict of interest and may mislead shareholders.</p><p><b>At an all-hands meeting he said that breaking the code of conduct does not mean someone is shown the door the next second.</b> Under the halo, he is a "caring leader". Seen through the rules, it is a double standard: an ordinary employee who made the same mistake would be fired at once, while the founder is let off.</p><p><b>More on the halo.</b> S&amp;P Global reads the same 60 direct reports and zero succession plan as single-point-of-failure governance. The relationship with Healthcare VP Kimberly Powell sits among 60 competing VPs, so the power gap is structural. Secret ties with a scrutinized $7.5B customer executive would normally trigger the quarterly compliance attestation. At the return all-hands Jensen said: "It does not mean, the moment you violate a code of conduct, we walk you out the door."</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">心理学里有一个概念叫“光环效应”：一个人因为很成功，别人就倾向于把他的其他行为也往好处解释。由此产生的就是“归因偏差”：同样一件事，发生在成功者身上，被说成个性和魄力；发生在普通人身上，就成了违规和失职。我们来看几个例子：</p><p>60 名高管直接向一个人汇报，33 年没有接班人。在光环下，这是“扁平化管理”“创始人模式”；用制度的眼光看，这是“关键人依赖风险”，权力缺少制衡。</p><p>与直属下属发生未披露的关系。在光环下，这是“风流小插曲”“不拘小节”；用制度的眼光看，这是上下级之间的权力不对称，会影响其他员工的考核和晋升，也违反了行为准则。</p><p>与正在受调查的大客户高管来往，还在合规确认中没有披露。在光环下，这是“重情重义”，他是“被人做局的无辜天才”；用制度的眼光看，这是商业利益冲突，还可能误导股东。</p><p>在全员大会上说，违反准则不代表下一秒就要被扫地出门。在光环下，这是“有人情味的大家长”；用制度的眼光看，这是双重标准：普通员工犯同样的错会立刻被开除，创始人却被网开一面。</p><p>补充：标普全球对同一组事实的定性是单点故障治理风险。与医疗业务副总裁 Kimberly Powell 的关系发生在其余 60 名同级直报高管的竞争中，权力落差是结构性的。与受调查的 75 亿美元大客户高管往来，本该触发季度合规确认函。复职全员大会上他说：“It does not mean, the moment you violate a code of conduct, we walk you out the door.”</span></details>
   </aside>
 </section>
 
-<!-- ==================== 11 · 第二幕：跨语境媒体框架四方矩阵 (base) ==================== -->
+<!-- ==================== 11 · 11第二幕：跨语境媒体框架四方矩阵 (base) ==================== -->
 <section class="slide" data-id="act2-media-matrix" data-layout="bento" data-role="core">
   <div class="masthead">
     <span class="kicker">第二幕 · 跨语境媒介对比</span>
@@ -1036,16 +1026,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 2 · CROSS-LINGUISTIC MEDIA FRAMING MATRIX</span><br>
-    "Before handing over to Act Three, look at how four media ecosystems framed the same 25 days:<br>
-    1. <b>US Investigative Press (<i>The New York Times</i>)</b>: Used a <i>National-Security &amp; Workplace Compliance</i> frame—strong on internal governance facts, flawed on anonymous spy-plot headline inflation.<br>
-    2. <b>Liberal-Market Institutionalists (<i>The Economist</i> / <i>FT</i>)</b>: Used a <i>Rule-of-Law &amp; Anti-Impunity</i> frame—coining 'From Founder Mode to Bounder Mode' and warning against presidential bailouts.<br>
-    3. <b>Silicon Valley Accelerationists (Elon Musk / VCs)</b>: Used a <i>Technological Utilitarian</i> frame—arguing annual chip tempo outweighs governance rules.<br>
-    4. <b>Chinese Media Ecosystem</b>: Split between viral palace-intrigue storytelling and deep industrial anxiety over Southeast Asian cloud cutoffs and domestic GPU shortages."
+    <span class="cue-tag">第二幕 · 中英文媒体的四种框架</span><br>
+    <span style="opacity:.72">四格按顺序点，每一格只说一个动词方向：它夸大了什么，又漏掉了什么。</span><br><br>
+    <p>We can also see how framing shapes our judgment by looking at the words that Chinese and English media used during these 25 days.</p><p><b>English investigative media (the New York Times):</b> headlines such as "Nvidia chief seen as target of Chinese spy plot" use a frame of national-security panic plus workplace compliance. The paper did expose real internal-control problems, but on the security side it judged before the evidence was in.</p><p><b>English free-market, rule-of-law voices (The Economist, FT):</b> headlines such as "Jensen Huang must go" and "From founder mode to bounder mode" stress that nobody is above the rules, and criticize founder privilege and presidential interference. But they may underestimate how much a founder's personal credit holds the supply chain together during a technology sprint.</p><p><b>Silicon Valley and the venture-capital world:</b> slogans such as "Stand with Jensen" and "The mistake has been corrected" follow a frame of the indispensable great man. The company's market value, AI financing and the open-source ecosystem are all tied to one person, and good results are used to excuse unfair process.</p><p><b>Chinese finance and popular media:</b> headlines such as "Epic reversal! Huang returns as king in 11 days" and "The leather-jacket swordsman survives his trial" use the frame of a wish-fulfilling web novel plus a palace-intrigue conspiracy. They tend to treat a rising stock price as proof of being right, which dissolves questions of corporate accountability, or they turn a complex institutional struggle into a palace drama.</p><p><b>More on the matrix.</b> Act 1 already showed news reporting drifting step by step from an export-control audit to a spy plot. Act 2 shows the same slide, read from four sides: a security frame, a rule-of-law frame, a great-man frame, and a wish-fulfilment frame. None of them is lying. Each one decides in advance what counts as a fact.</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">再看这 25 天里，中英文媒体是怎么用词的，也能看出框架如何影响我们的判断：</p><p>英文调查类媒体（《纽约时报》）：标题如“英伟达掌门被视为中国间谍阴谋目标”，用的是“国家安全恐慌”加“职场合规”的框架。它确实揭露了真实存在的内控问题，但在国安这条线上，有些未审先判。</p><p>英文自由市场制度派（《经济学人》、FT）：标题如“Jensen Huang must go”“From founder mode to bounder mode”，强调没有人可以凌驾于规则之上，批评创始人特权和总统干预。但它可能低估了创始人在技术冲刺期对供应链信用的作用。</p><p>硅谷科技圈和风投界：口号是“Stand with Jensen”“The mistake has been corrected”，用的是“伟人不可或缺”的框架。公司市值、AI 融资和开源生态都系在一个人身上，用结果来豁免程序是否公正这个问题。</p><p>中文财经和大众舆论：标题如《史诗级反转！黄仁勋11天王者归来》《皮衣刀客渡劫成功》，用的是“爽文”加“宫斗阴谋论”的框架。它习惯用“涨了就是对”来化解公司治理的问责，或者把复杂的制度博弈变成一个宫斗剧本。</p><p>补充：第一幕看到的是同一家媒体的报道一步步从出口管制审计漂向间谍阴谋；第二幕看到的是同一件事被四个舆论场各读一遍：安全框架、法治框架、伟人框架、爽文框架。没有哪一家在撒谎，每一家都提前决定了什么算事实。</span></details>
   </aside>
 </section>
 
-<!-- ==================== 12 · 第三幕：四维公共问责判据 (inv) ==================== -->
+<!-- ==================== 12 · 12第三幕：四维公共问责判据 (inv) ==================== -->
 <section class="slide inv" data-id="act3-redlines" data-layout="bento" data-role="core">
   <div class="masthead">
     <span class="kicker">第三幕 · 公共问责的边界（Where Does Public Accountability End?）</span>
@@ -1075,17 +1063,14 @@ slides_html = """<!DOCTYPE html>
     </div>
   </div>
   <aside class="notes">
-    <span class="cue-tag">ACT 3 · FOUR INSTITUTIONAL RED LINES (CLASSMATE'S BILINGUAL SCRIPT)</span><br>
-    "After hearing the first two parts, you may ask a key question: <b>When should a CEO's private life become a public concern?</b> Two common opinions circulate online. Some only focus on gossip about personal life. Others argue that private adult relationships are nobody's business and people should not judge a tech CEO over moral issues.<br><br>
-    Neither answer hits the real point. We should focus on <b>four clear rules</b> to tell whether a CEO's personal life harms company management:<br>
-    • <b>First: Are there conflicts of business interest?</b> Jensen is Nvidia's top leader. Megaspeed, a major Southeast-Asian client, bought billions-worth of rare chips from Nvidia. If Jensen Huang had an undisclosed close personal tie with executives from this key client, fair business deals would be put at risk.<br>
-    • <b>Besides: Is there a direct boss-subordinate relationship?</b> One party in this case was Kimberly Powell, a vice-president reporting straight to Jensen. Companies require staff to report romantic ties between supervisors and subordinates. A boss holds power over pay, promotions and evaluations. Secret relationships may create unfairness for other workers.<br>
-    • <b>Third: Could this relationship bring risks of blackmail or foreign intelligence threats?</b> Nvidia manages strategically-important chips worth trillions of dollars. Hidden personal connections might create national-security-related risks, even if no secret data gets leaked.<br>
-    • <b>Last: Did he break legal rules for truthful disclosure?</b> This carries the most serious consequences. Public-company executives must truthfully report potential conflicts of interest every quarter. If Jensen hid relevant connections and gave misleading public statements, Nvidia could face huge lawsuits."
+    <span class="cue-tag">第二幕 · 收尾问题，交给第三幕</span><br>
+    <span style="opacity:.72">用“换成普通部门经理，结论还一样吗”这句话收尾，然后交给第三幕。</span><br><br>
+    <p>So a halo, like a headline, draws our conclusions for us in advance. Critical thinking asks us one question: if Jensen Huang were replaced by an ordinary department manager, would our conclusion still be the same?</p>
+    <details class="cue-zh" style="margin-top:12px"><summary>本页中文对照（点击展开）</summary><span style="display:block">所以，光环和标题一样，都在替我们提前下结论。批判性思维要我们问的是：如果把黄仁勋换成一位普通的部门经理，我们的结论还会一样吗？</span></details>
   </aside>
 </section>
 
-<!-- ==================== 13 · 第三幕：董事会前6天的法律自保机制 (base) ==================== -->
+<!-- ==================== 13 · 13第三幕：董事会前6天的法律自保机制 (base) ==================== -->
 <section class="slide" data-id="act3-board-cya" data-layout="diagram" data-role="core">
   <div class="masthead">
     <span class="kicker">第三幕 · 董事会为何在 11天内前后打脸？（上）</span>
@@ -1132,7 +1117,7 @@ slides_html = """<!DOCTYPE html>
   </aside>
 </section>
 
-<!-- ==================== 14 · 第三幕：后5天反转——AI央行行长与单点绑定 (alt) ==================== -->
+<!-- ==================== 14 · 14第三幕：后5天反转——AI央行行长与单点绑定 (alt) ==================== -->
 <section class="slide alt" data-id="act3-central-bank" data-layout="stat-hero" data-role="evidence">
   <div class="masthead">
     <span class="kicker">第三幕 · 董事会为何在 11天内前后打脸？（下）</span>
@@ -1166,7 +1151,7 @@ slides_html = """<!DOCTYPE html>
   </aside>
 </section>
 
-<!-- ==================== 15 · 第三幕：五案横向对标 (base) ==================== -->
+<!-- ==================== 15 · 15第三幕：五案横向对标 (base) ==================== -->
 <section class="slide" data-id="act3-benchmark" data-layout="steps-reveal" data-role="core">
   <div class="masthead">
     <span class="kicker">第三幕 · 历史与同业横向对标</span>
@@ -1222,7 +1207,7 @@ slides_html = """<!DOCTYPE html>
   </aside>
 </section>
 
-<!-- ==================== 16 · 第四幕：《经济学人》社论与“伟人救助”悖论 (hot) ==================== -->
+<!-- ==================== 16 · 16第四幕：《经济学人》社论与“伟人救助”悖论 (hot) ==================== -->
 <section class="slide hot" data-id="act4-economist" data-layout="quote" data-role="shift">
   <div class="masthead">
     <span class="kicker">第四幕 · 《经济学人》连续三周社论交锋与道德风险悖论</span>
@@ -1250,7 +1235,7 @@ slides_html = """<!DOCTYPE html>
   </aside>
 </section>
 
-<!-- ==================== 17 · 第四幕：《经济学人》的自相矛盾与两大地缘反讽 (inv) ==================== -->
+<!-- ==================== 17 · 17第四幕：《经济学人》的自相矛盾与两大地缘反讽 (inv) ==================== -->
 <section class="slide inv" data-id="act4-irony" data-layout="split-media" data-role="core">
   <div class="masthead">
     <span class="kicker">第四幕 · 批判性反审视与地缘政治反讽（Geopolitical Ironies）</span>
@@ -1292,7 +1277,7 @@ slides_html = """<!DOCTYPE html>
   </aside>
 </section>
 
-<!-- ==================== 18 · 结语：明日国会听证与四条思辨收获 (base) ==================== -->
+<!-- ==================== 18 · 18结语：明日国会听证与四条思辨收获 (base) ==================== -->
 <section class="slide" data-id="closing" data-layout="closing" data-role="takeaway">
   <canvas class="fx" data-fx="dots" data-gap="64"></canvas>
   <div class="masthead">

@@ -568,7 +568,6 @@ slides_html = """<!DOCTYPE html>
   <canvas class="fx" data-fx="flow" data-count="280"></canvas>
   <div class="masthead">
     <span class="kicker" data-anim="fade">批判性思维课程深度案例汇报 · 2026年11月30日</span>
-    <span class="sec-tag label" data-anim="fade" data-d="150">英文授课展示 · 全衬线中文社论版</span>
   </div>
   <div class="split" style="grid-template-columns:7.2fr 4.8fr;gap:64px;align-items:center">
     <div class="stack gap-32">
@@ -586,9 +585,8 @@ slides_html = """<!DOCTYPE html>
       <figcaption class="cap">美国加州圣克拉拉英伟达（NVIDIA）全球总部（Wikimedia Commons, CC BY-SA 4.0）</figcaption>
     </figure>
   </div>
-  <div class="row between a-end" style="margin-top:24px">
-    <span class="label">数据周期：2026年10月28日 — 11月30日（美国国会参众两院连环听证会前夕）</span>
-    <span class="label">按 P 键开启英文演讲者提词器与双视频控制台 · 按 O 键总览全篇</span>
+  <div class="row a-end" style="margin-top:24px">
+    <span class="label" data-anim="fade-up" data-d="650">小组成员　冯文婷　马晨曦　庞岚心　俞林君　袁宇涵　秦翰</span>
   </div>
   <aside class="notes">
     <span class="cue-tag">PROLOGUE · COLD OPEN (THE ECONOMIST EDITORIAL STYLE)</span><br>
@@ -1333,7 +1331,6 @@ slides_html = """<!DOCTYPE html>
   </div>
   <div class="row between a-end" style="margin-top:16px">
     <span class="label">Critical Thinking Group Presentation · Thank You &amp; Questions Welcome</span>
-    <span class="label">返回门户主页：index.html · 中英对照完整讲稿：script.html</span>
   </div>
   <aside class="notes">
     <span class="cue-tag">EPILOGUE · QUESTIONS FOR TOMORROW &amp; TAKEAWAYS (CLASSMATE'S SCRIPT)</span><br>

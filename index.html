@@ -906,6 +906,13 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
           <input class="media-seek" id="mediaSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="视频进度">
           <span id="mediaDuration">00:00</span>
         </div>
+        <div class="media-transport" style="margin-top:10px;align-items:center;gap:8px">
+          <span style="font-size:13px;font-weight:700;white-space:nowrap">🔊 声音输出</span>
+          <select id="audioOutput" aria-label="声音输出设备" style="flex:1;height:32px;padding:0 8px;font-size:13px;border:1.5px solid var(--line);background:#fff">
+            <option value="">跟随外接屏窗口（默认）</option>
+          </select>
+          <p id="audioHint" style="margin:6px 0 0;font-size:12px;color:var(--muted)">在外接屏幕上把放映窗口按 F 全屏放映，声音会随放映窗口走。若仍从笔记本出声，可在 macOS 的“音频 MIDI 设置”里把笔记本扬声器设为 0 声道，再在这里选显示器输出。</p>
+        </div>
         <p id="mediaStatus" style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
           点击上方红色/黑色按钮，视频将直接在外接显示器的主 PPT 窗口全屏弹出播放；点“关闭视频回到PPT”即切回幻灯片。
         </p>
@@ -1338,6 +1345,10 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
       const screen = screenGeometry(picked);
       const audUrl = deckUrl(index, 'audience', token, 0, screen);
       const win = window.open(audUrl.href, 'jh-audience-' + token, popupFeatures(picked));
+      if (!win) {
+        toast('浏览器拦截了放映窗口！请在地址栏右侧允许本站弹窗，再点“开始放映”。（未打开放映屏时，视频不会在本机播放，以免声音留在笔记本上。）');
+        return;
+      }
       const controller = new URL(location.href);
       controller.hash = '';
       const search = new URLSearchParams({
@@ -1564,6 +1575,45 @@ if (/^#\d+$/.test(location.hash) && !new URLSearchParams(location.search).has('v
     const s = selectedScreen($('#presenterScreen'));
     return s ? screenGeometry(s) : autoTarget;
   }
+
+  // ===== 声音输出设备：把控制台里点播的音频直接送到显示器音箱，而不是笔记本扬声器 =====
+  async function initAudioOutputs() {
+    const sel = $('#audioOutput');
+    if (!sel) return;
+    if (!navigator.mediaDevices || typeof HTMLMediaElement.prototype.setSinkId !== 'function') {
+      sel.disabled = true;
+      $('#audioHint').textContent = '当前浏览器不支持在页面里选择声音输出。请用 Chrome / Edge：先让放映窗口在外接屏上按 F 全屏，声音就会跟到显示器。';
+      return;
+    }
+    try {
+      if (navigator.mediaDevices.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(t => t.stop());
+      }
+      const devices = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'audiooutput');
+      devices.forEach(d => {
+        const o = document.createElement('option');
+        o.value = d.deviceId;
+        o.textContent = d.label || '输出设备 ' + d.deviceId.slice(0, 6);
+        sel.appendChild(o);
+      });
+    } catch (e) {
+      $('#audioHint').textContent = '没有拿到麦克风权限，只能显示默认输出设备。其余输出仍可在系统声音设置里切换。';
+    }
+    sel.addEventListener('change', async () => {
+      const id = sel.value;
+      const v = document.querySelector('#videoModal video');
+      if (v && v.setSinkId) {
+        try {
+          await v.setSinkId(id || '');
+          toast(id ? '已把放映视频的声音切到所选设备' : '声音输出恢复为默认设备');
+        } catch (err) {
+          toast('切换到该设备失败：' + (err.message || err));
+        }
+      }
+    });
+  }
+  initAudioOutputs();
 
   function openAudience() {
     if (audience && !audience.closed) {

@@ -1490,6 +1490,7 @@ slides_html = """<!DOCTYPE html>
     vm.hidden = false;
     mediaBlocked = false;
     video.muted = false;
+    await goFullscreen();
     try {
       await video.play();
     } catch (error) {
@@ -1524,6 +1525,9 @@ slides_html = """<!DOCTYPE html>
     } catch (_) {}
   }
 
+  async function goFullscreen() {
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch (_) {}
+  }
   function enterFullscreen() {
     if (document.fullscreenElement) return;
     document.documentElement.requestFullscreen?.().catch(() => {});
